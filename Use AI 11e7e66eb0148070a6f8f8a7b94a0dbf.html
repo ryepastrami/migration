@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Use AI</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="11e7e66e-b014-8070-a6f8-f8a7b94a0dbf" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Use AI</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-orange">GenAI</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-green">Good to Go</span></td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/Audit-for-1c17e66eb014800a81e2edaa2d196382?pvs=21">Audit for @Use AI </a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>1</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-purple">Use AI</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/use-ai-integration-overview" class="url-value">https://www.clay.com/university/guide/use-ai-integration-overview</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="1247e66e-b014-803c-aacc-e79fc5cf75da" class="">The <strong>Use AI</strong> feature in Clay allows users to automate tasks like content creation, data enrichment, and web research using GPT, Claude, or Gemini AI models.</p></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-8035-a550-cc4099b5b88b" class="">Here are some key capabilities of the Use AI integration:</p></div><div style="display:contents" dir="auto"><ul id="1277e66e-b014-8084-84d1-f512ff8d4ef3" class="bulleted-list"><li style="list-style-type:disc">Drafting personalized messages using company and individual data</li></ul></div><div style="display:contents" dir="auto"><ul id="1277e66e-b014-80cd-9e68-e65bab7a631f" class="bulleted-list"><li style="list-style-type:disc">Extracting financial information from 10-K reports to track business metrics</li></ul></div><div style="display:contents" dir="auto"><ul id="1277e66e-b014-809e-8804-f9e8c99b8b70" class="bulleted-list"><li style="list-style-type:disc">Researching companies&#x27; current customer lists from their websites</li></ul></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-801f-b39b-e0c5cda7c1b3" class="">Let&#x27;s walk through how to connect and use the Use AI integration.</p></div><div style="display:contents" dir="auto"><h2 id="1c17e66e-b014-80c9-be07-fd9db55118d1" class="">Enriching data with Use AI</h2></div><div style="display:contents" dir="auto"><ol type="1" id="1c17e66e-b014-80b9-9a8a-f8f8e34624fe" class="numbered-list" start="1"><li>While in a Clay table, click <code>Add column</code> and click <code>Use AI</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c17e66e-b014-80a5-a6a4-df5df0fe0491" class="numbered-list" start="2"><li>Select the <code>Use case</code>. Choose either web research or content creation.<div style="display:contents" dir="auto"><ol type="a" id="1c17e66e-b014-804f-9b44-d7fc825103b8" class="numbered-list" start="1"><li><strong>Web research: </strong>Scrape and analyze websites.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1c17e66e-b014-802f-954d-f5606e8370eb" class="numbered-list" start="2"><li><strong>Content creation, manipulation: </strong>Create and manipulate data in your table.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c17e66e-b014-80ef-b4fc-f1b742ae7c1d" class="numbered-list" start="3"><li>Select a <code>Model</code> from the dropdown.<div style="display:contents" dir="auto"><ol type="a" id="1c17e66e-b014-801c-92b0-cf714f78c5bd" class="numbered-list" start="1"><li>Click <code>Compare models</code> to get more detailed information about each model.</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c17e66e-b014-80af-9cb7-eee91d88c790" class="numbered-list" start="4"><li>Write a <code>Prompt</code>.<div style="display:contents" dir="auto"><ul id="1c17e66e-b014-80d7-854c-c714e544c71c" class="bulleted-list"><li style="list-style-type:disc">Click <code>Help me</code> to describe what you want to accomplish, and the AI will create a suitable prompt and recommend the most appropriate AI model. For more guidance, see our doc on <a href="https://www.clay.com/university/guide/ai-metaprompter-guide">writing prompts</a>.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c17e66e-b014-804f-82f2-e55ccc63d0c4" class="numbered-list" start="5"><li><em>(Optional – Content creation, manipulation only) </em>Provide context for task.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c17e66e-b014-80fe-a8a6-cadb2e2c1605" class="numbered-list" start="6"><li>Add and define outputs.<div style="display:contents" dir="auto"><ul id="1c17e66e-b014-8040-ac92-ebb7e0ba891e" class="bulleted-list"><li style="list-style-type:disc"><strong>Fields</strong><div style="display:contents" dir="auto"><ul id="1c17e66e-b014-80d8-9862-e248f78220e3" class="bulleted-list"><li style="list-style-type:circle">In the text field, enter the field names where you want the output to appear.</li></ul></div><div style="display:contents" dir="auto"><ul id="1c17e66e-b014-80fc-bcdf-eed85ef37271" class="bulleted-list"><li style="list-style-type:circle">Use the dropdown menu to select the appropriate data type for each output field.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1c17e66e-b014-8089-aa3a-f91041f55e54" class="bulleted-list"><li style="list-style-type:disc"><strong>JSON Schema</strong></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c17e66e-b014-8082-9cb3-e46233253edb" class="numbered-list" start="7"><li><em>(Optional – Content creation, manipulation only)</em> Click <code>Examples</code> and <code>Add examples</code> to show AI what responses should look like.</li></ol></div><div style="display:contents" dir="auto"><h2 id="1eb7e66e-b014-803c-bac6-edfffcee3ebe" class="">Generating images with Use AI</h2></div><div style="display:contents" dir="auto"><ol type="1" id="1eb7e66e-b014-807d-a9e0-d2cb574dcabf" class="numbered-list" start="1"><li>While in a Clay table, click <code>Add column</code> and click <code>Use AI</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1eb7e66e-b014-8067-ad6c-eef50be1cce3" class="numbered-list" start="2"><li>Select the <code>Use case</code> → <code>Image generation</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1eb7e66e-b014-806e-95eb-faf9b31dbd61" class="numbered-list" start="3"><li>Select a <code>Model</code> from the dropdown.<div style="display:contents" dir="auto"><ul id="1eb7e66e-b014-8086-ab2b-c39c2a349c89" class="bulleted-list"><li style="list-style-type:disc">Click <code>Compare models</code> to see detailed information about each model.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1eb7e66e-b014-8079-aa46-ecba78e8ad0f" class="numbered-list" start="4"><li>Write a <code>Prompt</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1eb7e66e-b014-8040-aeb8-cbdb91652d21" class="numbered-list" start="5"><li>Choose your preferred dimensions and optionally add a reference image URL.</li></ol></div><div style="display:contents" dir="auto"><h3 id="1c17e66e-b014-80ab-9fd2-c8b749594a76" class=""><strong>Run settings</strong></h3></div><div style="display:contents" dir="auto"><ul id="1c17e66e-b014-80bf-8a90-c5d5f4108fd9" class="bulleted-list"><li style="list-style-type:disc"><strong>Auto-update</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="1c17e66e-b014-8039-b2ae-efae2c4437ab" class="bulleted-list"><li style="list-style-type:disc"><strong>Only run if: </strong>The enrichment will only run if conditions are met. (<a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">Learn more about conditional formulas here!</a>)</li></ul></div><div style="display:contents" dir="auto"><h2 id="1c17e66e-b014-803b-abeb-c07d1e60f197" class="">Selecting specific AI models</h2></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-8022-9a8d-ca5f27ac67a6" class="">Clay&#x27;s Use AI feature leverages three powerful AI models: GPT, Claude, and Gemini.</p></div><div style="display:contents" dir="auto"><p id="1c17e66e-b014-80f3-8ab2-f4627da1556f" class="">To learn more about each model&#x27;s capabilities and prompting best practices, refer to their official documentation:</p></div><div style="display:contents" dir="auto"><ul id="1c17e66e-b014-8050-b09f-c48760517785" class="bulleted-list"><li style="list-style-type:disc"><a href="https://docs.anthropic.com/en/docs/about-claude/models">Anthropic</a></li></ul></div><div style="display:contents" dir="auto"><ul id="1c17e66e-b014-80a5-9fb2-ff15b884ac6e" class="bulleted-list"><li style="list-style-type:disc"><a href="https://platform.openai.com/docs/models">OpenAI</a></li></ul></div><div style="display:contents" dir="auto"><ul id="1c17e66e-b014-807c-b49f-ea1ed74c1a1a" class="bulleted-list"><li style="list-style-type:disc"><a href="https://ai.google.dev/gemini-api/docs/models/gemini">Google Gemini</a></li></ul></div><div style="display:contents" dir="auto"><h3 id="1c17e66e-b014-8006-895d-f053243ae1c3" class="">Connecting your own API keys</h3></div><div style="display:contents" dir="auto"><p id="1c17e66e-b014-80c6-83f6-e8de8b7ef877" class="">By default, Use AI uses the Clay-managed account, though you can select other accounts during setup.</p></div><div style="display:contents" dir="auto"><p id="1c17e66e-b014-80d0-a949-f2cfbfaecb8a" class="">While you don&#x27;t need your own GPT, Claude, or Gemini API key to use the AI features, having one may reduce costs.</p></div><div style="display:contents" dir="auto"><ol type="1" id="1277e66e-b014-8015-aa4a-dd43c5de50cc" class="numbered-list" start="1"><li>Select the desired <code>Model</code> from the dropdown.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1c37e66e-b014-8088-8b29-fdd4b58469c3" class="numbered-list" start="2"><li>Click on the <code>Account</code> dropdown and click <code>+ Add account</code>.</li></ol></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

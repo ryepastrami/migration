@@ -1,0 +1,715 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Table columns</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1577e66e-b014-80d7-90bd-f4922f46ccc1" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Table columns</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-gray">Settings and Admin</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-green"><div class="status-dot status-dot-color-green"></div>Live</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-green">Good to Go</span></td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/Clarify-what-a-merge-column-is-and-how-to-set-one-up-1c87e66eb0148150a3c3ccab7e037136?pvs=21">Clarify what a merge column is and how to set one up</a>, <a href="https://www.notion.so/Audit-for-Table-columns-1cb7e66eb014804eb672dd65fa157d01?pvs=21">Audit for Table columns </a>, <a href="https://www.notion.so/Update-How-Select-columns-work-2be7e66eb014819e8230e6353a723a8a?pvs=21">Update How Select columns work</a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>1</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>In Product Link?</th><td><span class="selected-value select-value-color-red">No</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-blue">Tables and workbooks</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/table-columns-overview" class="url-value">https://www.clay.com/university/guide/table-columns-overview</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="1577e66e-b014-80f4-b718-c2f894ed58f0" class="">Column data types </h2></div><div style="display:contents" dir="auto"><p id="16b7e66e-b014-8012-92d7-d997e86a9423" class="">There are a data types you can specify for your column. Here’s a high level overview of each one:</p></div><div style="display:contents" dir="auto"><ul id="16b7e66e-b014-80aa-9e0c-d98ea97227f6" class="bulleted-list"><li style="list-style-type:disc"><strong>Text: </strong>Accepts text inputs. You can use this for text fields, summaries, or descriptions </li></ul></div><div style="display:contents" dir="auto"><ul id="16b7e66e-b014-8013-a5f1-c8f595cd8e93" class="bulleted-list"><li style="list-style-type:disc"><strong>URL:</strong> Takes in links and will open the link if you click on the cell. </li></ul></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-806b-b843-f5a0819eb4cf" class="bulleted-list"><li style="list-style-type:disc"><strong>Checkbox:</strong> A true/false field that displays a checkbox. Ideal for conditional runs. </li></ul></div><div style="display:contents" dir="auto"><ul id="568b9447-10d7-4bda-888f-fb41a9ea626f" class="bulleted-list"><li style="list-style-type:disc"><strong>Select:</strong> Select from a list of predefined tags. This is useful for categorizing your contacts and companies. <div style="display:contents" dir="auto"><ul id="2bf7e66e-b014-803e-8725-ca67dc895418" class="bulleted-list"><li style="list-style-type:circle">You can also split into views: create a view for each Select option with one click to slice your table by things like Account Tier or Segment.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="16b7e66e-b014-805c-b5fd-e4254c386a70" class="bulleted-list"><li style="list-style-type:disc"><strong>Number:</strong> Allows numerical values to be entered, ideal for ISO time measurements, lead scores, or revenue measurements.</li></ul></div><div style="display:contents" dir="auto"><ul id="16b7e66e-b014-8047-ad25-c99e83a397e8" class="bulleted-list"><li style="list-style-type:disc"><strong>Date:</strong> Accepts a date and time range. </li></ul></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-8089-a037-e9a438b5dbed" class="bulleted-list"><li style="list-style-type:disc"><strong>Currency: </strong>Express your values in currency amounts. </li></ul></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-80a6-80e0-f23d2084ba72" class="bulleted-list"><li style="list-style-type:disc"><strong>Assigned To:</strong> Tag anyone in your Clay workspace.</li></ul></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-8071-8907-d7d9643449e5" class="bulleted-list"><li style="list-style-type:disc"><strong>Email:</strong> Accepts any email address input.</li></ul></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-8066-95f8-e64f23d71436" class="bulleted-list"><li style="list-style-type:disc"><strong>Image from URL:</strong> Upload image URLs for easy retrieval. </li></ul></div><div style="display:contents" dir="auto"><h2 id="1857e66e-b014-807b-92e7-cd8449754f93" class="">Add columns</h2></div><div style="display:contents" dir="auto"><p id="1857e66e-b014-8094-b42b-de629dc1a392" class="">You can add a new column to your table in a few ways:</p></div><div style="display:contents" dir="auto"><ul id="1857e66e-b014-80bc-8695-e8d8cfb5086c" class="bulleted-list"><li style="list-style-type:disc">Scroll to the right of your table and select <code>Add column</code>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1857e66e-b014-806f-90f3-e874ddff6c94" class="bulleted-list"><li style="list-style-type:disc">Open the dropdown menu for an existing column and choose <code>Insert right</code> or <code>Insert left</code> to access the column creation dropdown. </li></ul></div><div style="display:contents" dir="auto"><ul id="1857e66e-b014-8050-b213-db12c3decaee" class="bulleted-list"><li style="list-style-type:disc">In the column creation dropdown, you can either:<div style="display:contents" dir="auto"><ul id="1857e66e-b014-80d1-8142-fccc3947ca76" class="bulleted-list"><li style="list-style-type:circle">Specify the <strong>data type</strong> for your new column (e.g., Text, Number, Date).</li></ul></div><div style="display:contents" dir="auto"><ul id="1857e66e-b014-8060-8458-d674994258e6" class="bulleted-list"><li style="list-style-type:circle">Perform advanced actions, such as:<div style="display:contents" dir="auto"><ul id="1857e66e-b014-8000-b5a4-f086e26c7449" class="bulleted-list"><li style="list-style-type:square"><strong>Use AI</strong> for AI data processing or research</li></ul></div><div style="display:contents" dir="auto"><ul id="1857e66e-b014-8061-ba5d-d95f2abeaa00" class="bulleted-list"><li style="list-style-type:square">Select <strong>Message drafting</strong>, <strong>Enrichment waterfall</strong>, or <strong>Formula</strong> for specific calculations or actions.</li></ul></div><div style="display:contents" dir="auto"><ul id="1857e66e-b014-80d9-95d9-dcfb3257f2eb" class="bulleted-list"><li style="list-style-type:square"><strong>Merge columns</strong> to combine data from multiple columns.</li></ul></div></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="16c7e66e-b014-80b2-b702-ca2826695871" class="">Switching column data type</h3></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-80dd-82ea-e7c3279ca47d" class="">You can switch the data type of your column within your table. To do this: </p></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80d3-a47c-cfc03876b58a" class="numbered-list" start="1"><li>Click on the column title.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1a87e66e-b014-80e6-aa6e-fccd2be9891b" class="numbered-list" start="2"><li>Hover over the current data type to see the dropdown of other options.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1a87e66e-b014-800b-b5f6-f68ce0e85b2c" class="numbered-list" start="3"><li>Select your new input type.</li></ol></div><div style="display:contents" dir="ltr"><figure id="16c7e66e-b014-8014-b9ad-e8672871963d" class="image"><a href="Table%20columns/CleanShot_2024-12-30_at_13.22.37.png"><img style="width:707.98291015625px" src="Table%20columns/CleanShot_2024-12-30_at_13.22.37.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="16c7e66e-b014-80a3-8576-c0c5749ed2b8" class="">Column input types</h2></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-8094-872c-cac4a5df545b" class="">There are two types of input formats available for columns:</p></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-8077-9c1f-dc0b40a4db9d" class="bulleted-list"><li style="list-style-type:disc">Text with tokens</li></ul></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-8010-93e9-e0b761bd904f" class="bulleted-list"><li style="list-style-type:disc">Formulas</li></ul></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-80ce-afcd-cf1bd2e9011f" class="">By default, columns are set to the <strong>Text with tokens</strong> input format.</p></div><div style="display:contents" dir="auto"><h3 id="16c7e66e-b014-80cb-ac32-f4398cbee3a4" class="">Switching column input types</h3></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-80ea-98bf-eb1e29db3650" class="">You can switch the data type of your column within your table. To do this: </p></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-808c-831e-cbe1fc21351e" class="numbered-list" start="1"><li>Click on the header of the column you want to edit to access the dropdown menu. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-8059-952a-ec66f4c741fb" class="numbered-list" start="2"><li>Select <code>Edit column</code> from the dropdown. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-8088-aa3a-c1330c0dc2de" class="numbered-list" start="3"><li>Click on the gear icon and select your new input type.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80dd-830c-f01d7aacfa5f" class="numbered-list" start="4"><li>Press <code>Save settings</code> to save your changes. </li></ol></div><div style="display:contents" dir="auto"><h2 id="16c7e66e-b014-8019-8182-f539dcab65e7" class="">Column limits</h2></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-8092-be81-e19eb7e35808" class="">Each table in Clay has a column limit of 70. Of these, up to 30 can be action or integration columns. If you implement a waterfall this integration column limit will be raised to 40. </p></div><div style="display:contents" dir="auto"><h2 id="1577e66e-b014-8048-9c2f-d7cf9cad7a84" class="">Create child columns from a parent column</h2></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-809b-8714-e35640537649" class="">When you enrich data within Clay, your results will be presented as arrays of data, which sometimes includes nested endpoints. You can create individual child columns by mapping specific endpoints from the parent column’s enrichment.</p></div><div style="display:contents" dir="auto"><h3 id="16c7e66e-b014-8023-95d6-fe8895c6b3d8" class="">Add a new child column</h3></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-8033-b02a-e0ad6ad87cfc" class="">To create a new column with an endpoint from an enrichment (parent column): </p></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80b6-a329-c3cac913cbf9" class="numbered-list" start="1"><li>Click on the cell of the enrichment containing the endpoint you want to use. This will open the <strong>Cell details</strong> panel on the right.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-8049-b5ad-c4d863b7c208" class="numbered-list" start="2"><li>Hover over the endpoint you want to map out and to the right click <code>Add as column</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80ca-a3ab-d95e2c70cbcb" class="numbered-list" start="3"><li>In the <strong>Add description as new column</strong> section, enter your column description and click <code>Create column</code> to generate a new column.</li></ol></div><div style="display:contents" dir="auto"><h3 id="16c7e66e-b014-80a9-9647-d5a5ec9d44b9" class="">Map child columns to an existing column</h3></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-8075-a5e9-e00daf7f369c" class="">To create a new column with an endpoint from an enrichment (parent column): </p></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-802e-a46c-dd243bd2858a" class="numbered-list" start="1"><li>Click on the cell of the enrichment containing the endpoint you want to use. This will open the <strong>Cell details</strong> panel on the right.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80cf-8a61-ed6284824f85" class="numbered-list" start="2"><li>Hover over the desired endpoint and click <code>Add as column</code> on the right.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-8096-9b56-eaf6781f8f0e" class="numbered-list" start="3"><li>Under <strong>Map to an existing column</strong>,<strong> </strong>click on the column you want you map this enrichment endpoint to. Note that this will overwrite the existing values within the destination column.</li></ol></div><div style="display:contents" dir="auto"><h3 id="1747e66e-b014-8027-960d-c8ae4084ab30" class="">Find the parent column of your child column</h3></div><div style="display:contents" dir="auto"><p id="1747e66e-b014-8024-b112-dafa14c1f6b2" class="">You can identify the parent column of a child column to better understand its data context. Follow these steps:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1747e66e-b014-801f-bd4d-cdd78bc22175" class="numbered-list" start="1"><li>Click on the child column to open the dropdown menu. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1747e66e-b014-804f-a653-dbda6d5a47fa" class="numbered-list" start="2"><li>Within the menu, select <code>Go to parent column</code>.</li></ol></div><div style="display:contents" dir="ltr"><figure id="1747e66e-b014-8007-80f3-e07711bc7ce6" class="image"><a href="Table%20columns/CleanShot_2025-01-07_at_00.02.20.png"><img style="width:707.984375px" src="Table%20columns/CleanShot_2025-01-07_at_00.02.20.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="16c7e66e-b014-8035-a132-da49d07c8745" class="">Hiding columns</h2></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-8087-a898-d7660d3d6582" class="">You can hide a column to help simplify your table view. This is helpful when you want to hide parents columns. </p></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-80d5-aa53-ef5ac46688d2" class="">To hide a column: </p></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-8089-9219-e9bafcd1fbc9" class="numbered-list" start="1"><li>Click on the header of the column you want to hide to access the dropdown menu.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80b5-913e-ff8cd9246298" class="numbered-list" start="2"><li>Within the menu, select <code>Hide</code>.</li></ol></div><div style="display:contents" dir="auto"><h2 id="1cb7e66e-b014-8074-9d08-eb92d90a2336" class="">Merge columns</h2></div><div style="display:contents" dir="auto"><p id="1cb7e66e-b014-8046-9147-e9ee7c054f4d" class="">You can merge data from multiple columns into a new column. </p></div><div style="display:contents" dir="auto"><ol type="1" id="1cb7e66e-b014-80b4-aadd-fd2b7b983df1" class="numbered-list" start="1"><li>Click <code>Add column</code> → <code>Merge columns</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1cb7e66e-b014-8090-bf58-cf9d6011c617" class="numbered-list" start="2"><li>Select a <code>Data type</code> from the dropdown.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1cb7e66e-b014-805b-9fe2-f5f1ffd5cbe7" class="numbered-list" start="3"><li>Write a formula, including any columns you want to add with <code>/</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1cb7e66e-b014-808c-be62-c597adc08999" class="numbered-list" start="4"><li>Click <code>Save settings</code>.</li></ol></div><div style="display:contents" dir="auto"><h2 id="1587e66e-b014-80e4-8e1a-f974f764d47d" class="">Dedupe columns</h2></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-80e1-8ad7-e6724b133773" class="">You can also dedupe your rows based a specific column’s values. </p></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-809c-a48d-f56483cf514a" class="">To dedupe a column: </p></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80ce-acf7-d85e46e05b8b" class="numbered-list" start="1"><li>Click on the header of the column you want to dedupe to access the dropdown menu.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80f3-89c5-ce7cbd8a79dd" class="numbered-list" start="2"><li>Within the menu, select <code>Dedupe</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-8093-951c-e2fbdd8276bd" class="numbered-list" start="3"><li>Confirm the duplicate values you want to remove and select <code>Delete</code>. </li></ol></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-80a3-80cc-e157bd3b0eca" class="">A few rules to keep in mind for column deduplication:</p></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-8098-960e-d852772c81f4" class="bulleted-list"><li style="list-style-type:disc">Deleted rows cannot be recovered, so proceed with caution.</li></ul></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-80c8-b859-cfd7e71e2cdd" class="bulleted-list"><li style="list-style-type:disc">Duplicates are identified based on exact string matches.<div style="display:contents" dir="auto"><ul id="16c7e66e-b014-801d-8f03-cf3daf57daee" class="bulleted-list"><li style="list-style-type:circle">Deduplication is case-sensitive, meaning <code>Clay</code> and <code>clay</code> are treated as different.</li></ul></div><div style="display:contents" dir="auto"><ul id="16c7e66e-b014-8094-a353-f6a9c5c90eff" class="bulleted-list"><li style="list-style-type:circle">Extra whitespace is considered, so <code>Clay (with a space)</code> and <code>Clay</code> are not the same.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h2 id="15f7e66e-b014-800e-96cc-fcb17415c441" class="">Rename columns</h2></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-804c-91d2-d7c97d14806f" class="">You can rename your columns to make them easier to identify. To rename a column: </p></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80b5-a170-c2e29f91951f" class="numbered-list" start="1"><li>Click on the column header you want to rename.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-8051-802f-c23b508673f3" class="numbered-list" start="2"><li>Select the <code>Rename</code> option from the dropdown menu.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80e8-bda0-c7c754bc7208" class="numbered-list" start="3"><li>Enter the new column name and press Enter to save it.</li></ol></div><div style="display:contents" dir="auto"><h2 id="15f7e66e-b014-80bf-9dde-ec31dce82f86" class="">Pin column</h2></div><div style="display:contents" dir="auto"><p id="16c7e66e-b014-80f4-add1-e34deec905b7" class="">If your table has many columns, you can pin specific columns to keep them easily viewable. To pin a column:</p></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-80a6-8a8e-efa0274de46f" class="numbered-list" start="1"><li>Click on the column header you want to pin.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="16c7e66e-b014-8048-940c-fe64fab61c3a" class="numbered-list" start="2"><li>Select the <code>Pin</code> option from the dropdown menu.</li></ol></div><div style="display:contents" dir="auto"><p id="15f7e66e-b014-80b4-af12-fc5b2565f5a1" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1587e66e-b014-8095-bec7-d7f6d4af94d7" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
