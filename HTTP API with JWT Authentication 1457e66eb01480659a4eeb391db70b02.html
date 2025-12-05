@@ -1,0 +1,715 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>HTTP API with JWT Authentication</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1457e66e-b014-8065-9a4e-eb391db70b02" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">HTTP API with JWT Authentication</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-yellow">Getting Started - Clay Core</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-red">Bleeding</span><span class="selected-value select-value-color-yellow">Quality</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>In Product Link?</th><td><span class="selected-value select-value-color-red">No</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-brown">Integrations</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/http-api-with-jwt-authentication-integration-overview" class="url-value">https://www.clay.com/university/guide/http-api-with-jwt-authentication-integration-overview</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="1457e66e-b014-80b9-bca3-e2e964c0d163" class="">HTTP API with JWT Authentication<mark class="highlight-yellow_background"> Overview</mark></h3></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8099-831b-c169d92f673e" class="">Within Clay, the <strong>HTTP API with JWT Authentication</strong> action allows you to send or retrieve data from any tool or database by connecting to an API endpoint using JWT Authentication.</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8062-9791-fde10da8d902" class=""><strong>HTTP API with JWT Authentication</strong> refers to an API that uses <strong>HTTP methods</strong> for communication between systems, with the added layer of <strong>JWT (JSON Web Token) Authentication</strong> for secure access.</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-806b-aa10-e00893f674ec" class="">An API is a set of defined rules that allow applications to interact, while HTTP defines the protocol for formatting and transmitting requests and responses. JWT authentication enhances this by securely transmitting user identity and permissions within a token. The standardized HTTP <strong>methods</strong> (e.g., GET, POST, PUT) enable structured and efficient interactions, while JWT ensures the requests are authorized.</p></div><div style="display:contents" dir="auto"><h3 id="1457e66e-b014-8065-9741-f11bff79e03d" class="">What you need to set up the HTTP API with JWT integration</h3></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8066-845b-cd5c40a3bbea" class="">Before getting started, make sure you have the necessary API documentation on hand. If you want to find a platforms documentation, you can search on the internet “{{Platform_name}} API Documentation”.</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8056-9dac-f8e674c66b5b" class="">A few examples of API documentation include:</p></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-8000-8920-e671482318ac" class="bulleted-list"><li style="list-style-type:disc">Retrieve transcripts of calls from Gong (<a href="https://app.gong.io/settings/api/documentation#post-/v2/calls/transcript">Documentation</a>)</li></ul></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-8070-acdb-c6c7d5a8147b" class="bulleted-list"><li style="list-style-type:disc">Get a record from Airtable (<a href="https://airtable.com/developers/web/api/get-record">Documentation</a>)</li></ul></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-8082-8c33-c868aca851cb" class="bulleted-list"><li style="list-style-type:disc">Retrieve an invoice from Stripe (<a href="https://docs.stripe.com/api/invoices">Documentation</a>)</li></ul></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8040-8376-eefc4ed9c846" class="">The documentation will provide the key details needed to configure your integration properly. To set up an HTTP API integration, you’ll need the following information:</p></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-807a-be8a-fd493878841b" class="bulleted-list"><li style="list-style-type:disc"><strong>Method</strong>: Identify the HTTP method (e.g., GET, POST) required for the request</li></ul></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-80e9-9b71-de01e7c6bbd0" class="bulleted-list"><li style="list-style-type:disc"><strong>Endpoint URL</strong>: The specific URL of the API endpoint you want to communicate with.</li></ul></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-802e-8a30-f2e3df9225ef" class="bulleted-list"><li style="list-style-type:disc"><strong>Other Specific Information</strong>: This may include headers, query parameters, and body content.</li></ul></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80bb-8210-c21e355ad82f" class="">Additionally for the JWT Authentication, you need:</p></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-808f-96cc-e20b3883b703" class="bulleted-list"><li style="list-style-type:disc"><strong>Location of JWT Token in Auth Response</strong>: Specify where the JWT is located in the response (e.g., jwt, access_token).</li></ul></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-805f-9c94-d3545c56342e" class="bulleted-list"><li style="list-style-type:disc"><strong>Token Type (Optional)</strong>: Define the type of token if required by the API (e.g., Bearer).</li></ul></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-800e-b355-f61b26b6f690" class="bulleted-list"><li style="list-style-type:disc"><strong>Auth Header Name (Optional)</strong>: Enter the header name used for authorization, such as Authorization.</li></ul></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-803c-aefc-d5fe751c7268" class="">The HTTP API integration can work with many different APIs, so having the right documentation will help ensure you set everything up correctly.</p></div><div style="display:contents" dir="auto"><h3 id="1457e66e-b014-8061-8916-e5e6ac9c7be2" class="">Step-by-step tutorial on using the HTTP API integration</h3></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-809d-966c-f7eaa795776a" class="">Follow this simple step-by-step guide to set up your HTTP API integration. We’ll be going over the entire enrichment panel, but for some types of requests and APIs you may not need to go through everything.</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-809a-8f0e-da6459e228f5" class=""><strong>Step 1: </strong>Enter JWT Token Details</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8034-acaa-e4eb47adda65" class="">Provide the necessary information to configure JWT authentication:</p></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-8005-8dc9-e23a4ba84f60" class="bulleted-list"><li style="list-style-type:disc"><strong>Location of JWT Token in Auth Response</strong>: Input the key where the JWT is located in the API’s response (e.g., jwt, access_token). Refer to your API documentation for the exact key name.</li></ul></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-803d-8607-fa59f26cd312" class="bulleted-list"><li style="list-style-type:disc"><strong>Token Type</strong> (Optional): Specify the type of token (e.g., Bearer) if required by the API. This will be prefixed to the token in the authorization header. Defaults to Bearer if not specified.</li></ul></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-80cc-8c70-e4404fbf95c5" class="bulleted-list"><li style="list-style-type:disc"><strong>Auth Header Name</strong> (Optional): Enter the name of the authorization header expected by the API (e.g., Authorization). This defaults to Authorization if not specified.</li></ul></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8043-bed9-de9c4060c38f" class="">These fields ensure that the JWT is correctly identified, formatted, and sent in API requests.</p></div><div style="display:contents" dir="ltr"><figure id="1457e66e-b014-8047-80d9-ed73cdf27bc8" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-11-20_at_22.59.302x.png"><img style="width:711.9921875px" src="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-11-20_at_22.59.302x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-801e-a149-c84a4fec9446" class=""><strong>Step 2: </strong>Select HTTP method</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8012-a52a-d47d4fc775b1" class="">Define the type of action you want to perform on the server. Choose one of the following methods:</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80ac-becd-fddc5beebc4f" class=""><strong>GET</strong>: Retrieve data from the server without making any changes.<div class="indented"><div style="display:contents" dir="auto"><p id="caf82042-e93e-427c-bc44-f2eb22df1ae5" class="">Example: Use GET to request a list of users from the API.</p></div></div></p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8091-8db8-e0ab079b2e62" class=""><strong>POST</strong>: Send data to the server, typically to create something new.<div class="indented"><div style="display:contents" dir="auto"><p id="00476816-383d-40b6-9af2-d3506ba06d38" class="">Example: Use POST to send user details and create a new user.</p></div></div></p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-806f-b1f4-d87cc36e81f0" class=""><strong>PUT</strong>: Update an existing item or resource on the server.<div class="indented"><div style="display:contents" dir="auto"><p id="acdfb567-c8a2-4fc8-943f-9ed07cf128f1" class="">Example: Use PUT to update user information like changing their email.</p></div></div></p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8037-b0f6-cacd695324a1" class=""><strong>DELETE</strong>: Remove something from the server, such as deleting a record.<div class="indented"><div style="display:contents" dir="auto"><p id="0b65a120-714e-4476-a570-945c11fedfff" class="">Example: Use DELETE to remove a user from the system.</p></div></div></p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80a7-8915-e7b292a11ce7" class=""><strong>PATCH</strong>: Partially update an existing item or resource on the server.<div class="indented"><div style="display:contents" dir="auto"><p id="1457e66e-b014-8015-8daf-c098d15476c7" class="">Example: Use PATCH to update just the user’s phone number while leaving other details unchanged.</p></div></div></p></div><div style="display:contents" dir="ltr"><figure id="1457e66e-b014-80cf-bf1b-ddb6eef05ba5" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-11-20_at_23.07.462x.png"><img style="width:711.9921875px" src="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-11-20_at_23.07.462x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8005-b166-cfeb59c63d36" class=""><strong>Step 2: </strong>Define the API endpoint</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-800d-9c34-dcdf38f9c55d" class="">Enter the URL of the API endpoint you want to interact with. This is the address where the request will be sent, allowing your Clay table to communicate with the server.</p></div><div style="display:contents" dir="ltr"><figure id="1457e66e-b014-8061-88cc-ea5258406a18" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_11.24.00.png"><img style="width:432px" src="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_11.24.00.png"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="1457e66e-b014-8025-b75f-c1b00399c003" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.27.08.png"><img style="width:580.95166015625px" src="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.27.08.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80d8-9140-ce084074abf6" class=""><strong>Step 3: </strong>Enter the JSON body for the request</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8085-b3e7-ddaaba18981a" class="">Specify the data you want to include in the body of your API request. This is typically used for <strong>POST</strong> and <strong>PUT</strong> requests, where you are submitting or updating data. The data must follow the rules of JSON formatting, which include:</p></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-80df-b6f9-c2459a2995c2" class="bulleted-list"><li style="list-style-type:disc">Strings are enclosed in quotes (e.g., &quot;name&quot;: &quot;Sam&quot;).</li></ul></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-8001-94db-c21e7b492bde" class="bulleted-list"><li style="list-style-type:disc">Booleans and numbers are <strong>not</strong> enclosed in quotes (e.g., &quot;age&quot;: 30).</li></ul></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-801d-b86c-c39b4c023d46" class="">Please note that when referencing dynamic variables using <code>/column</code>, you must also still follow JSON formatting. This means that for dynamic strings, you still need quotation marks, but for dynamic number variables you don’t. The exception here is where you have a number with trailing zeros (e.g. 0004), and in that case you’ll need to surround with quotation marks.</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8036-b20a-c3902629925d" class="">For more guidance on JSON formatting, please visit <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON">this guide</a>.</p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="1457e66e-b014-80f3-934a-fc8e5d999f59"><div style="font-size:1.5em"><span class="icon">💡</span></div><div style="width:100%"><div style="display:contents" dir="auto"><p id="11191162-f9bf-47e0-892a-c443c2bf98e3" class="">As of October 2024. you must enclose dynamic string variables in quotation marks when using the HTTP API enrichment column. For more information on this change check out this <a href="https://www.loom.com/share/5eb34faae5574887b26d90d9c68d1440?sid=679ea0ce-5151-4193-adbd-7790995dd8cb">video</a>.</p></div></div></figure></div><div style="display:contents" dir="ltr"><figure id="1457e66e-b014-8058-85ba-f76917730421" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.32.33.png"><img style="width:580.9943237304688px" src="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.32.33.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80f2-8720-fbda512a9c98" class=""><strong>Step 4 (Optional): </strong>Enter any header fields to set</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8035-bfb9-f17f641f90b1" class=""><strong>Headers</strong> are key-value pairs included in an HTTP request that provide additional information about the request. Unlike query strings, they are not visible in the URL and are typically used to send metadata. </p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80af-ad7a-fb3c676b57ee" class="">A common header is: <div class="indented"><div style="display:contents" dir="auto"><p id="25a67ef4-a3e8-41b0-ad5c-b37d6151c8b1" class=""><code>Content-Type</code><div class="indented"><div style="display:contents" dir="auto"><p id="90257cf8-4242-4035-b115-d80bfd29d69c" class="">Specifies the format of the data being sent in the body of the request, ensuring that the server knows how to interpret it.</p></div><div style="display:contents" dir="auto"><p id="91c1c857-2286-4301-922a-4c03fa5bc508" class="">Within Clay this will always be Content-Type: application/json</p></div></div></p></div></div></p></div><div style="display:contents" dir="ltr"><figure id="1457e66e-b014-808b-8f59-f809049b997b" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-11-20_at_23.12.302x.png"><img style="width:711.9765625px" src="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-11-20_at_23.12.302x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8018-8aeb-d87cf1d4c6c8" class=""><strong>Step 5 (Optional): </strong>Remove null and undefined values from the request</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80d1-8220-d233b40a3ea6" class="">Toggle this option to remove any fields in the request that are empty, null, or undefined. This helps prevent sending blank values to the API, avoiding potential data overwrites or errors caused by missing information.</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-801b-8372-def0ec10d0b9" class=""><strong>Step 6 (Optional): </strong>Define field paths to return</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80db-8d70-c7fd843853ee" class="">This field allows you to specify which parts of the API response you want to retrieve. If the response contains a lot of data but you only need specific fields, you can use this section to filter out unnecessary data.</p></div><div style="display:contents" dir="ltr"><figure id="1457e66e-b014-8029-82aa-fe8deea7ec2f" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.36.37.png"><img style="width:707.96875px" src="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.36.37.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80e4-96a9-d2dba00bbbe9" class=""><strong>Step 7 (Optional): Select auto-update and conditional run criteria</strong></p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80ba-864a-dbeb90227f61" class="">Auto-update: By default, this column will update whenever you add a new row. This is optional. Make sure to toggle this step off if you do not want to auto-update, however, you might run into stale data problems. For more information about how auto-update works, please read <a href="https://docs.clay.com/en/articles/9642165-auto-update-and-auto-dedupe-table">this brief guide</a>.</p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-806d-98b4-d125869eac8d" class="">Conditional run: If you want to only run this enrichment under set circumstances, you are able to input formulas where the column runs only if the formula is true. Learn more about conditional runs in <a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101#:~:text=Conditional%20runs%20(which%20make%20use,personal%20emails%20for%20all%20rows).">this Clay University lesson</a>.</p></div><div style="display:contents" dir="ltr"><figure id="1457e66e-b014-8086-8959-f81e3cb0fb5c" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.36.44.png"><img style="width:707.984375px" src="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.36.44.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-8060-98f9-c10e85664538" class=""><strong>Step 9 (Optional): Define rate limit</strong></p></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80d6-a768-e4eb747d6034" class="">This section allows you to control how many API requests can be sent within a given time frame. In the <strong>Request Limit</strong> field, specify the maximum number of allowed requests. In <strong>Duration (in ms)</strong>, enter the time window in milliseconds (e.g., 1000 ms equals 1 second) over which the request limit applies. This helps prevent exceeding API rate limits.</p></div><div style="display:contents" dir="ltr"><figure id="1457e66e-b014-80d6-8b1f-eb2af83a961b" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.36.51.png"><img style="width:707.98291015625px" src="HTTP%20API%20with%20JWT%20Authentication/CleanShot_2024-10-25_at_14.36.51.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="1457e66e-b014-806f-a89e-c3a7b4d1f661" class="">Interpreting HTTP API Error Codes</h3></div><div style="display:contents" dir="ltr"><table id="1457e66e-b014-800a-815b-c3036387bdd2" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="279021e8-b68a-4f54-bc4c-b95a09c7df86"><th id="C{WY" class="simple-table-header-color simple-table-header"><strong>Error Code</strong></th><th id="DfMT" class="simple-table-header-color simple-table-header" style="width:144.765625px"><strong>Output</strong></th><th id="~sf=" class="simple-table-header-color simple-table-header"><strong>Meaning</strong></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="d1277521-4d59-41d4-a695-1fcdc6fda4ec"><td id="C{WY" class="">200</td><td id="DfMT" class="" style="width:144.765625px">OK</td><td id="~sf=" class="">Things work well as expected</td></tr></div><div style="display:contents" dir="ltr"><tr id="bbc8e355-79df-49c2-af7c-e20315a3cd2c"><td id="C{WY" class="">400</td><td id="DfMT" class="" style="width:144.765625px">Bad Request</td><td id="~sf=" class="">There was an error in the request, like a body parse error</td></tr></div><div style="display:contents" dir="ltr"><tr id="24930b29-cb88-4f1c-ac3a-0997e139a0a9"><td id="C{WY" class="">401</td><td id="DfMT" class="" style="width:144.765625px">Unauthorized</td><td id="~sf=" class="">You do not have the right credentials (e.g. API key) to access this </td></tr></div><div style="display:contents" dir="ltr"><tr id="a33b090b-24f5-4868-8013-a55e6c48293e"><td id="C{WY" class="">402</td><td id="DfMT" class="" style="width:144.765625px">Request Failed</td><td id="~sf=" class="">The request was correct but could not be completed</td></tr></div><div style="display:contents" dir="ltr"><tr id="7a8e120c-1c50-408f-94d1-ffe4223e8edf"><td id="C{WY" class="">403</td><td id="DfMT" class="" style="width:144.765625px">Forbidden</td><td id="~sf=" class="">You don’t have permission to make this request based on API key</td></tr></div><div style="display:contents" dir="ltr"><tr id="9581d675-99ca-40a4-93a4-5b61b2b03985"><td id="C{WY" class="">404</td><td id="DfMT" class="" style="width:144.765625px">Not Found</td><td id="~sf=" class="">The resource you’re looking for does not exist. </td></tr></div><div style="display:contents" dir="ltr"><tr id="947a0558-000a-4f59-a55e-2df6f1181106"><td id="C{WY" class="">409</td><td id="DfMT" class="" style="width:144.765625px">Conflict</td><td id="~sf=" class="">Request conflicts with another request</td></tr></div><div style="display:contents" dir="ltr"><tr id="1407f497-29da-4b5e-b342-277ba5c30d13"><td id="C{WY" class="">429</td><td id="DfMT" class="" style="width:144.765625px">Too Many Requests</td><td id="~sf=" class="">You’re making too many requests in a short period. Define the rate limit to avoid this issue.</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><h2 id="1457e66e-b014-8045-894d-d69557b03de9" class="">Common Errors: Troubleshooting “Body parse output” 400 error</h2></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-803d-9b7a-dbdcc6660672" class="">The failed to parse body means that there is an error with the <strong>Body </strong>section of your Enrichment Panel input. There are a few pointers to troubleshooting this error:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1457e66e-b014-80c1-8ded-f28000ac05cf" class="numbered-list" start="1"><li><strong>Ensure that your key is surrounded by double quotes.</strong> If you&#x27;re using a dynamic column as your value, you need to include quotes around the dynamic column tag. If you need to combine plain text with a dynamic column tag, create a Formula column that combines them first, and then include that column (with quotes) in your body tag. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1457e66e-b014-801a-9321-de63236b7839" class="numbered-list" start="2"><li><strong>Punctuation and syntax</strong>. Ensure that your keys are separated by commas, and please be mindful of extra spaces, colons, and brackets as all details matter</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1457e66e-b014-808e-8042-f9069a70a23d" class="numbered-list" start="3"><li><strong>Hidden characters.</strong> When in doubt, copy and paste the body into a text editor to ensure that no extra characters are hidden. This will also help with catching hidden characters, which can be included in documentation.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1457e66e-b014-807b-86f3-d432c646999b" class="numbered-list" start="4"><li><strong>Provide the right API Key. </strong>Ensure that you are providing the right API key. This is especially relevant if a single data provider has multiple API keys (ex. Apollo). </li></ol></div><div style="display:contents" dir="auto"><p id="1457e66e-b014-80c5-9cec-dcac09703f7e" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="1457e66e-b014-80e4-9e2b-ea939aa29e4f" class="toggle"><li><details open=""><summary>To update</summary><div style="display:contents" dir="auto"><h2 id="2cb7567a-8f05-4d31-a590-78075b73558c" class="">Tricky Examples</h2></div><div style="display:contents" dir="auto"><h3 id="523deecd-8767-430f-bf75-4676804b861a" class="">Fullenrich had hidden characters</h3></div><div style="display:contents" dir="auto"><ul id="8a8d4eca-eb2a-4946-9220-b9c157e1acca" class="bulleted-list"><li style="list-style-type:disc">need </li></ul></div><div style="display:contents" dir="auto"><p id="3b571728-f964-46fa-8cfa-ce4338ffa684" class="">Three examples</p></div><div style="display:contents" dir="auto"><p id="1df4be17-19bd-431b-8a5e-23fef7da4b29" class="">Paste if there is a hidden editor</p></div><div style="display:contents" dir="auto"><p id="cbd62b72-8749-483b-8bd9-5fc61c10b98a" class="">Should we just put this inth e key</p></div><div style="display:contents" dir="auto"><p id="e920abdd-8ae4-48e7-a9e2-25b08243eb4b" class="">Common mistakes</p></div><div style="display:contents" dir="auto"><h3 id="c4ac9424-0af7-449c-b3a5-134e3a8fd6a5" class="">Different API Keys</h3></div><div style="display:contents" dir="auto"><p id="0c75254d-4910-45a7-895e-382becf81383" class="">Another tricky example you might encounter when accessing HTTP/API within Clay is that data providers might potentially have multiple API keys. For example, Apollo has many APIs you can create a key for, and so you must select the right key you’re trying to call. In this instance make sure your API key is the right one </p></div><div style="display:contents" dir="ltr"><figure id="a93cfbb4-b4cc-4433-b96d-986693b44ae3" class="image"><a href="HTTP%20API%20with%20JWT%20Authentication/image.png"><img style="width:507.984375px" src="HTTP%20API%20with%20JWT%20Authentication/image.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="a8af58c5-f2a2-4697-97a9-debc7931d5cd" class="">
+</p></div><div style="display:contents" dir="auto"><h3 id="69433978-5520-4e11-8ed3-6061123a4925" class="">Use Cases</h3></div><div style="display:contents" dir="auto"><p id="01e99c19-9c19-4ec6-9475-cb2e919c49c1" class="">Doc 1: Gong </p></div><div style="display:contents" dir="auto"><p id="5413a397-3310-402f-88dd-d919ddb52bb0" class="">Doc 2: Marketo + SDFC</p></div></details></li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

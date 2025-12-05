@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Comparison operators</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1527e66e-b014-8035-9804-d6c23dacfeb2" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Comparison operators</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-purple">Transform</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-red">Bleeding</span><span class="selected-value select-value-color-yellow">Quality</span></td></tr><tr class="property-row property-row-text"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/description_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Comments</th><td>Parent - Formulas? </td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>In Product Link?</th><td><span class="selected-value select-value-color-red">No</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-blue">Tables and workbooks</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/comparison-operators" class="url-value">https://www.clay.com/university/guide/comparison-operators</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="1527e66e-b014-80ee-9aa7-d5a8afb7396c" class="">A comparison operator evaluates the relationship between two values and returns a boolean value (<code>true</code> or <code>false</code>).</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-804e-bbf1-da9521e10381" class="">In Clay, these operators allow you to compare values to define conditions that can drive workflows and decision-making. For example, if a comparison operator evaluates to <code>true</code>, execute a specific action, and if <code>false</code>, take an alternative action.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8099-a6bf-c2cf966a3d48" class="">The most common comparison operators are:</p></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-801f-b385-e27dd1db89c3" class="bulleted-list"><li style="list-style-type:disc"><code>==</code> (Equal to): Returns true if the values are equal.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-8050-99b6-dd14242f9527" class="bulleted-list"><li style="list-style-type:disc"><code>!=</code> (Not equal to): Returns true if the values are not equal.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-8070-b6c0-de164fde7fb5" class="bulleted-list"><li style="list-style-type:disc"><code>&gt;</code> (Greater than): Returns true if the left value is greater than the right value.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-802a-a91e-ec8ec509e674" class="bulleted-list"><li style="list-style-type:disc"><code>&lt;</code> (Less than): Returns true if the left value is less than the right value.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-80f0-83bf-f332e145d242" class="bulleted-list"><li style="list-style-type:disc"><code>&gt;=</code> (Greater than or equal to): Returns true if the left value is greater than or equal to the right value.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-804c-b8d2-fdf5df7c5b6f" class="bulleted-list"><li style="list-style-type:disc"><code>&lt;=</code> (Less than or equal to): Returns true if the left value is less than or equal to the right value.</li></ul></div><div style="display:contents" dir="auto"><h2 id="1537e66e-b014-804e-99ed-d021dca9a28a" class="">Common use cases: When do you use comparison operators?</h2></div><div style="display:contents" dir="auto"><p id="2a3927a2-f93c-4521-a131-7dc995d75641" class="">Common applications of comparison operators in Clay workflows include:</p></div><div style="display:contents" dir="auto"><h3 id="d96a8273-8b9a-47bb-bb55-37a8a238cf47" class=""><strong>Conditional Branching</strong></h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8030-80c3-fa0f4f83e476" class="">Use operators to create if/then logic in your workflows.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8054-936a-fb6d99c9d8a4" class=""><strong>Examples</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-806b-a0e1-c4ea03241bc5" class="">If <code>lead.score &gt; 80</code>, mark as &quot;Hot Lead&quot;.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8092-bb39-df9b3eca93d1" class="">If <code>email.domain contains &quot;</code><code><a href="http://gmail.com">gmail.com</a></code><code>&quot;</code>, categorize as &quot;Personal Email&quot;.</p></div><div style="display:contents" dir="auto"><h3 id="c4dac702-4364-451a-8ea7-c48f6b57d25b" class=""><strong>Data Validation</strong></h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8061-baed-ed53c70873bd" class="">Verify data meets specific criteria before processing.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-805b-ab6a-dce2ca28a970" class=""><strong>Examples</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80ec-9070-d410af5fa893" class="">Ensure <code>company.revenue &gt;= 1000000</code> for enterprise leads.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80cb-9ae8-ef362bc0f24e" class="">Check if <code><a href="http://contact.name">contact.name</a></code><code> is not empty</code> before sending emails.</p></div><div style="display:contents" dir="auto"><h3 id="163996e1-995e-4656-86d4-4b403dace3f6" class=""><strong>Data Filtering</strong></h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8004-a971-e65352fd0e58" class="">Use the <strong>Filter</strong> feature to refine your table view by applying specific rules to include or exclude records.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8048-929a-dd718473a5b5" class=""><strong>Examples</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-808e-b0d5-d7d6af388a2a" class="">Filter where <code>date.created &gt; &quot;2024-01-01&quot;</code>.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8025-9b21-e3cf15518adc" class="">Exclude records where <code>status = &quot;Inactive&quot;</code>.</p></div><div style="display:contents" dir="auto"><h3 id="1537e66e-b014-80ea-9426-fcd2e25f05c9" class=""><strong>Lead Scoring</strong></h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80a6-9e07-e0836bbda86a" class="">Implement scoring rules based on multiple criteria.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8076-9556-ff69df6c9aa6" class=""><strong>Examples</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80ab-8b9e-dadcbb3b14f0" class="">If <code>employee_count &gt;= 500 AND industry = &quot;Technology&quot;</code>, add 20 points.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-807f-afee-f7ebb01f2f1b" class="">If <code>last_activity_date &lt;= &quot;30 days ago&quot;</code>, subtract 10 points.</p></div><div style="display:contents" dir="auto"><h2 id="f4d43d03-d5f6-488c-ad84-496b7a79e36f" class="">Comparison operators by data type</h2></div><div style="display:contents" dir="auto"><h3 id="cf5441f3-37a1-4a5e-9f74-d22db1668aec" class="">Numeric comparisons</h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80e5-b36c-f9a9f4093572" class="">Numeric operators allow you to compare numerical fields (e.g., Lead Score, Revenue) to apply rules or filter data.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-806c-aa5f-cbd062201714" class=""><strong>Equal To (</strong><code>=</code><strong>)</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8047-a47e-c4efb8de3994" class="">Filters records where the value matches exactly.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8080-a20a-d09edb19e798" class="">Example: Include rows where Lead Score = 50.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80eb-9986-cd3ba3619b98" class=""><strong>Not Equal To (</strong><code>!=</code><strong>)</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8059-b869-d50214f69ef0" class="">Excludes records where the value matches exactly.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80bb-9678-f842a0ed25f2" class="">Example: Exclude leads with Revenue = 0.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-807d-bd46-cc1b3a7a322a" class=""><strong>Greater Than (</strong><code>&gt;</code><strong>)</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8079-887a-f6ef05d33cb8" class="">Includes records where the value is greater than specified.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-808b-b3f8-e2936cc79b37" class="">Example: Show leads with Employee Count &gt; 500.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80e8-8c4c-f282e0c8b6fd" class=""><strong>Greater or Equal To (</strong><code>&gt;=</code><strong>)</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80d9-bde2-dc5b5b4e5248" class="">Includes records where the value is greater than or equal to specified.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80c2-809e-df686f6f0515" class="">Example: Include accounts with Revenue &gt;= 1,000,000.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-801f-9e65-cf2e91141691" class=""><strong>Less Than (</strong><code>&lt;</code><strong>)</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-800e-8011-ef414a6a343a" class="">Includes records where the value is less than specified.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8078-8679-e9507a9dc67f" class="">Example: Identify deals with Probability &lt; 50%.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8024-bb88-eb44b3ac9859" class=""><strong>Less or Equal To (</strong><code>&lt;=</code><strong>)</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8054-91fc-d86cc23e8a9b" class="">Includes records where the value is less than or equal to specified.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8019-a6f5-d701ab072ddc" class="">Example: Show tasks with Priority &lt;= 2.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80c8-908c-fa814131c0ce" class=""><strong>Is Empty</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80bc-bb6c-c9a33120c2da" class="">Filters records where the field is blank or missing.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80ee-814a-d53c5047c066" class="">Example: Find rows where Lead Score is empty.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8018-bd40-e25d30185e83" class=""><strong>Is Not Empty</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-801f-91b2-c641639a693f" class="">Filters records where the field contains a value.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80f6-a6e8-f3b5df934726" class="">Example: Exclude rows where Lead Score is missing.</p></div><div style="display:contents" dir="auto"><h3 id="1537e66e-b014-80f1-a315-ceac0d3cfcfb" class="">Strings comparisons</h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-801d-9f28-ec4dc0240cc2" class="">String operators compare text fields (e.g., Names, Email Domains, Industries) to match, include, or exclude records,</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80cd-b2e8-eb50162b4c92" class=""><strong>Equal To (</strong><code>=</code><strong>)</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8022-88c6-dba55616e25c" class="">Checks if the text matches the specified value exactly.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8099-9a5c-f1abad1ef66c" class=""><strong>Example</strong>: Filter leads where the first name is &quot;John.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8081-be08-dd4364243ed8" class=""><strong>Not Equal To (</strong><code>!=</code><strong>)</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-808e-869e-f1f1fadcf35e" class="">Excludes records where the text matches the specified value.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-805a-b933-ff5e2052142d" class=""><strong>Example</strong>: Exclude companies named &quot;Competitor Inc.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80c2-92ab-e5e10ecb91d6" class=""><strong>Contains</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80a7-a893-e64656102738" class="">Filters records that include the specified substring.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-803a-b47f-df6b88f90acf" class=""><strong>Example</strong>: Find email domains containing &quot;gmail&quot; (e.g., john@gmail.com).</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-804b-a37c-dfca02e31fd7" class=""><strong>Contains Any Of</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8056-837e-d3a1d7d82088" class="">Checks if the text contains any value from a list.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8011-9131-f425f42d0683" class=""><strong>Example</strong>: Filter industries containing &quot;Tech&quot; or &quot;Finance.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8005-ac2c-c393b47a7a3f" class=""><strong>Does Not Contain</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8046-b674-faf296c7b81c" class="">Excludes records that contain the specified substring.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80ae-9b8a-d220bfee5865" class=""><strong>Example</strong>: Filter out email domains like &quot;gmail.com.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80b2-bcf4-ccf0e981390c" class=""><strong>Does Not Contain Any Of</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8025-a6a5-f5da8ca2dc56" class="">Excludes records that contain any values from a specified list.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80fe-8e83-f1a98e555f82" class=""><strong>Example</strong>: Filter out industries containing &quot;Retail&quot; or &quot;Healthcare.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8032-aeed-e2a6932c5040" class=""><strong>Is Empty</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80f5-aef5-faa3bd82d38a" class="">Identifies records where the field is blank.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-808f-81f0-d785cba76b7a" class=""><strong>Example</strong>: Find leads missing a first name.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-803d-a976-f668cae5c97a" class=""><strong>Is Not Empty</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8005-955f-d770a0293d99" class="">Identifies records where the field contains any value.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80fa-9487-db0d82ec9893" class=""><strong>Example</strong>: Exclude leads with missing email addresses.</p></div><div style="display:contents" dir="auto"><h3 id="943e8ad3-31db-431c-a517-b3abc05930b9" class="">Date comparisons</h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8013-bcfa-fbf3d250e8d9" class="">Date operators compare date fields (e.g., Created At, Last Updated) to filter or evaluate records based on specific timeframes.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-803b-bb3d-f8f870322eb7" class=""><strong>Equal To</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8021-8a41-f785f0aa55ce" class=""><strong></strong>Filters records with a date matching the specified value exactly.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8055-9732-c455141b8afa" class=""><strong>Example</strong>: Find records created on &quot;2023-01-01.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8031-835a-e042a13d8c8b" class=""><strong>Not Equal To</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-808d-b071-c610d918b8b8" class=""><strong></strong>Excludes records with a specific date.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-802e-aa4c-e8f45c051de1" class=""><strong>Example</strong>: Exclude leads created on &quot;2023-01-01.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8070-81ed-cbb731d97f92" class=""><strong>Greater Than</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80f1-8d51-c154c6f9dbee" class=""><strong></strong>Filters records with dates after the specified value.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8095-adad-c62ee58dd71e" class=""><strong>Example</strong>: Show leads created after &quot;2023-01-01.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80dc-8193-c7e600507d3b" class=""><strong>Greater or Equal To</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80e6-b1e3-cf4e30b39360" class=""><strong></strong>Includes records created on or after the specified date.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-802e-b93c-ff1666847c91" class=""><strong>Example</strong>: Find tasks due on or after &quot;2023-01-01.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80fe-af02-c9dcb1b79643" class=""><strong>Less Than</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8055-9ce2-cb52526de379" class=""><strong></strong>Filters records with dates before the specified value.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80e7-812a-c59e2a54332f" class=""><strong>Example</strong>: Show leads created before &quot;2023-01-01.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8082-9805-c105f5978bea" class=""><strong>Less or Equal To</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80f0-b3ac-ffc1ec15af8d" class=""><strong></strong>Includes records created on or before the specified date.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8099-a6ba-f0e063d57cf2" class=""><strong>Example</strong>: Find leads created on or before &quot;2023-01-01.&quot;</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80e8-a540-fc4c331c757f" class=""><strong>Is Empty</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8027-ab64-ebbd4f9eb3d1" class=""><strong></strong>Identifies records with no date value in the field.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80f4-95f6-f0edb71eca61" class=""><strong>Example</strong>: Find leads missing a &quot;Created At&quot; timestamp.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-801a-9f32-de170ff8895c" class=""><strong>Is Not Empty</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8088-912e-c8c44f314ac9" class=""><strong></strong>Identifies records with a date value in the field.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8045-86ca-ff1d5396ecd6" class=""><strong>Example</strong>: Exclude records without a &quot;Created At&quot; timestamp.</p></div><div style="display:contents" dir="auto"><h2 id="d6ddd6a9-afa3-4de3-9505-ff5a213f9ee9" class="">Best Practices</h2></div><div style="display:contents" dir="auto"><ul id="ee24eb44-7bb9-4890-b140-a165b3a0cf3e" class="bulleted-list"><li style="list-style-type:disc">Test edge cases thoroughly, including empty fields and boundary values</li></ul></div><div style="display:contents" dir="auto"><ul id="a567adfa-9862-4c5f-b2d0-c625fc34d512" class="bulleted-list"><li style="list-style-type:disc">Include validation for missing or incorrect data</li></ul></div><div style="display:contents" dir="auto"><ul id="9899110d-d8f2-4a07-9ee2-dd9afe3d1eb5" class="bulleted-list"><li style="list-style-type:disc">Provide clear error handling in formulas</li></ul></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8018-8522-e88ef02be8c5" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

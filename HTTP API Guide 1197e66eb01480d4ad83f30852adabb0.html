@@ -1,0 +1,740 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>HTTP API Guide</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1197e66e-b014-80d4-ad83-f30852adabb0" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">HTTP API Guide</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-yellow">Getting Started - Clay Core</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-green"><div class="status-dot status-dot-color-green"></div>Live</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-green">Good to Go</span></td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/Docs-for-2877e66eb0148177974def6921b53bbe?pvs=21"><img class="icon" src="Credit%20Usage/Document.png"/>Docs for @@Not found</a>, <a href="https://www.notion.so/HTTP-API-as-a-Source-2ae7e66eb01481c784ece7d864edea1b?pvs=21">HTTP API as a Source</a>, <a href="https://www.notion.so/Update-HTTP-API-Integration-Doc-2ae7e66eb014815c8935caf898f58e45?pvs=21">Update HTTP API Integration Doc</a>, <a href="https://www.notion.so/Audit-for-HTTP-API-Guide-2b07e66eb014807fa13fcb36f851640a?pvs=21">Audit for HTTP API Guide </a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>1</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-brown">Integrations</span></td></tr><tr class="property-row property-row-person"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/friends_gray.svg" style="width:14px;height:14px;display:block"/></span>Collaborator</th><td><span class="user"><img src="HTTP%20API%20Guide/Screen_Shot_2024-05-17_at_2.18.59_PM.png" class="icon user-icon"/>Tanvi Reddy </span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/http-api-integration-overview" class="url-value">https://www.clay.com/university/guide/http-api-integration-overview</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="f0e77a94-6f07-4743-b78a-aaec2ab04ee0" class="">HTTP API helps you send or retrieve data from any tool or database using an API endpoint. From pulling Gong transcripts into your Clay table to referencing Marketo&#x27;s API, you can call any API, even if Clay does not offer a native integration.</p></div><div style="display:contents" dir="auto"><p id="bcbbdabc-9fa6-4b49-84d4-1274864bd886" class="">An <strong>HTTP API</strong> uses HTTP methods (GET, POST, PUT, DELETE) to enable communication between different systems. An API is a set of defined rules that allow applications to interact with each other, while HTTP is the protocol that defines how these requests and responses are formatted and transmitted.</p></div><div style="display:contents" dir="auto"><h3 id="0d280387-3292-4da7-a47b-efb2f92bb440" class="">Common use cases</h3></div><div style="display:contents" dir="auto"><ul id="c3054779-1f56-4bfa-aa36-fdbf0038016c" class="bulleted-list"><li style="list-style-type:disc">Pull customer data from your CRM.</li></ul></div><div style="display:contents" dir="auto"><ul id="edc3deb9-97db-46fe-b061-4de2c72ee2e4" class="bulleted-list"><li style="list-style-type:disc">Create leads in your marketing platform.</li></ul></div><div style="display:contents" dir="auto"><ul id="b627dee0-9765-4b0c-bb38-89a55f295601" class="bulleted-list"><li style="list-style-type:disc">Update contact information in your database.</li></ul></div><div style="display:contents" dir="auto"><ul id="35bd379c-55cf-48d1-846e-bb9523121cc4" class="bulleted-list"><li style="list-style-type:disc">Access public datasets (NYC Open Data, government APIs).</li></ul></div><div style="display:contents" dir="auto"><ul id="d1c71e17-888f-4210-9354-ecae0ef7fb2c" class="bulleted-list"><li style="list-style-type:disc">Connect to custom tools without native Clay integrations.</li></ul></div><div style="display:contents" dir="auto"><h2 id="587f5a57-bd76-489f-bb94-cbae1c0fbbe6" class="">Choose your path</h2></div><div style="display:contents" dir="auto"><p id="5b19aa52-c48b-4427-b64c-bf7bada8e051" class="">Before you begin, decide which approach fits your needs.</p></div><div style="display:contents" dir="auto"><h3 id="3b824618-17f2-4738-95f1-b2ee434961fe" class="">🔄 HTTP API enrichment (most common)</h3></div><div style="display:contents" dir="auto"><p id="333ec31c-b048-4cd7-ae61-afebace67e0f" class="">Use this when you want to add API data to existing rows in your Clay table.</p></div><div style="display:contents" dir="auto"><ul id="2ba48080-3da1-48db-ae78-7ff4ebc13894" class="bulleted-list"><li style="list-style-type:disc">✅ Process data row by row.</li></ul></div><div style="display:contents" dir="auto"><ul id="111ead94-5a40-43cf-b154-2cf1795064ee" class="bulleted-list"><li style="list-style-type:disc">✅ Add information to existing records.</li></ul></div><div style="display:contents" dir="auto"><ul id="a56b7864-3cc4-4094-9c34-35e0bc02ba54" class="bulleted-list"><li style="list-style-type:disc">✅ Works with any API endpoint.</li></ul></div><div style="display:contents" dir="auto"><p id="a54928e2-cafc-472c-9a73-0d0ea362854f" class="">👉 Jump to enrichment setup (see below).</p></div><div style="display:contents" dir="auto"><h3 id="f961533d-9c05-4518-874c-000cfab701ef" class="">📥 HTTP API as source</h3></div><div style="display:contents" dir="auto"><p id="05bb6378-d779-4454-ad7f-992bcd6988f8" class="">Use this when you want to import data from an API to create a new table.</p></div><div style="display:contents" dir="auto"><ul id="15941b58-e550-44b7-bfe6-eeae5c8c7f68" class="bulleted-list"><li style="list-style-type:disc">✅ Import datasets from external APIs.</li></ul></div><div style="display:contents" dir="auto"><ul id="4ead3e36-3ed2-4e0b-b9e3-6c3f38a91da0" class="bulleted-list"><li style="list-style-type:disc">✅ Build lists from third-party services.</li></ul></div><div style="display:contents" dir="auto"><ul id="3cc0b74a-c750-4f45-a237-3f69ad936669" class="bulleted-list"><li style="list-style-type:disc">✅ Start workflows with external data.</li></ul></div><div style="display:contents" dir="auto"><ul id="fc0f8e84-2ce0-44fd-9bde-493c54352a1f" class="bulleted-list"><li style="list-style-type:disc">⚠️ Note: No pagination support currently.</li></ul></div><div style="display:contents" dir="auto"><p id="a689fb21-5873-40bd-b6cb-1c37a78c8a58" class="">👉 Jump to source setup (see below).</p></div><div style="display:contents" dir="auto"><h3 id="5b797c64-6409-40af-953a-13b6337d5dd6" class="">Not sure which to choose?</h3></div><div style="display:contents" dir="auto"><ul id="6cc4347e-b287-43fa-a2c0-55c6d05cfe69" class="bulleted-list"><li style="list-style-type:disc"><strong>Already have a list</strong> of companies, people, or records in Clay? → Use <strong>enrichment</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="26f8c470-f8cc-4ce0-ac8b-430f68c49e93" class="bulleted-list"><li style="list-style-type:disc"><strong>Need to pull a list</strong> from an external API? → Use <strong>as source</strong></li></ul></div><div style="display:contents" dir="auto"><h2 id="89c5ff97-225c-4550-a056-a0f04bac8d85" class="">HTTP API enrichment</h2></div><div style="display:contents" dir="auto"><h3 id="ae8bb337-0696-4b4f-9afb-4469d5946f12" class="">Prerequisites</h3></div><div style="display:contents" dir="auto"><p id="3df25c75-48da-4c84-87d9-dcdee21438df" class="">Before configuring HTTP API, gather these details from your API documentation:</p></div><div style="display:contents" dir="auto"><ul id="a7c8b0cb-52bc-4363-9e28-ddf77a4b622f" class="bulleted-list"><li style="list-style-type:disc"><strong>HTTP method</strong>: GET, POST, PUT, or DELETE</li></ul></div><div style="display:contents" dir="auto"><ul id="3db09d05-b814-4355-8391-7accd261c21c" class="bulleted-list"><li style="list-style-type:disc"><strong>Endpoint URL</strong>: The specific API endpoint address</li></ul></div><div style="display:contents" dir="auto"><ul id="97127a0e-47e7-4f19-8850-509621fd55f0" class="bulleted-list"><li style="list-style-type:disc"><strong>Authentication</strong>: API key, bearer token, or other credentials</li></ul></div><div style="display:contents" dir="auto"><ul id="f77813a0-a89b-4424-b603-1de38c261d4c" class="bulleted-list"><li style="list-style-type:disc"><strong>Parameters</strong>: Headers, query parameters, or body content as specified by the API</li></ul></div><div style="display:contents" dir="auto"><p id="2338430b-e757-47e3-a067-f3dd2d6554f2" class=""><strong>Pro tip</strong>: Always have the API documentation open before setting up HTTP API. Search for &quot;{Platform_name} API Documentation&quot; online (e.g., &quot;Gong API Documentation&quot;).</p></div><div style="display:contents" dir="auto"><h3 id="c352875e-d2d4-4c52-bba9-71280503cd6d" class="">Setup method: choose your approach</h3></div><div style="display:contents" dir="auto"><p id="ac0ab572-093e-41df-ba0d-f0284b416ce8" class="">When you add HTTP API to your table, you&#x27;ll see two tabs: <strong>Generate</strong> (AI-assisted) and <strong>Configure</strong> (manual). Choose the method that works best for you.</p></div><div style="display:contents" dir="auto"><h2 id="4727bf5f-e1d6-4229-907c-621bce79bfda" class="">⭐ Option A: AI-assisted setup (recommended)</h2></div><div style="display:contents" dir="auto"><p id="91f35462-6a76-42ae-8564-7c9dde059125" class="">Clay&#x27;s <strong>Sculptor</strong> feature uses AI to automatically generate HTTP API configurations from natural language descriptions. This is now the default and recommended approach for most users.</p></div><div style="display:contents" dir="auto"><h3 id="80453796-0b34-45b6-9352-d16d5ca61db2" class="">When to use AI-assisted setup</h3></div><div style="display:contents" dir="auto"><ul id="5abdd0e9-7c6c-4681-83b0-4a7e9e74cbbb" class="bulleted-list"><li style="list-style-type:disc">✅ You have API documentation available.</li></ul></div><div style="display:contents" dir="auto"><ul id="9e3bb949-a324-4130-85e4-85821017bf86" class="bulleted-list"><li style="list-style-type:disc">✅ You want faster, error-free setup.</li></ul></div><div style="display:contents" dir="auto"><ul id="2a44f18a-cfa4-4ab7-8611-c3cb6a6d8411" class="bulleted-list"><li style="list-style-type:disc">✅ You&#x27;re not familiar with API configuration.</li></ul></div><div style="display:contents" dir="auto"><ul id="e521fb9a-57bb-4414-b42e-b844fea56a2c" class="bulleted-list"><li style="list-style-type:disc">✅ You want to avoid manual JSON formatting.</li></ul></div><div style="display:contents" dir="auto"><p id="f8b29ea4-fead-4fd6-80ab-4def0745f5d3" class="">95% of users find AI-assisted setup faster and more reliable than manual configuration.</p></div><div style="display:contents" dir="auto"><h3 id="1dc08752-d2f6-4896-be46-6f03d96d7ee7" class="">How it works</h3></div><div style="display:contents" dir="auto"><p id="40799b25-22fd-46a0-9c91-39bb61d06c6b" class=""><strong>Step 1: Add HTTP API enrichment</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="24203b52-3b9b-4ff7-909a-1aaac8e0ec05" class="numbered-list" start="1"><li>Open your Clay table.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="122a5400-d9ce-4608-9bb7-c4a4151d2dce" class="numbered-list" start="2"><li>Click <strong>Add enrichment</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="dc993a44-d710-4347-9a19-df6e0ebb8c6f" class="numbered-list" start="3"><li>Search for and select <strong>HTTP API</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1b92baa4-d240-4ac3-9886-c89cc263884f" class="numbered-list" start="4"><li>You&#x27;ll automatically land on the <strong>Generate</strong> tab.</li></ol></div><div style="display:contents" dir="auto"><p id="021f2500-f927-4d8b-abac-48e072c13db4" class=""><strong>Step 2: Describe what you want</strong></p></div><div style="display:contents" dir="auto"><p id="d2bfd8d8-bb97-4f31-b45f-9df5b965cbc1" class="">In natural language, describe what you want to accomplish.</p></div><div style="display:contents" dir="auto"><p id="0c556195-af93-4cac-b3d0-13117bfe67bf" class=""><strong>Examples:</strong></p></div><div style="display:contents" dir="auto"><ul id="ec0dfbf9-d3a9-4d68-aa9a-7146c60b3816" class="bulleted-list"><li style="list-style-type:disc">&quot;Find me the average temperature using OpenMeteo, using latitude and longitude&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="39a16a47-e9c5-423d-962e-1860b74685f7" class="bulleted-list"><li style="list-style-type:disc">&quot;Get customer data from Stripe using customer ID&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="defcb58a-5aef-4b4a-b58f-ff481828ad0f" class="bulleted-list"><li style="list-style-type:disc">&quot;Create a new contact in HubSpot with name and email&quot;</li></ul></div><div style="display:contents" dir="auto"><p id="f96c7a7e-f437-49d6-9251-14cec0ea18dc" class=""><strong>You don&#x27;t need to specify:</strong></p></div><div style="display:contents" dir="auto"><ul id="c1415e7b-b590-4542-885b-e7f340d41a44" class="bulleted-list"><li style="list-style-type:disc">Exact column names</li></ul></div><div style="display:contents" dir="auto"><ul id="04e2c747-6221-4301-bedf-6cdb58db2ead" class="bulleted-list"><li style="list-style-type:disc">Technical parameters</li></ul></div><div style="display:contents" dir="auto"><ul id="b49cf317-1886-44f2-a410-53917e878082" class="bulleted-list"><li style="list-style-type:disc">HTTP methods</li></ul></div><div style="display:contents" dir="auto"><ul id="0ef5d2a2-a87d-40a1-80ce-3f0a7a863636" class="bulleted-list"><li style="list-style-type:disc">Header formatting</li></ul></div><div style="display:contents" dir="auto"><p id="6b40d638-34ac-48cf-9bf0-c6e6e802dc34" class=""><strong>Step 3: Add API documentation (optional)</strong></p></div><div style="display:contents" dir="auto"><p id="38c21c8f-8e4d-4297-9434-56d1ce2b0bb6" class="">Paste a link to the API&#x27;s documentation. This helps Sculptor better understand the API&#x27;s capabilities and improve accuracy.</p></div><div style="display:contents" dir="auto"><p id="ba080944-02d1-4bbb-b8a2-3fd543d078fd" class="">While helpful, Sculptor can often figure out the configuration without it.</p></div><div style="display:contents" dir="auto"><p id="897610de-aa7a-4620-a3ef-e82efaf57f0c" class=""><strong>Step 4: Generate configuration</strong></p></div><div style="display:contents" dir="auto"><p id="ee4fe852-3da7-41f5-bf3a-a807b4552786" class="">Click <strong>Generate API connection</strong>.</p></div><div style="display:contents" dir="auto"><p id="4bb0efce-b009-45ee-97ff-3a0972f880cb" class="">Sculptor will automatically:</p></div><div style="display:contents" dir="auto"><ul id="a40e99c3-82ab-4c50-947b-a3f6b8246d7d" class="bulleted-list"><li style="list-style-type:disc">Map your table columns to API parameters.</li></ul></div><div style="display:contents" dir="auto"><ul id="626fe739-c71e-433f-992f-cfeaa0d18bdd" class="bulleted-list"><li style="list-style-type:disc">Select the correct endpoint and method.</li></ul></div><div style="display:contents" dir="auto"><ul id="4375e0f1-4c4f-4484-b9ea-c2d82eb1225b" class="bulleted-list"><li style="list-style-type:disc">Configure query parameters and optional fields.</li></ul></div><div style="display:contents" dir="auto"><ul id="29bf4389-a605-49ba-8df9-b5f0ebbe65d1" class="bulleted-list"><li style="list-style-type:disc">Set up authentication headers.</li></ul></div><div style="display:contents" dir="auto"><ul id="40bc972c-f11d-4ed1-a7ee-3b69edc494aa" class="bulleted-list"><li style="list-style-type:disc">Structure the request body for POST/PUT requests.</li></ul></div><div style="display:contents" dir="auto"><p id="67dc7afb-dbd9-47f4-b8f9-63e097732ba8" class=""><strong>⏱️ Note</strong>: Processing time can vary. Be patient while Sculptor analyzes your request.</p></div><div style="display:contents" dir="auto"><p id="2f03bb80-7102-49f7-8a15-eebbc145572b" class=""><strong>Step 5: Review the configuration</strong></p></div><div style="display:contents" dir="auto"><p id="67838229-1d74-49c5-ae12-493a7af85f53" class="">Sculptor shows you a summary of what it configured:</p></div><div style="display:contents" dir="auto"><ul id="644bd1b8-dd9e-4d7c-860e-232f981f12b1" class="bulleted-list"><li style="list-style-type:disc">Which columns were mapped</li></ul></div><div style="display:contents" dir="auto"><ul id="ee8c14e8-d81a-4ffa-8825-d5c81e274062" class="bulleted-list"><li style="list-style-type:disc">What optional fields were set</li></ul></div><div style="display:contents" dir="auto"><ul id="82e09052-1ae6-4cb4-adc7-65dd51dc29de" class="bulleted-list"><li style="list-style-type:disc">Authentication setup</li></ul></div><div style="display:contents" dir="auto"><ul id="abfa2aae-cb2e-4156-9c2a-e23078864324" class="bulleted-list"><li style="list-style-type:disc">Request structure</li></ul></div><div style="display:contents" dir="auto"><p id="c069cbb0-a477-4110-9530-16dc73862696" class=""><strong>Step 6: Test before running</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="51797f0a-e744-4844-ab72-e5c9e748aedc" class="numbered-list" start="1"><li>Switch to the <strong>Configure</strong> tab to review detailed settings.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="05805c89-17dc-499a-84d4-7fcda25c1dd3" class="numbered-list" start="2"><li>Click <strong>Test</strong> to run on a single row.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="742f7bcd-b9d1-4883-b5c5-bcc169fdd182" class="numbered-list" start="3"><li>Verify the response data matches your needs.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="14440ba6-0a94-4481-a31d-f7e2101c90d9" class="numbered-list" start="4"><li>Adjust any settings if needed.</li></ol></div><div style="display:contents" dir="auto"><p id="3ef7c898-584d-4d0d-9912-c99d33d8b9d2" class=""><strong>Step 7: Run on your table</strong></p></div><div style="display:contents" dir="auto"><p id="da87c435-301e-48aa-8b8a-eb9f70287b9e" class="">Once verified, run the enrichment on your full table.</p></div><div style="display:contents" dir="auto"><h3 id="12e19e7b-5df9-45d5-856d-70c908f54680" class="">Troubleshooting with AI</h3></div><div style="display:contents" dir="auto"><p id="86d2e009-06fb-4e23-9863-ca01116de74b" class="">If you encounter errors, you can use Sculptor to help diagnose issues:</p></div><div style="display:contents" dir="auto"><ul id="10850615-f3ec-4fb2-94cd-435dfecb4a96" class="bulleted-list"><li style="list-style-type:disc">Paste error messages for suggested fixes.</li></ul></div><div style="display:contents" dir="auto"><ul id="efd8568e-a4d7-440d-b8c0-91aa692b9524" class="bulleted-list"><li style="list-style-type:disc">Share API docs to verify configuration.</li></ul></div><div style="display:contents" dir="auto"><ul id="56ce2ee2-470e-41d7-810c-8d66240493a3" class="bulleted-list"><li style="list-style-type:disc">Get help interpreting unexpected responses.</li></ul></div><div style="display:contents" dir="auto"><p id="246f9242-5532-478f-8602-9604d6b80151" class="">Sculptor understands common API patterns and can guide you through authentication issues, body formatting problems, and other configuration challenges.</p></div><div style="display:contents" dir="auto"><h3 id="2bb6835a-8da9-4887-bd4e-686f023b4833" class="">Tips for best results</h3></div><div style="display:contents" dir="auto"><ul id="a478e247-3d53-4a22-9e82-ca9f495655b1" class="bulleted-list"><li style="list-style-type:disc"><strong>Provide complete information</strong>: Share the full API documentation URL when possible.</li></ul></div><div style="display:contents" dir="auto"><ul id="8a67e494-fb82-48e6-ad0a-ea456830e535" class="bulleted-list"><li style="list-style-type:disc"><strong>Review before running</strong>: Verify the AI-generated configuration makes sense.</li></ul></div><div style="display:contents" dir="auto"><ul id="0cbb7cea-3cc2-4c88-a415-7f56562fc8b8" class="bulleted-list"><li style="list-style-type:disc"><strong>Test first</strong>: Run on a single row before processing your entire table.</li></ul></div><div style="display:contents" dir="auto"><ul id="7e0d62d0-d4d3-4c57-9918-6ce368e15eef" class="bulleted-list"><li style="list-style-type:disc"><strong>Save as template</strong>: After successful setup, save your configuration for future use.</li></ul></div><div style="display:contents" dir="auto"><h2 id="2dedb12a-c2c2-434d-a785-101494e8ca6f" class="">Option B: Manual configuration</h2></div><div style="display:contents" dir="auto"><p id="8c5b3cd5-a6f3-4025-ad1d-f25ac447439b" class="">Choose manual configuration if you need precise control or have complex requirements. You can also switch to the <strong>Configure</strong> tab at any time to adjust AI-generated settings.</p></div><div style="display:contents" dir="auto"><h3 id="ceac4a11-92b0-4943-bcee-0b61ee32f0d6" class="">Step 1: HTTP method</h3></div><div style="display:contents" dir="auto"><p id="f7e4b2d5-d278-4461-8574-4b95b7a76cd0" class="">Select the HTTP method based on what you want to do:</p></div><div style="display:contents" dir="auto"><ul id="a545324a-0197-4bb7-a607-d8608faeea0c" class="bulleted-list"><li style="list-style-type:disc"><strong>GET</strong> - Retrieve data (e.g., pull customer data from your CRM, fetch a list of users)</li></ul></div><div style="display:contents" dir="auto"><ul id="87c222bd-a151-4ae0-a097-0c2d021c2837" class="bulleted-list"><li style="list-style-type:disc"><strong>POST</strong> - Create new data (e.g., create a new lead in your marketing platform, create a new contact)</li></ul></div><div style="display:contents" dir="auto"><ul id="8d516192-47c1-4682-b345-22ae20febc84" class="bulleted-list"><li style="list-style-type:disc"><strong>PUT</strong> - Update existing data (e.g., update contact information in your database, modify user information)</li></ul></div><div style="display:contents" dir="auto"><ul id="4e350ff8-fa23-4dec-8732-788b57365644" class="bulleted-list"><li style="list-style-type:disc"><strong>DELETE</strong> - Remove data (e.g., remove outdated records, delete a record)</li></ul></div><div style="display:contents" dir="auto"><h3 id="b6dbef8d-b9ce-44bc-b3d4-a42a73cd249f" class="">Step 2: API endpoint URL</h3></div><div style="display:contents" dir="auto"><p id="55bbce46-0fce-48e2-b9ce-bd9349edc7fc" class="">Enter the complete URL where your request will be sent.</p></div><div style="display:contents" dir="auto"><h3 id="3ea43a83-2a8b-418f-829a-3011a531a3f3" class="">Step 3: Query string parameters</h3></div><div style="display:contents" dir="auto"><p id="2b4f6952-6ce4-4b38-9731-c5bfa2d0e601" class="">Add parameters to filter or refine your request. These appear in the URL after a <code>?</code> symbol.</p></div><div style="display:contents" dir="auto"><p id="63b390a3-51c1-4cb3-a9e9-54954c4b1789" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><ul id="2b07e66e-b014-801c-b7a5-d9bb1dd7f337" class="bulleted-list"><li style="list-style-type:disc"><strong>Key:</strong> email + <strong>Value:</strong> /Email Column</li></ul></div><div style="display:contents" dir="auto"><ul id="2b07e66e-b014-8033-9c92-ea5eb204d75c" class="bulleted-list"><li style="list-style-type:disc"><strong>Key:</strong> status + <strong>Value:</strong> active</li></ul></div><div style="display:contents" dir="auto"><h3 id="58a33738-1702-40e5-8dc4-a7e38a3b033f" class="">Step 4: JSON body</h3></div><div style="display:contents" dir="auto"><p id="4e0b0e0b-d23e-420e-a9a5-93559d39070d" class="">For POST and PUT requests, specify the data to send in the request body.</p></div><div style="display:contents" dir="auto"><p id="6cd6080b-a23b-4433-8234-f0b58c0ac6c2" class=""><strong>Important JSON formatting rules:</strong></p></div><div style="display:contents" dir="auto"><ul id="269f2a23-b5f6-4af4-9c27-4210076c992d" class="bulleted-list"><li style="list-style-type:disc">✅ String values need quotes: <code>&quot;name&quot;: &quot;Sam&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="ea90968f-b436-47f7-82eb-7784487cf8df" class="bulleted-list"><li style="list-style-type:disc">✅ Numbers and booleans don&#x27;t: <code>&quot;age&quot;: 30</code>, <code>&quot;active&quot;: true</code></li></ul></div><div style="display:contents" dir="auto"><ul id="d608ad93-403b-4c4c-a12f-2cbc2002e18d" class="bulleted-list"><li style="list-style-type:disc">✅ Dynamic column references for strings need quotes: <code>&quot;email&quot;: &quot;/Email Column&quot;</code></li></ul></div><div style="display:contents" dir="auto"><ul id="672e7fdc-337d-4409-90e4-eaea8e8c2ff3" class="bulleted-list"><li style="list-style-type:disc">✅ Dynamic column references for numbers don&#x27;t: <code>&quot;count&quot;: /Score Column</code></li></ul></div><div style="display:contents" dir="auto"><ul id="d3e83e64-9175-40a3-9665-126faac09c5d" class="bulleted-list"><li style="list-style-type:disc">⚠️ Exception: Numbers with trailing zeros (e.g., <code>0004</code>) need quotation marks</li></ul></div><div style="display:contents" dir="auto"><p id="4c9eaf71-e665-4c58-a584-20ce801d3548" class=""><strong>Example body configuration:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="e12400de-196c-45e1-a303-b1bccfd109e5" class="code code-wrap"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;firstName&quot;: &quot;/First Name Column&quot;,
+  &quot;lastName&quot;: &quot;/Last Name Column&quot;,
+  &quot;email&quot;: &quot;/Email Column&quot;,
+  &quot;score&quot;: /Score Column,
+  &quot;subscribed&quot;: true
+}</code></pre></div><div style="display:contents" dir="auto"><p id="729ec71b-03d7-4772-a00c-31706c653c8a" class=""><strong>Common mistake:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="f98572ab-c8bd-42e3-9340-ae768e27c2a9" class="code code-wrap"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">❌ Wrong: {&quot;name&quot;: /Name Column}
+✅ Correct: {&quot;name&quot;: &quot;/Name Column&quot;}
+
+❌ Wrong: {&quot;name&quot;: &quot;John&quot; &quot;age&quot;: 30}
+✅ Correct: {&quot;name&quot;: &quot;John&quot;, &quot;age&quot;: 30}</code></pre></div><div style="display:contents" dir="auto"><h3 id="90a7e074-e4f9-4b57-b3ac-334b45f8ed3f" class="">Step 5: Header fields</h3></div><div style="display:contents" dir="auto"><p id="453fc24b-4d01-44e0-85de-9a6db7cc9b8a" class="">Headers provide authentication and specify data formats. Add them as key-value pairs.</p></div><div style="display:contents" dir="auto"><p id="ff80381f-a6e3-4646-a6b5-affed9a9b4aa" class=""><strong>Common header examples:</strong></p></div><div style="display:contents" dir="auto"><p id="acae97c0-316c-4d69-858b-1d8f2b0704f8" class=""><strong>Authorization (bearer token):</strong></p></div><div style="display:contents" dir="auto"><ul id="2b07e66e-b014-80c0-8fc5-c30703a2e43b" class="bulleted-list"><li style="list-style-type:disc">Key: Authorization</li></ul></div><div style="display:contents" dir="auto"><ul id="2b07e66e-b014-80d9-8c9f-e66a4aff44c9" class="bulleted-list"><li style="list-style-type:disc">Value: Bearer YOUR_API_TOKEN_HERE</li></ul></div><div style="display:contents" dir="auto"><p id="78974e3c-9657-4af7-9ac2-3fe3e46fe7af" class=""><strong>API key in header:</strong></p></div><div style="display:contents" dir="auto"><ul id="c2c640a4-1f17-4fdc-89b2-40419c3d0b36" class="bulleted-list"><li style="list-style-type:disc">Key: X-API-Key</li></ul></div><div style="display:contents" dir="auto"><ul id="2b07e66e-b014-803a-b817-e5bca45578a2" class="bulleted-list"><li style="list-style-type:disc">Value: YOUR_API_KEY_HERE</li></ul></div><div style="display:contents" dir="auto"><p id="660c7661-81df-4c86-8338-ea3c607eeebc" class=""><strong>Content type (automatically set in Clay):</strong></p></div><div style="display:contents" dir="auto"><ul id="c93ab035-7a3d-4a91-9fca-dfd962502ddb" class="bulleted-list"><li style="list-style-type:disc">Key: Content-Type</li></ul></div><div style="display:contents" dir="auto"><ul id="2b07e66e-b014-801e-949d-c3543ec462ff" class="bulleted-list"><li style="list-style-type:disc">Value: application/json</li></ul></div><div style="display:contents" dir="auto"><p id="ab029b91-f8a9-44fe-bf65-546c953c458b" class=""><strong>⚠️ Common mistake</strong>: Some data providers (like Apollo) have different API keys for different endpoints. Make sure you&#x27;re using the correct key for your specific endpoint.</p></div><div style="display:contents" dir="auto"><h3 id="6b1bd396-817e-453f-b504-008170a802e1" class="">Step 6: Field paths to return</h3></div><div style="display:contents" dir="auto"><p id="b4227fd4-06dd-412f-a87e-b9eb503a2d3d" class="">Specify which parts of the API response you want to retrieve. Use this to filter out unnecessary data.</p></div><div style="display:contents" dir="auto"><p id="a461141b-c608-410f-9c6c-31ee02a1cb73" class=""><strong>Example API response:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="632f5387-4db8-4f9f-883b-2fac007a1e1a" class="code code-wrap"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;data&quot;: {
+    &quot;user&quot;: {
+      &quot;id&quot;: 12345,
+      &quot;name&quot;: &quot;John Doe&quot;,
+      &quot;email&quot;: &quot;john@example.com&quot;
+    }
+  }
+}</code></pre></div><div style="display:contents" dir="auto"><p id="21a77f50-17e7-4730-96c7-323a1c2dac3a" class=""><strong>Field path to extract email:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="48608991-daa0-43b8-aa5e-9cb2b45df96c" class="code code-wrap"><code class="language-undefined" style="white-space:pre-wrap;word-break:break-all">data.user.email</code></pre></div><div style="display:contents" dir="auto"><p id="01d8ed9c-e2a4-462c-8f0c-edce0f195c60" class=""><strong>This returns only:</strong> <code><a href="mailto:john@example.com">john@example.com</a></code></p></div><div style="display:contents" dir="auto"><p id="408cdffb-77a2-4758-b771-572856db0782" class=""><strong>Benefits:</strong> Faster processing, cleaner data, easier to work with.</p></div><div style="display:contents" dir="auto"><h3 id="ab74810e-56eb-4e82-90f0-5c5ba8c3e5f5" class="">Step 7: Rate limiting</h3></div><div style="display:contents" dir="auto"><p id="5426b96f-be18-4514-8e8f-338bfc10cd1e" class="">Control how many API requests you can send within a given time frame. Check your API documentation for rate limits.</p></div><div style="display:contents" dir="auto"><p id="86004814-e011-4c32-abd9-37a77242d47a" class=""><strong>Example configuration:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="7ff25126-36d5-4971-a2e0-5c9df74c197c" class="code code-wrap"><code class="language-undefined" style="white-space:pre-wrap;word-break:break-all">Request limit: 10
+Duration (ms): 1000</code></pre></div><div style="display:contents" dir="auto"><p id="650cdb59-df1d-46ee-b5cb-1058dbc25780" class=""><strong>This means:</strong> 10 requests per second</p></div><div style="display:contents" dir="auto"><h3 id="d167e879-e2a6-4289-9bf2-edd9f4c99446" class="">Step 8: Remove empty fields from request</h3></div><div style="display:contents" dir="auto"><p id="8e8e4307-a759-4c93-9858-dae9051e5b27" class="">Toggle <strong>ON</strong> to automatically exclude empty, null, or undefined fields from your request.</p></div><div style="display:contents" dir="auto"><p id="c3b7e18a-99d1-42c8-87d4-fc33aff389fb" class=""><strong>Why use this:</strong></p></div><div style="display:contents" dir="auto"><ul id="f7ed3579-acdf-4b7e-8698-705a0344bf34" class="bulleted-list"><li style="list-style-type:disc">Prevents overwriting existing data with blank values.</li></ul></div><div style="display:contents" dir="auto"><ul id="03d26be4-83dc-4062-ac2a-37f9ddc03894" class="bulleted-list"><li style="list-style-type:disc">Avoids API errors from unexpected null values.</li></ul></div><div style="display:contents" dir="auto"><ul id="a42a89a0-4314-4bc5-97d0-f4a18c934bc0" class="bulleted-list"><li style="list-style-type:disc">Keeps requests clean and efficient.</li></ul></div><div style="display:contents" dir="auto"><h2 id="068d399e-2ba9-4489-840a-59fd3f43468d" class="">Advanced options</h2></div><div style="display:contents" dir="auto"><h3 id="f9385cac-d83c-4325-93f7-1014675980ac" class="">Using integration templates</h3></div><div style="display:contents" dir="auto"><p id="226d3ffa-3046-4020-a543-23a303870b2d" class="">Click the <strong>Browse templates</strong> button at the top of the integration window to access pre-configured setups for common use cases.</p></div><div style="display:contents" dir="auto"><p id="8847990e-ff45-43e8-802b-c9de513ea117" class=""><strong>Benefits:</strong></p></div><div style="display:contents" dir="auto"><ul id="9d1b08f8-cdb7-48a6-b94a-56a54f972bc6" class="bulleted-list"><li style="list-style-type:disc">⚡ Faster setup - Configure in seconds</li></ul></div><div style="display:contents" dir="auto"><ul id="ce0ab62a-094f-4447-94ce-0d46035f2814" class="bulleted-list"><li style="list-style-type:disc">🎯 Reduced errors - Pre-tested configurations</li></ul></div><div style="display:contents" dir="auto"><ul id="7642451e-18d3-4663-9478-ad9c01161951" class="bulleted-list"><li style="list-style-type:disc">📚 Learning tool - See proper API structure</li></ul></div><div style="display:contents" dir="auto"><p id="c2e43a66-8499-4baf-987b-38e07491279e" class="">After using a template, you can adjust any settings to match your specific needs.</p></div><div style="display:contents" dir="auto"><h3 id="8970a6d1-96de-45eb-b270-db87e4008bb6" class="">Conditional runs</h3></div><div style="display:contents" dir="auto"><p id="3565f083-e985-46cc-b561-1959712ad989" class="">Set up conditional run formulas to only execute HTTP API when required data is present. This prevents unnecessary API calls, error messages, and wasted credits.</p></div><div style="display:contents" dir="auto"><p id="e6859f2d-faa7-4064-b462-a56e053744c0" class=""><strong>Example:</strong> Only run if email column is not empty.</p></div><div style="display:contents" dir="auto"><h3 id="fe38a880-44ff-4249-85af-b4dd3c877c4b" class="">Testing and validation</h3></div><div style="display:contents" dir="auto"><p id="b79d9711-fbf4-44c2-a71a-4e502b7f3b8e" class="">Before running on your entire table:</p></div><div style="display:contents" dir="auto"><ol type="1" id="46f25527-caef-4f89-93ef-aa3a7eb0934c" class="numbered-list" start="1"><li>✅ Test with a single row.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8f01791a-ef71-4a0e-b9b4-f103136742a9" class="numbered-list" start="2"><li>✅ Verify the configuration works.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="6142bc6c-8432-48e5-88a9-d9a030efa1c5" class="numbered-list" start="3"><li>✅ Check the response data.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="6849723f-2a73-4c0d-bb6f-0cac5c912186" class="numbered-list" start="4"><li>✅ Then run on full table.</li></ol></div><div style="display:contents" dir="auto"><p id="d3030caa-76f1-405d-a84e-d2bcb62c9902" class=""><strong>Why:</strong> Saves credits and catches errors early.</p></div><div style="display:contents" dir="auto"><h2 id="2814e350-876d-431a-8084-90b0969ff2d1" class="">HTTP API as source</h2></div><div style="display:contents" dir="auto"><p id="a923bb92-1676-4e31-ae79-73e27e4887d5" class="">HTTP API as source allows you to import data directly from any HTTP API into Clay tables as a starting point for list building.</p></div><div style="display:contents" dir="auto"><h3 id="b51f8176-0b66-45b0-bc71-1ed15e0e3ca1" class="">When to use this</h3></div><div style="display:contents" dir="auto"><p id="a1b14e36-64eb-4f4a-b32c-5c48a7492af9" class="">Use HTTP API as source when you want to:</p></div><div style="display:contents" dir="auto"><ul id="0d2d30d5-990e-44c0-a452-9f1d12ab778b" class="bulleted-list"><li style="list-style-type:disc">✅ Build lists from external APIs.</li></ul></div><div style="display:contents" dir="auto"><ul id="e487f186-1811-400e-b39f-9bfdf7d8838f" class="bulleted-list"><li style="list-style-type:disc">✅ Import datasets from third-party services.</li></ul></div><div style="display:contents" dir="auto"><ul id="752d0d18-c172-495c-a5cb-2db4541d4198" class="bulleted-list"><li style="list-style-type:disc">✅ Create tables from endpoints returning multiple records.</li></ul></div><div style="display:contents" dir="auto"><ul id="2bd5ddd3-fdd0-4ca4-9184-0f6d1dc57721" class="bulleted-list"><li style="list-style-type:disc">✅ Start workflows with data from external sources.</li></ul></div><div style="display:contents" dir="auto"><p id="6cf59110-76b4-4f2a-bf1d-1d80ec76ec34" class=""><strong>Example use cases:</strong></p></div><div style="display:contents" dir="auto"><ul id="e6395133-3f2e-4fcc-9879-653b6adc600f" class="bulleted-list"><li style="list-style-type:disc">Pulling trip hazards from NYC Open Data API</li></ul></div><div style="display:contents" dir="auto"><ul id="b53077c5-b6ae-4379-9ef4-e55a0d00d6b7" class="bulleted-list"><li style="list-style-type:disc">Importing event listings or class schedules</li></ul></div><div style="display:contents" dir="auto"><ul id="64d7d9ae-ec85-407f-ba3f-b617eb5a5ab9" class="bulleted-list"><li style="list-style-type:disc">Fetching product catalogs from e-commerce APIs</li></ul></div><div style="display:contents" dir="auto"><ul id="dc66cedc-4aa9-4d52-bf9f-8fbb0bd76608" class="bulleted-list"><li style="list-style-type:disc">Retrieving fantasy sports team data</li></ul></div><div style="display:contents" dir="auto"><ul id="919a49be-79a4-45b1-9b55-c23ad7eb2cf6" class="bulleted-list"><li style="list-style-type:disc">Accessing government or public datasets</li></ul></div><div style="display:contents" dir="auto"><h3 id="3514d75f-aa9e-465c-a2b8-8b901736389d" class="">Setup steps</h3></div><div style="display:contents" dir="auto"><p id="6c21a210-3ffb-4e3f-aa67-dc15a80f5a0c" class=""><strong>Step 1: Start import</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="2d483f6b-7747-4e39-a403-59d0c1bcb8b2" class="numbered-list" start="1"><li>Click <strong>Actions</strong> → <strong>View all sources</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="fc116ff2-70b2-4ce3-a526-011b0d1b054e" class="numbered-list" start="2"><li>Search for <strong>Import data from an HTTP API</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="5d5ff693-ffd8-402c-8159-8f259414a648" class="numbered-list" start="3"><li>Select it.</li></ol></div><div style="display:contents" dir="auto"><p id="30f8767f-3938-4808-9e9a-54107c45efaf" class=""><strong>Step 2: Configure account (required)</strong></p></div><div style="display:contents" dir="auto"><p id="842eb7f8-3c5b-4373-8c3f-45e0ccd5ab4d" class="">Select or create an account that contains your API authentication. Accounts are mandatory for sources because they securely store sensitive information like API keys and authorization tokens.</p></div><div style="display:contents" dir="auto"><p id="b1a0a064-769f-46ff-966e-bded9ffcbcdf" class=""><strong>Step 3: Configure request</strong></p></div><div style="display:contents" dir="auto"><p id="af1557b2-4f97-43e9-869d-7615462c66ec" class="">Configure your request settings:</p></div><div style="display:contents" dir="auto"><ul id="23d12f71-d852-4bb7-9bbb-5c1e504a455e" class="bulleted-list"><li style="list-style-type:disc"><strong>Method</strong>: Select HTTP method (typically GET for imports)</li></ul></div><div style="display:contents" dir="auto"><ul id="2005e37f-b843-481e-9c2d-90e2b152d0ab" class="bulleted-list"><li style="list-style-type:disc"><strong>Endpoint</strong>: Enter the API endpoint URL</li></ul></div><div style="display:contents" dir="auto"><ul id="afe0a87a-fda9-4c81-81a3-737bcb14feda" class="bulleted-list"><li style="list-style-type:disc"><strong>Query parameters</strong>: Add key-value pairs for filtering data</li></ul></div><div style="display:contents" dir="auto"><ul id="a1aa5d8f-12cb-46f3-bc46-c541ca4d40d4" class="bulleted-list"><li style="list-style-type:disc"><strong>Headers</strong>: Add authentication and other required headers</li></ul></div><div style="display:contents" dir="auto"><ul id="422d33f7-ce6c-436c-92de-54acd3aa1e17" class="bulleted-list"><li style="list-style-type:disc"><strong>Body</strong>: Add request body if needed (for POST/PUT methods)</li></ul></div><div style="display:contents" dir="auto"><p id="546e05e6-7f20-46e8-bc06-0a5fb70694a8" class=""><strong>Step 4: Specify results path</strong></p></div><div style="display:contents" dir="auto"><p id="3cc5f481-635a-42f0-9fd2-edfab3f313f6" class="">This is a critical step unique to sources. Tell Clay exactly where in the API response your data array is located.</p></div><div style="display:contents" dir="auto"><p id="c8277fa0-961f-4524-aad0-64a0afb6dce0" class=""><strong>Example:</strong> If your API returns:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="ff8f6c73-38cf-44f2-a26f-f930c7ff699a" class="code code-wrap"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">{
+  &quot;items&quot;: [...],
+  &quot;total&quot;: 10
+}</code></pre></div><div style="display:contents" dir="auto"><p id="e8ae886b-2448-4903-a5eb-0ac8173bbc49" class="">You&#x27;d specify <code>items</code> as the results path.</p></div><div style="display:contents" dir="auto"><p id="8afe5a53-0f1f-4f00-813b-168a301f14d8" class="">Most APIs nest their data within a specific field rather than returning an array at the root level.</p></div><div style="display:contents" dir="auto"><p id="0736cbdf-057f-4f25-bd8b-248d8520adc7" class=""><strong>Step 5: Configure optional settings</strong></p></div><div style="display:contents" dir="auto"><ul id="e64a53e0-b1db-4e98-a497-1c3b8d1a94c1" class="bulleted-list"><li style="list-style-type:disc"><strong>Use static IP</strong>: Enable for allow-listing requirements</li></ul></div><div style="display:contents" dir="auto"><ul id="0de560d9-1983-46b5-8eb5-eaf0407a1802" class="bulleted-list"><li style="list-style-type:disc"><strong>Remove empty values</strong>: Exclude null or empty fields</li></ul></div><div style="display:contents" dir="auto"><ul id="05f6afc9-0d15-4595-a491-ac042ea4510f" class="bulleted-list"><li style="list-style-type:disc"><strong>Follow redirects</strong>: Set max redirects if needed</li></ul></div><div style="display:contents" dir="auto"><ul id="03fe1ef4-bff3-4c41-bca5-eb457e2b7694" class="bulleted-list"><li style="list-style-type:disc"><strong>Response timeout</strong>: Specify timeout in milliseconds</li></ul></div><div style="display:contents" dir="auto"><ul id="dff12872-bd51-4649-bf90-f999afc431ae" class="bulleted-list"><li style="list-style-type:disc"><strong>Retry on failure</strong>: Configure retry attempts and conditions</li></ul></div><div style="display:contents" dir="auto"><p id="5676aef9-1376-40c1-a3dd-56a46d0e0b1b" class=""><strong>Step 6: Preview and import</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="754ef273-9409-4fd9-b8d3-e10a9533cc2c" class="numbered-list" start="1"><li>Preview the API response to verify the data structure.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="caee3d1f-a3a9-4e11-9b9d-4038ded4f59a" class="numbered-list" start="2"><li>Map the API response fields to table columns.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9666e7fa-4e07-4b8d-87a1-6d396d0f7ea0" class="numbered-list" start="3"><li>Import the data to create your new table.</li></ol></div><div style="display:contents" dir="auto"><h3 id="e8256fa7-2af5-49d9-8f18-a16e8d3562b7" class="">Limitations</h3></div><div style="display:contents" dir="auto"><p id="6418594a-2198-47bb-840f-72d816ab6b40" class=""><strong>⚠️ Important considerations:</strong></p></div><div style="display:contents" dir="auto"><ul id="7e46fdfa-cd9f-4a3d-bd9c-59429749ea77" class="bulleted-list"><li style="list-style-type:disc"><strong>Array output required</strong>: Make sure the results path points to an array in the API response.</li></ul></div><div style="display:contents" dir="auto"><ul id="d3c30c66-9696-44b6-91ec-a9d58383c336" class="bulleted-list"><li style="list-style-type:disc"><strong>No pagination support</strong>: Currently limited to single API calls. If your API returns paginated results, you&#x27;ll only get the first page (typically 10-100 records).</li></ul></div><div style="display:contents" dir="auto"><ul id="53c3dcf3-d8aa-4988-bf2d-f73dca0c3abd" class="bulleted-list"><li style="list-style-type:disc"><strong>Results path matters</strong>: Take time to examine your API response structure. Some APIs nest data several levels deep (e.g., <code>data.results.items</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="057f640c-f45a-45a8-b885-7122918f4e15" class="bulleted-list"><li style="list-style-type:disc"><strong>Account security</strong>: Your API credentials are stored securely and won&#x27;t be exposed in the table configuration.</li></ul></div><div style="display:contents" dir="auto"><h2 id="da676c67-ad96-47ef-9b2c-57f71620e0b4" class="">Best practices</h2></div><div style="display:contents" dir="auto"><h3 id="19cafa1e-3625-4855-be9a-6ef0be30be49" class="">✓ Start with documentation</h3></div><div style="display:contents" dir="auto"><p id="5d2bd6b2-5a33-4864-812d-73556bd2bea9" class="">Always review the API documentation before configuration. It contains everything you need: methods, endpoints, authentication, headers, parameters, and response formats.</p></div><div style="display:contents" dir="auto"><h3 id="336e87fd-9989-4a99-ade1-4bc0d6bfb754" class="">✓ Use templates first</h3></div><div style="display:contents" dir="auto"><p id="4ac3304d-7938-4d57-a43e-9ea4f5d92ef2" class="">Browse HTTP API templates for pre-configured setups. Templates save time and reduce configuration errors.</p></div><div style="display:contents" dir="auto"><h3 id="cae316d5-42f7-4eaf-9fb2-30212820dab2" class="">✓ Test with one row</h3></div><div style="display:contents" dir="auto"><p id="4343ae62-ccca-404e-b98a-afaf59592fb7" class="">Before running on your entire table:</p></div><div style="display:contents" dir="auto"><ol type="1" id="075dee86-ff62-4ce7-8fd3-917774713a8a" class="numbered-list" start="1"><li>Test with a single row.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="ed22b0bb-8ab4-4319-b87e-5a9cce08a5b0" class="numbered-list" start="2"><li>Verify the configuration works.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="527ca175-bdb2-406d-92f9-78b8918af529" class="numbered-list" start="3"><li>Check the response data.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="98210bba-8637-4a15-bd7e-70e918869bf6" class="numbered-list" start="4"><li>Then run on full table.</li></ol></div><div style="display:contents" dir="auto"><p id="341a1805-39bc-4721-9a7e-b88fe5ecb269" class=""><strong>Why:</strong> Saves credits and catches errors early.</p></div><div style="display:contents" dir="auto"><h3 id="d81648c9-ad4e-418b-9bd3-eda5c16ff6ea" class="">✓ Secure authentication</h3></div><div style="display:contents" dir="auto"><ul id="71403a74-e541-4a5b-a2cc-e62976144665" class="bulleted-list"><li style="list-style-type:disc">Never hardcode API keys in requests.</li></ul></div><div style="display:contents" dir="auto"><ul id="fbf25a59-6a0d-4615-b910-966e1bb0c712" class="bulleted-list"><li style="list-style-type:disc">Use Clay&#x27;s built-in authentication features.</li></ul></div><div style="display:contents" dir="auto"><ul id="de9cab95-8a65-4fe0-a4c7-f40c86b30768" class="bulleted-list"><li style="list-style-type:disc">Store credentials securely.</li></ul></div><div style="display:contents" dir="auto"><h3 id="b5a00ee9-e0bd-43bf-8969-7cccd0777082" class="">✓ Configure rate limits</h3></div><div style="display:contents" dir="auto"><p id="3d4e685e-4688-4920-b6b2-682c8ec4ac84" class="">If the API documentation specifies limits, configure them in your enrichment.</p></div><div style="display:contents" dir="auto"><p id="793c1b4a-ebbf-404e-807d-72391d46d793" class=""><strong>Example:</strong> 100 requests per minute</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="d346b172-3b48-4605-ac0e-111739a2e162" class="code code-wrap"><code class="language-undefined" style="white-space:pre-wrap;word-break:break-all">Request limit: 100
+Duration: 60000 ms</code></pre></div><div style="display:contents" dir="auto"><h3 id="d0926f4a-99fa-4cfd-ab32-8c3b49d799d2" class="">✓ Optimize with field paths</h3></div><div style="display:contents" dir="auto"><p id="1c111561-6d5c-41df-b8a1-4bfdb7213c73" class="">For large API responses, specify only needed fields:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="4b2ec190-ddba-4ef6-bc03-26248c6be816" class="code code-wrap"><code class="language-undefined" style="white-space:pre-wrap;word-break:break-all">data.users.email
+data.users.name</code></pre></div><div style="display:contents" dir="auto"><p id="d50ace4e-6bd2-4e04-88eb-5088e1d6af7b" class=""><strong>Benefits:</strong> Faster processing, cleaner data, easier to work with.</p></div><div style="display:contents" dir="auto"><h3 id="eb6f40dc-588b-422b-9de5-945fd917c54c" class="">✓ Use conditional runs</h3></div><div style="display:contents" dir="auto"><p id="d20efeb2-9ad1-4798-8c61-85f7ecbe26ba" class="">Set up conditional run formulas to only execute HTTP API when required data is present.</p></div><div style="display:contents" dir="auto"><p id="c147833e-1f9e-4d8b-9e2a-9b895f97c384" class=""><strong>This prevents:</strong></p></div><div style="display:contents" dir="auto"><ul id="9e8c7188-7d3e-4383-96b5-7ec4ed874b37" class="bulleted-list"><li style="list-style-type:disc">Unnecessary API calls</li></ul></div><div style="display:contents" dir="auto"><ul id="1ab5fa80-92d7-4e2c-8daf-fc3a794420c6" class="bulleted-list"><li style="list-style-type:disc">Error messages</li></ul></div><div style="display:contents" dir="auto"><ul id="a6499262-55fe-478a-b495-3d0f231f8d45" class="bulleted-list"><li style="list-style-type:disc">Wasted credits</li></ul></div><div style="display:contents" dir="auto"><h3 id="568432dd-d91b-4650-ab04-7953dd169735" class="">✓ Document complex setups</h3></div><div style="display:contents" dir="auto"><p id="8bfeff04-314a-40e7-8de8-64e2cfc7cc3d" class="">For complex HTTP API configurations:</p></div><div style="display:contents" dir="auto"><ul id="cd0dbb8b-3f58-4b48-9d48-757d56c6ce11" class="bulleted-list"><li style="list-style-type:disc">Add notes about what each setting does.</li></ul></div><div style="display:contents" dir="auto"><ul id="104ffdd5-a859-4dfd-9c7f-516955116749" class="bulleted-list"><li style="list-style-type:disc">Document field mappings.</li></ul></div><div style="display:contents" dir="auto"><ul id="c54a5639-86fa-4a74-b5de-ee3ce8d17edf" class="bulleted-list"><li style="list-style-type:disc">Include example responses.</li></ul></div><div style="display:contents" dir="auto"><p id="eb4f4e51-3f9d-497c-aa68-7dabfccc849d" class=""><strong>Benefits:</strong></p></div><div style="display:contents" dir="auto"><ul id="65d410ea-e00a-4f80-bcbd-91722689e7f4" class="bulleted-list"><li style="list-style-type:disc">Makes troubleshooting easier.</li></ul></div><div style="display:contents" dir="auto"><ul id="c3ae2a74-4f0b-4f13-9c7b-d0e727c5a251" class="bulleted-list"><li style="list-style-type:disc">Simplifies replication to other tables.</li></ul></div><div style="display:contents" dir="auto"><hr id="e4b15671-459e-46ef-8199-64c0399ad047"/></div><div style="display:contents" dir="auto"><h2 id="b2584f20-8f1b-43b0-94dd-b6c02beab26f" class="">Troubleshooting</h2></div><div style="display:contents" dir="auto"><h3 id="f36be868-52b7-441e-8eda-9b847b4f1ff7" class="">&quot;Body parse error&quot; (400 error)</h3></div><div style="display:contents" dir="auto"><p id="a5bf152b-93de-4e0b-92c4-a3026fc5a199" class="">This error indicates a formatting issue in your JSON body.</p></div><div style="display:contents" dir="auto"><p id="4a64648e-b5a9-4fb2-8581-dda2a65b5d13" class=""><strong>Common fixes:</strong></p></div><div style="display:contents" dir="auto"><p id="ec71b971-982a-46d2-a138-d0a26c034912" class=""><strong>1. Add quotes around string variables</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="2d02493c-db63-4346-bc1d-37dabe86d875" class="code code-wrap"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">❌ Wrong: {&quot;name&quot;: /Name Column}
+✅ Correct: {&quot;name&quot;: &quot;/Name Column&quot;}</code></pre></div><div style="display:contents" dir="auto"><p id="d5ab0ca0-94f8-4918-bb51-301f923b6f9b" class=""><strong>2. Check punctuation</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="6da2db8b-7005-4f30-9592-1eb085288382" class="code code-wrap"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">❌ Wrong: {&quot;name&quot;: &quot;John&quot; &quot;age&quot;: 30}
+✅ Correct: {&quot;name&quot;: &quot;John&quot;, &quot;age&quot;: 30}</code></pre></div><div style="display:contents" dir="auto"><p id="f05157a7-af74-487c-894e-9ed80aea0e92" class="">Ensure keys are separated by commas. Watch for extra spaces, colons, and brackets.</p></div><div style="display:contents" dir="auto"><p id="737fd2a6-cc0f-43be-a17f-93859a060907" class=""><strong>3. Remove hidden characters</strong></p></div><div style="display:contents" dir="auto"><ul id="1f46eda9-4fa8-4c86-aca2-6c7baf0d24d1" class="bulleted-list"><li style="list-style-type:disc">Copy your body into a plain text editor.</li></ul></div><div style="display:contents" dir="auto"><ul id="8c4e5567-819d-4f22-93c1-37abe28d68da" class="bulleted-list"><li style="list-style-type:disc">Look for invisible characters from API docs.</li></ul></div><div style="display:contents" dir="auto"><ul id="60352dd6-822d-4aa1-8e26-e73b949dadc5" class="bulleted-list"><li style="list-style-type:disc">Clean and repaste into Clay.</li></ul></div><div style="display:contents" dir="auto"><p id="26c2fcd1-4c78-4bf0-9770-4c975ea48256" class=""><strong>4. Verify correct API key</strong></p></div><div style="display:contents" dir="auto"><p id="b8ba520a-02ef-4e34-9413-ebfc5008696e" class="">Some providers have multiple API keys for different endpoints. Example: Apollo has separate keys for different APIs.</p></div><div style="display:contents" dir="auto"><h3 id="0869fbe7-a7c6-4a17-b1d7-42ee703f8218" class="">Hidden characters in API documentation</h3></div><div style="display:contents" dir="auto"><p id="13c67e63-e8a0-49e1-85ee-4b0ffc612240" class="">When copying from API documentation:</p></div><div style="display:contents" dir="auto"><ol type="1" id="a5fd0744-372f-4741-af6a-661a5ac21f84" class="numbered-list" start="1"><li>Paste into a plain text editor first.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="b3fb9582-95ff-489c-9872-e25ae8fa3e02" class="numbered-list" start="2"><li>Check for hidden characters.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="dc6cd92d-2789-4e54-8e51-316aaa7644b1" class="numbered-list" start="3"><li>Remove any found.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="256876b4-40fb-4718-a5f8-174efa5fde68" class="numbered-list" start="4"><li>Copy clean text into Clay.</li></ol></div><div style="display:contents" dir="auto"><p id="d92160bc-3788-480e-948b-4e3ebee68836" class="">This reveals any hidden characters that might cause parsing errors.</p></div><div style="display:contents" dir="auto"><h3 id="ec8c8d13-6fba-4ffb-8913-683e3e25978e" class="">Multiple API keys</h3></div><div style="display:contents" dir="auto"><p id="fde4165d-7fdc-4dfb-b322-b7dfdef534a7" class="">Some data providers (like Apollo) have different API keys for different endpoints. Make sure you&#x27;re using the correct key for your specific endpoint.</p></div><div style="display:contents" dir="auto"><h3 id="f47b3935-a9c7-4c9c-b815-0ad429f9fe20" class="">Using AI to diagnose issues</h3></div><div style="display:contents" dir="auto"><p id="80a1ded9-12ff-4ce5-b7d2-75074913a815" class="">If you encounter errors, use Sculptor to help:</p></div><div style="display:contents" dir="auto"><ul id="3d8c6c08-006c-40e8-bf3c-cfbe7bbe2459" class="bulleted-list"><li style="list-style-type:disc">Paste error messages for suggested fixes.</li></ul></div><div style="display:contents" dir="auto"><ul id="3d7c9f59-9946-4522-acf2-fea8f47e612d" class="bulleted-list"><li style="list-style-type:disc">Share API docs to verify configuration.</li></ul></div><div style="display:contents" dir="auto"><ul id="73534704-35b0-4779-b66b-c93673cab3ac" class="bulleted-list"><li style="list-style-type:disc">Get help interpreting unexpected responses.</li></ul></div><div style="display:contents" dir="auto"><h2 id="45c7ae92-2cb4-4992-8873-1803cdd967ea" class="">Error codes reference</h2></div><div style="display:contents" dir="ltr"><table id="c6a1037c-99fc-4197-bd2f-1cea7306e0a4" class="simple-table"><thead class="simple-table-header"><div style="display:contents" dir="ltr"><tr id="ee415088-8dde-4f56-b526-a1c1c84f434f"><th id="QwgG" class="simple-table-header-color simple-table-header"><strong>Code</strong></th><th id="?]Ih" class="simple-table-header-color simple-table-header"><strong>Status</strong></th><th id="W~fq" class="simple-table-header-color simple-table-header"><strong>Meaning</strong></th><th id="JuG|" class="simple-table-header-color simple-table-header"><strong>What to check</strong></th></tr></div></thead><tbody><div style="display:contents" dir="ltr"><tr id="fde4ff7d-f257-4ed4-8a78-c37edd7e6f57"><td id="QwgG" class=""><code>200</code></td><td id="?]Ih" class="">OK</td><td id="W~fq" class="">Success</td><td id="JuG|" class="">Everything worked correctly</td></tr></div><div style="display:contents" dir="ltr"><tr id="e692adbe-08d9-4590-a71b-b4e906e948f5"><td id="QwgG" class=""><code>400</code></td><td id="?]Ih" class="">Bad request</td><td id="W~fq" class="">Request error</td><td id="JuG|" class="">Check JSON body formatting, syntax</td></tr></div><div style="display:contents" dir="ltr"><tr id="2e576e79-0441-4f40-8722-ad55a1b97623"><td id="QwgG" class=""><code>401</code></td><td id="?]Ih" class="">Unauthorized</td><td id="W~fq" class="">Invalid credentials</td><td id="JuG|" class="">Verify API key or authentication token</td></tr></div><div style="display:contents" dir="ltr"><tr id="89121c3d-c3f8-4ee4-acb3-038692eea96f"><td id="QwgG" class=""><code>402</code></td><td id="?]Ih" class="">Request failed</td><td id="W~fq" class="">Couldn&#x27;t complete</td><td id="JuG|" class="">Review API documentation requirements</td></tr></div><div style="display:contents" dir="ltr"><tr id="9055160d-50ab-45e4-b5ad-669233df3a3d"><td id="QwgG" class=""><code>403</code></td><td id="?]Ih" class="">Forbidden</td><td id="W~fq" class="">No permission</td><td id="JuG|" class="">Check API key permissions and scopes</td></tr></div><div style="display:contents" dir="ltr"><tr id="f338daad-39b5-440d-b744-c2da62d4c223"><td id="QwgG" class=""><code>404</code></td><td id="?]Ih" class="">Not found</td><td id="W~fq" class="">Resource missing</td><td id="JuG|" class="">Verify endpoint URL is correct</td></tr></div><div style="display:contents" dir="ltr"><tr id="3087227a-21c1-49c2-84cf-c48d6d2368f0"><td id="QwgG" class=""><code>409</code></td><td id="?]Ih" class="">Conflict</td><td id="W~fq" class="">Request conflict</td><td id="JuG|" class="">Check for duplicate or conflicting data</td></tr></div><div style="display:contents" dir="ltr"><tr id="a2c544d7-c427-479f-b95e-b67887082135"><td id="QwgG" class=""><code>429</code></td><td id="?]Ih" class="">Too many requests</td><td id="W~fq" class="">Rate limit exceeded</td><td id="JuG|" class="">Configure rate limits in your enrichment</td></tr></div></tbody></table></div><div style="display:contents" dir="auto"><hr id="4932b1f5-468d-4a1d-a1d1-8a58192dae14"/></div><div style="display:contents" dir="auto"><h2 id="c5f13e64-ddf6-4b58-aa1d-17886e90dc9d" class="">FAQs</h2></div><div style="display:contents" dir="auto"><h3 id="6003de1a-eb95-41a6-8e0b-072725026d36" class="">Why do I need quotation marks around dynamic string variables?</h3></div><div style="display:contents" dir="auto"><p id="c9606333-181c-4967-a600-06910e0a5682" class="">As of October 2024, you must enclose dynamic string variables in quotation marks when using the HTTP API enrichment column. This ensures proper JSON formatting.</p></div><div style="display:contents" dir="auto"><p id="e55511a0-963d-4c90-9b8a-6a304ef1c900" class=""><strong>Example:</strong></p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="e858425d-13bb-46fd-945d-8cd0b223a8bf" class="code code-wrap"><code class="language-JSON" style="white-space:pre-wrap;word-break:break-all">✅ Correct: {&quot;email&quot;: &quot;/Email Column&quot;}
+❌ Wrong: {&quot;email&quot;: /Email Column}</code></pre></div><div style="display:contents" dir="auto"><h3 id="08f33542-9ef4-401d-88e9-38f4c26a40ef" class="">What if a data provider has multiple API keys?</h3></div><div style="display:contents" dir="auto"><p id="2ec0532a-598d-455c-ba76-f4ad8806c633" class="">Some data providers have multiple API keys for different APIs. For example, Apollo has several APIs you can create keys for. Make sure you&#x27;re using the correct API key for the specific endpoint you&#x27;re calling.</p></div><div style="display:contents" dir="auto"><h3 id="2d9b0fcc-a322-49a3-b62e-b80c14f0c540" class="">How do I handle hidden characters in API documentation?</h3></div><div style="display:contents" dir="auto"><p id="d3870ab1-8856-4014-a441-8b760b4dd624" class="">When copying from API documentation, paste your code into a plain text editor first. This reveals any hidden characters that might cause parsing errors. Remove them before pasting into Clay.</p></div><div style="display:contents" dir="auto"><h3 id="f5217a51-c204-45f9-b2f7-9e22b6391adf" class="">When should I use HTTP API as source vs. enrichment?</h3></div><div style="display:contents" dir="auto"><ul id="dca38c71-f702-4161-b17b-27876248e032" class="bulleted-list"><li style="list-style-type:disc">Use <strong>enrichment</strong> if you already have a list of records in Clay and want to add API data to them.</li></ul></div><div style="display:contents" dir="auto"><ul id="ca3e8e0c-f09d-4784-86f2-b4165c27fd76" class="bulleted-list"><li style="list-style-type:disc">Use <strong>as source</strong> if you need to pull a list from an external API to create a new table.</li></ul></div><div style="display:contents" dir="auto"><h3 id="acfd99fa-76d7-4e31-8a6a-6f5ebe6197a9" class="">Can I use HTTP API with pagination?</h3></div><div style="display:contents" dir="auto"><p id="6a194de8-4bdc-4ce1-90db-c98a29e367a7" class="">Currently, HTTP API as source does not support pagination. The import will retrieve only the data from a single API response. Pagination support may be added based on customer demand.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

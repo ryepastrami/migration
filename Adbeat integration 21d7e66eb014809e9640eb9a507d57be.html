@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Adbeat integration</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="21d7e66e-b014-809e-9640-eb9a507d57be" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Adbeat integration</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-pink">Signals &amp; Triggers</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td></td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/Adbeat-21d7e66eb01480c7ab7de9e23bb231ef?pvs=21">Adbeat</a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>1</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="www.clay.com/university/guide/adbeat-integration" class="url-value">www.clay.com/university/guide/adbeat-integration</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="21d7e66e-b014-80ac-ba46-f02ad283079b" class="">Adbeat provides comprehensive insights into a company&#x27;s advertising strategies by analyzing media mix, geographic data, and ad networks.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-808f-8a5f-de0eb7ed24f4" class="">This integration aids in competitive analysis and lead generation by revealing advertising spend, successful campaigns, and potential partnership opportunities.</p></div><div style="display:contents" dir="auto"><h2 id="21e7e66e-b014-80b2-b06b-c44baf9ac7fa" class=""><strong>Enriching data with Adbeat</strong></h2></div><div style="display:contents" dir="auto"><ol type="1" id="21e7e66e-b014-80ff-ac7b-e92c5ead1817" class="numbered-list" start="1"><li>While in a Clay table, click <code>Add enrichment</code> and search for <code>Adbeat</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="21e7e66e-b014-8018-b5ad-e7aeea7e3285" class="numbered-list" start="2"><li>In the modal, you will be asked to <code>Select Adbeat account</code>. <div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80a3-b4d9-ffb53606bbd9" class="bulleted-list"><li style="list-style-type:disc">If you have your own account, click <code>+ Add account</code> and go through authentication. Otherwise, use the Clay provided key.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h3 id="21e7e66e-b014-8005-968e-de949f1709f3" class=""><code>Action</code> Find the ad media mix and associated spend for a company</h3></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80ba-91dd-d2488aa9e69e" class="">Provides detailed insights into how companies allocate their advertising budgets across different media channels within a specific time frame.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80c9-a2dd-c0589d12fc59" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80df-8663-f06b9856560a" class="bulleted-list"><li style="list-style-type:disc"><strong>Company domain:</strong> Website domain of the company you want to analyze (e.g., <code>apple.com</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-803a-9a1f-ca0341e4c1d2" class="bulleted-list"><li style="list-style-type:disc"><strong>Start date:</strong> Beginning of the date range to analyze (<code>YYYY-MM-DD</code> format)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80f2-a2a0-dbcccbd5ce51" class="bulleted-list"><li style="list-style-type:disc"><strong>End date:</strong> End of the date range to analyze (<code>YYYY-MM-DD</code> format)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-807e-a172-dda45b0fe125" class="bulleted-list"><li style="list-style-type:disc"><strong>Country (Optional):</strong> Filter results to a specific country</li></ul></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80cc-a656-f904e1f10d0a" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8072-982c-f1db00e17d03" class="bulleted-list"><li style="list-style-type:disc"><strong>Media Mix Percentages:</strong> Breakdown of spend across programmatic, video, native, and direct advertising</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8016-a872-c1026f528b68" class="bulleted-list"><li style="list-style-type:disc"><strong>Total Spend Values:</strong> Monetary spend on each advertising channel and overall total</li></ul></div><div style="display:contents" dir="auto"><h3 id="21e7e66e-b014-8016-beb7-e87552e1f988" class=""><code>Action</code> Find top ads published by a company</h3></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8061-8442-ce8143b26d83" class="">Retrieve detailed data about a company&#x27;s top performing digital ads, including creative content, network placement, estimated spend, and impression metrics.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8027-a470-ed38f742d2fd" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-806f-b687-f791dd05f3bb" class="bulleted-list"><li style="list-style-type:disc"><strong>Company domain:</strong> The advertiser&#x27;s website domain (e.g., <code>apple.com</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8020-b2f9-d38ee37bf13b" class="bulleted-list"><li style="list-style-type:disc"><strong>Start date:</strong> Beginning of the date range to analyze (YYYY-MM-DD format or natural language like &quot;last month&quot;)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80d7-bd19-e26d37890af2" class="bulleted-list"><li style="list-style-type:disc"><strong>End date:</strong> End of the date range to analyze (YYYY-MM-DD format or natural language like &quot;today&quot;)</li></ul></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80a8-b4a1-d230b75ed4fa" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80f9-9878-fae123981a13" class="bulleted-list"><li style="list-style-type:disc"><strong>Ad Hash:</strong> Unique identifier for the ad</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-803e-8fed-fe178f67ea87" class="bulleted-list"><li style="list-style-type:disc"><strong>Ad Info:</strong> Size, type, creative URL, and text content</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-809e-af5a-eb7e7e527999" class="bulleted-list"><li style="list-style-type:disc"><strong>Network:</strong> The advertising network where the ad was placed</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80b8-b769-fafe26be5c5c" class="bulleted-list"><li style="list-style-type:disc"><strong>Sum Ad Spend:</strong> Estimated total spend on the ad during the specified period</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80e9-9daf-c22610dcf8e9" class="bulleted-list"><li style="list-style-type:disc"><strong>Sum Impressions:</strong> Total number of times the ad was shown</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-800d-89b3-ef9881e47270" class="bulleted-list"><li style="list-style-type:disc"><strong>Preview:</strong> Various size options to view the ad creative</li></ul></div><div style="display:contents" dir="auto"><h3 id="21e7e66e-b014-805d-bcae-c18a0c064a10" class=""><code>Action</code> Find top ad networks used by a company</h3></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8057-88f4-cf2a96da166b" class="">Provides detailed insights into a company&#x27;s advertising strategy by identifying which ad networks they use and analyzing their ad spend distribution.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8002-9808-c36bc5372f6e" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80ff-b8f8-c511b207ad58" class="bulleted-list"><li style="list-style-type:disc"><strong>Company domain:</strong> Domain name of the advertiser you want to analyze (e.g., <code>apple.com</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-804a-b3cb-e79cdb78da5f" class="bulleted-list"><li style="list-style-type:disc"><strong>Start date:</strong> Beginning of the date range to analyze (YYYY-MM-DD format or natural language like &quot;last month&quot;)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80c8-aeed-e30ae724d877" class="bulleted-list"><li style="list-style-type:disc"><strong>End date:</strong> End of the date range to analyze (YYYY-MM-DD format or natural language like &quot;today&quot;)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8014-b386-c2b1119edd1a" class="bulleted-list"><li style="list-style-type:disc"><strong>Country (Optional):</strong> Filter results to ads shown in a specific country</li></ul></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8093-83a2-dbc4ba96e4cc" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8000-a7ff-f293c801e94a" class="bulleted-list"><li style="list-style-type:disc"><strong>Network:</strong> The advertising network identifier (e.g., <code>google-dv-360</code>, <code>medianet</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80ab-8f17-e92581d7ccf2" class="bulleted-list"><li style="list-style-type:disc"><strong>Ad Type:</strong> The type of creative being served through the network</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8078-85ff-cfa8bfc5438b" class="bulleted-list"><li style="list-style-type:disc"><strong>Sum Ad Spend:</strong> Estimated total ad spend on the network during the specified period</li></ul></div><div style="display:contents" dir="auto"><h3 id="21e7e66e-b014-80af-b558-e0767bbb0c10" class=""><code>Action</code> Find top advertising geographies for a company</h3></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80d1-842e-ca9a384c53bc" class="">Analyze where a company is focusing its advertising efforts geographically and how much they&#x27;re spending in different regions.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80ec-bf6d-e87cbcc22716" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-801a-a01a-d96089e5664e" class="bulleted-list"><li style="list-style-type:disc"><strong>Company domain:</strong> The website domain of the company you want to analyze (e.g., <code>apple.com</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8079-8d19-e2b9cf5c5089" class="bulleted-list"><li style="list-style-type:disc"><strong>Start date:</strong> The beginning of the date range for analysis<div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80b1-b91a-fb4a2f52b29f" class="bulleted-list"><li style="list-style-type:circle">YYYY-MM-DD format (e.g., <code>2020-09-09</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8057-a5b5-c68ac3c52f9e" class="bulleted-list"><li style="list-style-type:circle">Natural language (e.g., <code>last month</code>)</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8098-861f-f51c0c420585" class="bulleted-list"><li style="list-style-type:disc"><strong>End date:</strong> The end of the date range for analysis<div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80c6-9d06-df8939ef4996" class="bulleted-list"><li style="list-style-type:circle">YYYY-MM-DD format (e.g., <code>2020-12-31</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80a0-b53f-e84894d25ada" class="bulleted-list"><li style="list-style-type:circle">Natural language (e.g., <code>today</code>)</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8044-a7c2-c01c91eb7bd3" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8084-9520-e20a63c3e679" class="bulleted-list"><li style="list-style-type:disc"><strong>Geo Data Array:</strong><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-805d-8ccc-caac4fca6a7a" class="bulleted-list"><li style="list-style-type:circle">Country: Two-letter country code</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8083-b117-e57768299f40" class="bulleted-list"><li style="list-style-type:circle">DMA: Designated Market Area (specific market region)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-803e-853e-e6cf82618d35" class="bulleted-list"><li style="list-style-type:circle">Sum Ad Spend: Total advertising spend in the region</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8009-851a-ed32597b58b7" class="bulleted-list"><li style="list-style-type:circle">Sum Impressions: Total number of ad impressions in the region</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80be-ab07-cfe7d16d357a" class="bulleted-list"><li style="list-style-type:disc"><strong>Country Breakdown:</strong><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-807e-9e31-cf513e1317f8" class="bulleted-list"><li style="list-style-type:circle">Percentages: Breakdown of spend distribution by country</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80a5-9b93-c1d7483e626a" class="bulleted-list"><li style="list-style-type:circle">Totals: Advertising spend and impressions by country</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-805a-9ea9-ea36b77c0bb8" class="bulleted-list"><li style="list-style-type:disc"><strong>Total Spend:</strong> Overall advertising spend across all regions</li></ul></div><div style="display:contents" dir="auto"><h3 id="21e7e66e-b014-8035-a3e8-c4ec5035f8e1" class=""><code>Action</code> Find top ad publishers used by a company</h3></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80b3-9872-db1c7f3b21c9" class="">Uncovers a company&#x27;s primary advertising partners and reveals details about its ad spend, volume, and impressions.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80f1-b7d5-f95a79cd39b3" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80a8-974f-e5373f2b737f" class="bulleted-list"><li style="list-style-type:disc"><strong>Domain:</strong> Company website domain or company&#x27;s Adbeat advertiser URL</li></ul></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8094-9446-f5aa3119a8fe" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8089-b396-c386210b9edf" class="bulleted-list"><li style="list-style-type:disc">Publisher domain/name</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8098-9598-df86fc6d8e4e" class="bulleted-list"><li style="list-style-type:disc">Total ad spend on publisher</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8079-8c63-e3735ca182e1" class="bulleted-list"><li style="list-style-type:disc">Number of impressions</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80ca-99f0-c17d1e07fa02" class="bulleted-list"><li style="list-style-type:disc">Number of unique ads placed</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80c2-86c7-ded1770ff62c" class="bulleted-list"><li style="list-style-type:disc">Publisher performance metrics</li></ul></div><div style="display:contents" dir="auto"><h3 id="21e7e66e-b014-8027-955c-c04824cbca7b" class=""><code>Action</code> <strong>Find lookalike companies based on advertising data</strong></h3></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80b8-b052-e4ef7d9e65f0" class="">Find similar companies based on their advertising behavior and strategies to expand prospecting and lead generation efforts.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80ed-a2e8-d3c2676d75fa" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80d6-9dcb-cfd704d7c2b3" class="bulleted-list"><li style="list-style-type:disc"><strong>Company domain:</strong> The website domain of the company you want to find similar advertisers for (e.g., <code>geico.com</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80a7-a427-cdaca5d2df0f" class="bulleted-list"><li style="list-style-type:disc"><strong>Country (Optional):</strong> Filter results to show similar advertisers from a specific country</li></ul></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8031-9c17-f9e20b1aa358" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80d1-a741-f8c59d55cbc2" class="bulleted-list"><li style="list-style-type:disc"><strong>Similar Advertisers:</strong> Array of company domains that have similar advertising patterns</li></ul></div><div style="display:contents" dir="auto"><h3 id="21e7e66e-b014-80ab-b41f-db594e84b654" class=""><code>Action</code> Find cumulative ad spend for a company</h3></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8015-a1c1-e7c0d8fabaa9" class="">Get detailed account-level ad spend reports to understand a company&#x27;s advertising investment and prioritize prospects based on their marketing budget.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8091-96c3-c100a5c8a98b" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8057-89ae-fa66579410b6" class="bulleted-list"><li style="list-style-type:disc"><strong>Company domain:</strong> Domain name of the advertiser to search (e.g., <code>apple.com</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8018-9dc0-dc2d0d17bf50" class="bulleted-list"><li style="list-style-type:disc"><strong>Start date:</strong> Beginning of the desired date range (YYYY-MM-DD format or natural language like &quot;last month&quot;)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80a9-978f-d903a0025548" class="bulleted-list"><li style="list-style-type:disc"><strong>End date:</strong> End of the desired date range (YYYY-MM-DD format or natural language like &quot;today&quot;)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80ec-9b41-de501116e3ac" class="bulleted-list"><li style="list-style-type:disc"><strong>Country (Optional):</strong> Filter results to ads shown in a specific country</li></ul></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80fd-bbb9-f78555c15f32" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8083-a7c7-cdd887a48a96" class="bulleted-list"><li style="list-style-type:disc"><strong>Advertiser:</strong> Company domain</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-805d-8897-dcc188917840" class="bulleted-list"><li style="list-style-type:disc"><strong>Sum Ad Spend:</strong> Total advertising spend during the specified period</li></ul></div><div style="display:contents" dir="auto"><h3 id="21e7e66e-b014-802e-aaa1-fe8c309b6e16" class=""><code>Action</code> Find top YouTube channels a company is advertising on</h3></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8068-82a7-fba8c9bcd400" class="">Uncovers which YouTube channels a company targets with its advertising to provide insights into their video marketing strategy.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-80c9-821a-f2e56a74de7c" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80b3-975c-df51dcf4d472" class="bulleted-list"><li style="list-style-type:disc"><strong>Company domain (Required):</strong> Company domain of advertiser to search (e.g., <code>apple.com</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8096-96ff-db58fca87be7" class="bulleted-list"><li style="list-style-type:disc"><strong>Start date (Required):</strong> Start date of the desired date range (Format: <code>YYYY-MM-DD</code> or natural language like <code>last month</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80c0-b1b4-d5d9f6681ad3" class="bulleted-list"><li style="list-style-type:disc"><strong>End date (Required):</strong> End date of the desired date range (Format: <code>YYYY-MM-DD</code> or natural language like <code>today</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-807e-b88c-c359235f8f99" class="bulleted-list"><li style="list-style-type:disc"><strong>Country of search (Optional):</strong> Search for ads shown in a specific country</li></ul></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8091-9a06-e7f6376bce20" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-806c-9328-d4d644b6914a" class="bulleted-list"><li style="list-style-type:disc"><strong>Channel:</strong> YouTube channel URL (e.g., <code>youtube.com/channel/UCtQMmwBJGvINGU0lZ_GrZKQ</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-809b-9b66-ccc88d6ded0e" class="bulleted-list"><li style="list-style-type:disc"><strong>Publisher Name:</strong> Name of the YouTube channel (e.g., <code>PharrellWilliamsVEVO</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-80e6-ac27-c1c86bfa3f92" class="bulleted-list"><li style="list-style-type:disc"><strong>Sum Ad Spend:</strong> Total advertising spend on the channel in USD</li></ul></div><div style="display:contents" dir="auto"><h3 id="21e7e66e-b014-80bc-a204-c54b79c82281" class=""><code>Action</code> <strong>Find companies spending the most on an ad publisher</strong></h3></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8020-9481-ce4b1f475f99" class="">Get a list of companies advertising on a specific publisher&#x27;s website, including their ad spend, impression data, and number of unique ads.</p></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8087-935a-c92b9891dc2c" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-806d-ac7e-dcc2a0052559" class="bulleted-list"><li style="list-style-type:disc"><strong>Publisher domain:</strong> Domain of the publisher website you want to analyze (e.g., <code>yahoo.com</code>)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8087-95db-f56531f7e6f2" class="bulleted-list"><li style="list-style-type:disc"><strong>Start date:</strong> Beginning of the date range for analysis (YYYY-MM-DD or natural language like &quot;last month&quot;)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8089-9451-f27186f7b08b" class="bulleted-list"><li style="list-style-type:disc"><strong>End date:</strong> End of the date range for analysis (YYYY-MM-DD or natural language like &quot;today&quot;)</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8049-8b82-d034a7643167" class="bulleted-list"><li style="list-style-type:disc"><strong>Country (Optional):</strong> Filter results by specific country</li></ul></div><div style="display:contents" dir="auto"><p id="21e7e66e-b014-8037-8532-f3c6ca546ae5" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-806c-9cbd-ed3aad543e6d" class="bulleted-list"><li style="list-style-type:disc"><strong>Advertiser domain:</strong> Domain of the advertising company</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8072-9522-c06958f0021e" class="bulleted-list"><li style="list-style-type:disc"><strong>Total ad spend:</strong> Amount spent on advertising</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8032-a810-eac98eac9ce4" class="bulleted-list"><li style="list-style-type:disc"><strong>Total impressions:</strong> Number of ad impressions</li></ul></div><div style="display:contents" dir="auto"><ul id="21e7e66e-b014-8057-be4c-ed9e311bdf7c" class="bulleted-list"><li style="list-style-type:disc"><strong>Number of unique ads:</strong> Count of distinct advertisements</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

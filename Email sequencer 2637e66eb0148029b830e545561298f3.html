@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Email sequencer</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2637e66e-b014-8029-b830-e545561298f3" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Email sequencer</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-purple">Export</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-green"><div class="status-dot status-dot-color-green"></div>Live</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td></td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/2637e66eb01480898bc0e30e9e33d174?pvs=21">@Clay Sequencer: Docs draft </a>, <a href="https://www.notion.so/24d7e66eb0148044ae22eb1ccca9377e?pvs=21">@Create a Sequencer Guide for customer enablement </a>, <a href="https://www.notion.so/Sculpt-Sequencer-25d7e66eb0148022a6d9d494881e2c8f?pvs=21">Sculpt: [Sequencer]</a>, <a href="https://www.notion.so/Update-our-sequencer-message-28e7e66eb014803cb659cf54b88a2237?pvs=21">Update our sequencer message</a>, <a href="https://www.notion.so/Update-Sequencer-external-FAQs-to-talk-about-some-Internal-FAQs-2937e66eb01481609efac3e3a2e07a19?pvs=21">Update Sequencer external FAQs to talk about some Internal FAQs</a>, <a href="https://www.notion.so/Update-Sequencer-Guide-to-include-Outlook-OAuth-2a47e66eb014814b90b4ec9a29b3ea70?pvs=21">Update Sequencer Guide to include Outlook OAuth</a>, <a href="https://www.notion.so/Update-Clay-Sequencer-Doc-2be7e66eb014818b8792c5b842fa96d5?pvs=21">Update Clay Sequencer Doc</a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>1</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="www.clay.com/university/guide/email-sequencer" class="url-value">www.clay.com/university/guide/email-sequencer</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="e6b64000-3cd1-4b24-a8a4-93099d5800c7" class="">Clay&#x27;s email sequencer lets you run outbound email campaigns directly from your tables. This guide covers setup, campaign configuration, sending behavior, analytics, and troubleshooting tips.</p></div><div style="display:contents" dir="auto"><h2 id="4ea92e7d-5cd6-46ae-90fd-7f034f2aaf6c" class="">Creating a new email campaign</h2></div><div style="display:contents" dir="auto"><ol type="1" id="69e98dad-2bea-4716-80b4-e3f2fbb0d164" class="numbered-list" start="1"><li>Start in a table that contains the lead emails you want to contact.<div style="display:contents" dir="auto"><ul id="5f603a4d-8044-444c-91ce-3a17641ad290" class="bulleted-list"><li style="list-style-type:disc">If you haven&#x27;t done this yet, click <code>Actions</code> → <code>Import</code> to add emails from a third party or CSV.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="4d9e6ba6-a16e-4f49-bf05-959bc46e913c" class="numbered-list" start="2"><li>Click <code>Add column</code> → <code>Create Clay email campaign</code>.<div style="display:contents" dir="auto"><ul id="e622c016-10c9-4c73-bd19-40344979d603" class="bulleted-list"><li style="list-style-type:disc">The sync lead data column automatically pushes extracted data from your parent table into the campaign.</li></ul></div><div style="display:contents" dir="auto"><ul id="5b260a43-d939-49ce-8213-3348a6ac4812" class="bulleted-list"><li style="list-style-type:disc">Tip: You can customize the sync data column to only send leads with an email address using <code>Only run if</code>.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9d3e930c-3ea4-4c9b-9234-09e4e8189c15" class="numbered-list" start="3"><li>Configure your <code>Campaign settings</code>:<div style="display:contents" dir="auto"><ul id="9605220a-5b41-4e1b-83d5-0432ee90f4ce" class="bulleted-list"><li style="list-style-type:disc"><code>Campaign name</code>: Choose an internal name for your reference.</li></ul></div><div style="display:contents" dir="auto"><ul id="a2a93d3f-8945-497f-b683-74e9a3031f75" class="bulleted-list"><li style="list-style-type:disc"><code>Lead email address</code>: We automatically detect email address columns, but confirm this before proceeding.</li></ul></div><div style="display:contents" dir="auto"><ul id="e4ae3d5c-a991-4e3b-90db-d5500f49f57e" class="bulleted-list"><li style="list-style-type:disc"><code>Enable HTML</code>: Campaigns default to plaintext for better deliverability. Enable HTML if you want to use formatting features like fonts, bold text, and hyperlinks. This also unlocks advanced settings such as open tracking, click tracking, and unsubscribe links.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2441f61a-1acf-4f8d-a811-716a4b5ca138" class="numbered-list" start="4"><li>Under <code>Message sequence</code>, draft and customize your emails (up to 4 per campaign). Sequences automatically stop when all emails are sent or when a lead replies (excluding out-of-office replies, which we detect and work around).<div style="display:contents" dir="auto"><ul id="c0df56ec-728b-4092-aabd-bedd92031eb7" class="bulleted-list"><li style="list-style-type:disc">Click any lead to preview what they&#x27;ll receive and the synced data. From the lead table, you can also bulk-edit leads or change the previewed data column.</li></ul></div><div style="display:contents" dir="auto"><ul id="fbe3335f-bcc5-417e-919b-ccc8f83e33da" class="bulleted-list"><li style="list-style-type:disc">Within each message, use <code>/</code> to access features such as:<div style="display:contents" dir="auto"><ul id="03783046-b5d3-471c-9aac-79c0934e0460" class="bulleted-list"><li style="list-style-type:circle"><code>Clean variable</code>: Reference synced lead data with safe fallbacks and optional formatting.</li></ul></div><div style="display:contents" dir="auto"><ul id="9694803a-9deb-496f-849b-dc0e2ec41654" class="bulleted-list"><li style="list-style-type:circle"><code>AI snippet</code>: Generate copy automatically using lead data.</li></ul></div><div style="display:contents" dir="auto"><ul id="54fb51d4-ed4f-4390-a93c-0b7aa3702f1c" class="bulleted-list"><li style="list-style-type:circle"><code>Add new data point</code>: Navigate to parent table to add or edit data and click on the banner to return to the message draft.</li></ul></div><div style="display:contents" dir="auto"><ul id="7d8d19ad-eb8c-4b73-a865-e79cce993988" class="bulleted-list"><li style="list-style-type:circle"><code>Rows from [Table]</code>: Directly reference synced data (Clean variables are recommended to handle empty values safely).</li></ul></div><div style="display:contents" dir="auto"><ul id="7dbf2bcc-0933-41ad-834c-aa66945f1606" class="bulleted-list"><li style="list-style-type:circle">(HTML only): If enabled, use hyperlinks, inline images, fonts, and rich text formatting.</li></ul></div></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="7d5014a7-39d9-4694-8993-1e62351ec9b3" class="numbered-list" start="5"><li>Go to <code>Sender setup</code> to add your email account:<div style="display:contents" dir="auto"><ul id="1424e79c-15af-46b1-8f96-207188a1aa4c" class="bulleted-list"><li style="list-style-type:disc"><code>Google OAuth</code> (recommended): Connect your Google Workspace account via OAuth.<div style="display:contents" dir="auto"><ul id="12db4954-e78a-49e5-9976-7e5d08bcc401" class="bulleted-list"><li style="list-style-type:circle">⚠️ Note: You or your Workspace admin must authorize the Clay sequencer app for your domain, or you&#x27;ll see an access error.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="ca61fcce-a4e3-4872-ac47-d04c1db2f28e" class="bulleted-list"><li style="list-style-type:disc"><code>Microsoft Outlook OAuth</code> (recommended): Connect your Outlook account via OAuth.<div style="display:contents" dir="auto"><ul id="97c3a54e-56fd-4194-a500-5c59ffa94c6b" class="bulleted-list"><li style="list-style-type:circle">⚠️ Note: You or your Workspace admin must authorize the Clay sequencer app for your domain, or you&#x27;ll see an access error.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="fd9624d0-c3f4-45c3-8cc5-65860beabc79" class="bulleted-list"><li style="list-style-type:disc"><code>SMTP</code> (manual or CSV upload): Connect via SMTP credentials directly.</li></ul></div><div style="display:contents" dir="auto"><ul id="217e0206-2843-4b58-a2b0-be2038f40520" class="bulleted-list"><li style="list-style-type:disc">After setup, you can:<div style="display:contents" dir="auto"><ul id="5344a51b-82d6-416d-a21b-c4ba459fbd73" class="bulleted-list"><li style="list-style-type:circle"><code>Enable warmup</code>: Sends and receives automated emails from the linked account to build reputation. Each account uses a unique two-word keyphrase (e.g., <code>clever-rocket</code>) to identify warmup emails. Follow the in-app instructions to set up a label and filter to easily ignore warmup messages.</li></ul></div><div style="display:contents" dir="auto"><ul id="d7f65bb6-318f-4e36-90b7-86fe1e87db02" class="bulleted-list"><li style="list-style-type:circle"><code>Restrict access</code>: Limit the account to your use only (e.g., for a personal business address). Otherwise, accounts are available to anyone with edit access in your workspace.</li></ul></div></li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="70de08b8-aa25-4b82-99fb-bf98d252dbec" class="numbered-list" start="6"><li>Adjust your <code>Schedule settings</code>:<div style="display:contents" dir="auto"><ul id="53d56f4b-190c-4619-8f74-b3100fda2971" class="bulleted-list"><li style="list-style-type:disc"><code>Timezone</code>: Select the timezone to send from (we recommend matching your prospects&#x27;).</li></ul></div><div style="display:contents" dir="auto"><ul id="f943784f-fb6a-4ac9-8d44-be6beaa9b972" class="bulleted-list"><li style="list-style-type:disc"><code>Days of the week</code>: Choose which days emails are sent.</li></ul></div><div style="display:contents" dir="auto"><ul id="62e93349-c0e0-4174-8619-afed585ad394" class="bulleted-list"><li style="list-style-type:disc"><code>Start/End times</code>: Set sending windows within the chosen timezone.</li></ul></div><div style="display:contents" dir="auto"><ul id="2a2c450a-9f7a-457b-bd93-183baa1c5316" class="bulleted-list"><li style="list-style-type:disc"><code>Minimum time between sends</code>: Adjustable from 5–30 minutes; longer delays improve deliverability.</li></ul></div><div style="display:contents" dir="auto"><ul id="edc1e197-2722-455e-880f-e749a0147687" class="bulleted-list"><li style="list-style-type:disc"><code>Maximum new leads per day</code>: Caps the number of new leads contacted daily (in addition to account send limits).</li></ul></div><div style="display:contents" dir="auto"><ul id="505622c2-51e5-45d8-8130-cfce09238f6a" class="bulleted-list"><li style="list-style-type:disc"><code>Campaign start date</code> (optional): Set a future launch date, or start immediately based on your settings.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="aaba93f8-e51b-4f86-a44f-4bc127f56efb" class="numbered-list" start="7"><li>Explore <code>Advanced</code> settings if needed:<div style="display:contents" dir="auto"><ul id="d56176df-ac8e-4039-9c98-bc48c2dea889" class="bulleted-list"><li style="list-style-type:disc"><code>Webhooks</code>: Route campaign events to a specific Webhook destination instead of the default Campaign Events Clay table. Example: Send Smartlead metrics to tools like OutboundSync or Enrichley for downstream routing.</li></ul></div><div style="display:contents" dir="auto"><ul id="5345012c-0748-44dd-b56f-5928d0bf1fc1" class="bulleted-list"><li style="list-style-type:disc"><code>Smartlead client portal</code>: View a read-only version of the underlying Smartlead settings with the provided credentials.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><p id="9c85bc4d-aca8-442f-9b97-18c3e80aa721" class="">
+</p></div><div style="display:contents" dir="auto"><p id="c675b61b-e824-452f-a587-994252299076" class="">[Image of Analytics tab]</p></div><div style="display:contents" dir="auto"><h2 id="29d6405c-1c9b-4e65-a83a-013e3d8eb64f" class="">Launching your campaign</h2></div><div style="display:contents" dir="auto"><p id="f6f2adc8-381a-4361-8aba-5c6c072a4be3" class="">Once all your settings are saved, you can launch your campaign. Launching a campaign does the following:</p></div><div style="display:contents" dir="auto"><ul id="630fbe68-c15e-4ced-a564-128f3b818059" class="bulleted-list"><li style="list-style-type:disc">Emails begin sending according to your schedule, following deliverability best practices.</li></ul></div><div style="display:contents" dir="auto"><ul id="999b35c7-74bb-4913-84c1-539c759ee789" class="bulleted-list"><li style="list-style-type:disc">The <code>Analytics</code> tab displays detailed stats for your campaign. You can refresh data manually using the button in the top right.</li></ul></div><div style="display:contents" dir="auto"><ul id="ca205096-82f0-4199-a5e5-cd5e76e54bb5" class="bulleted-list"><li style="list-style-type:disc">Credits are charged for each lead sequenced (0.03 credits per email, plus standard rates for any AI snippets used).</li></ul></div><div style="display:contents" dir="auto"><ul id="f2197218-c45a-4ab3-ba13-f2e948fbb936" class="bulleted-list"><li style="list-style-type:disc">Your campaign becomes live, which means:<div style="display:contents" dir="auto"><ul id="aa2d8c7b-52cf-450c-b88f-ca49725ffca2" class="bulleted-list"><li style="list-style-type:circle">Any new leads routed into the campaign will automatically be sequenced, enabling &quot;always-on&quot; campaigns for inbound routing.</li></ul></div><div style="display:contents" dir="auto"><ul id="74d83c2b-d05a-4315-a023-3b1c087f1604" class="bulleted-list"><li style="list-style-type:circle">All campaign settings become locked.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="8f4ed31f-cbcd-4e81-b90c-5033974911a0" class="bulleted-list"><li style="list-style-type:disc">If you haven&#x27;t set up custom webhooks in the <code>Advanced</code> section, a campaign events table will be created to capture all activity as it occurs.</li></ul></div><div style="display:contents" dir="auto"><p id="a44be90a-63a0-42e9-93dc-374b1e84284a" class="">At any point, you can either pause or complete a campaign:</p></div><div style="display:contents" dir="auto"><ul id="dff502eb-4356-4669-a6d5-57abec32032d" class="bulleted-list"><li style="list-style-type:disc"><code>Pause</code>: Stops emails from sending and allows edits to message copy (but not campaign settings). You can relaunch later without being charged additional credits for previously sequenced leads.</li></ul></div><div style="display:contents" dir="auto"><ul id="2115893c-5b13-4532-96d5-6e1908c83e78" class="bulleted-list"><li style="list-style-type:disc"><code>Complete</code>: Permanently ends the campaign and freezes analytics. Use this option only when you&#x27;re certain you won&#x27;t need to sequence leads in the campaign again.</li></ul></div><div style="display:contents" dir="auto"><h3 id="70d91c41-1696-42dc-99a4-c55b54ebf445" class="">Campaign events table</h3></div><div style="display:contents" dir="auto"><p id="019b4003-f8aa-432e-ac6a-db93f7c4695e" class="">When a campaign launches, a dedicated campaign events table is created. It records key actions such as sends, bounces, and replies. Because this is a Clay table, you can build automations around these events. Reply events may appear with a 15–30 minute delay.</p></div><div style="display:contents" dir="auto"><p id="5feb1288-0e51-4314-bef5-db4c5226c9ac" class="">Special sequencer enrichments available in the table include:</p></div><div style="display:contents" dir="auto"><ul id="6b57f113-0d61-49f2-8779-982ed457828e" class="bulleted-list"><li style="list-style-type:disc"><code>Reply to lead</code>: Automate responses to any email reply event using a pre-built HTML template, AI-generated snippet, or booking link.</li></ul></div><div style="display:contents" dir="auto"><ul id="153d8a79-34af-47d0-8fc1-8d3159f69e3b" class="bulleted-list"><li style="list-style-type:disc"><code>Add email to blocklist</code>: Automatically prevent unsubscribed or removed leads from being added to future campaigns.</li></ul></div><div style="display:contents" dir="auto"><h2 id="815c6ef8-d93f-4632-8516-58f02b012601" class="">Managing campaigns</h2></div><div style="display:contents" dir="auto"><p id="2f71587a-ee21-445d-9b6a-4a4f447af136" class="">You can view and manage all campaigns from the <code>Campaigns</code> tab on your home screen. This view summarizes every campaign in your workspace and shows you the workbook it belongs to.</p></div><div style="display:contents" dir="auto"><p id="98ffcf63-3efb-40eb-9423-1d529547ec90" class="">In this tab, you can access the <code>Global inbox</code> which centralizes replies across all campaigns, giving you one place to review and manage every response.</p></div><div style="display:contents" dir="auto"><p id="e04088af-3233-4f6d-bf16-a304429925b4" class="">Access your sequencer settings by clicking your name → <code>Settings</code> → <code>Sequencer</code>. Here you can manage all your workspace&#x27;s email accounts as well as your sequencer blocklist.</p></div><div style="display:contents" dir="auto"><h2 id="3a63a7e3-4f93-4025-b195-64628388138c" class="">Best practices</h2></div><div style="display:contents" dir="auto"><p id="555767a9-1cfa-44a6-b873-6e1f4eaeb7c4" class="">The golden rule of outreach: send emails the way you&#x27;d want to receive them. Your ultimate goal is to land in the prospect&#x27;s main inbox—if your message goes to Spam or Promotions, it&#x27;s unlikely to be read. Deliverability (your ability to reach that primary inbox) depends on both the quality of your messaging and the way you send it.</p></div><div style="display:contents" dir="auto"><p id="5680f03b-8b84-4342-b43b-2139df12326c" class="">📖 For a deeper dive, check out <a href="https://za-zu.com/docs/handbook/intro">Za-zu&#x27;s Cold Email Handbook</a>.</p></div><div style="display:contents" dir="auto"><p id="3112c8c7-215c-4644-8b09-c2a21d34095b" class=""><strong>Key practices to follow:</strong></p></div><div style="display:contents" dir="auto"><ul id="d05cb12e-efc8-4598-bd5d-cd5adc91f9e8" class="bulleted-list"><li style="list-style-type:disc"><strong>Don&#x27;t spam.</strong> Spam is high-volume, low-quality, and generic. Instead, use Clay to research leads at scale and send hyper-targeted, personalized offers.</li></ul></div><div style="display:contents" dir="auto"><ul id="93117277-717f-446b-8485-6797e84105c5" class="bulleted-list"><li style="list-style-type:disc"><strong>Don&#x27;t deceive.</strong> Tricks may get you a click once, but they damage trust. Instead, be upfront about your value and what you&#x27;re offering.</li></ul></div><div style="display:contents" dir="auto"><ul id="feaaf4ab-41c8-4e30-b472-3de7ade8383e" class="bulleted-list"><li style="list-style-type:disc"><strong>Send plaintext for cold outreach.</strong> Bold text, fonts, inline images, and hyperlinks rely on HTML, which ESPs often block to fight phishing. Unless you already have an email history with the recipient, stick to plaintext.</li></ul></div><div style="display:contents" dir="auto"><ul id="e447c9d4-5810-43a5-bebb-d62ae3eebecf" class="bulleted-list"><li style="list-style-type:disc"><strong>Warm up your inbox.</strong> ESPs flag sudden spikes in email volume as suspicious. Gradual inbox warmup builds trust and reputation before you scale.</li></ul></div><div style="display:contents" dir="auto"><ul id="d762b65f-6e1b-4e4e-8f39-8bf4f44c47d1" class="bulleted-list"><li style="list-style-type:disc"><strong>Vary your copy.</strong> Avoid sending the same message repeatedly. Use AI, Spintax, and lead-specific variables to keep your outreach fresh and personal.</li></ul></div><div style="display:contents" dir="auto"><ul id="a9d0d32e-480f-4420-9848-bdd1239f0344" class="bulleted-list"><li style="list-style-type:disc"><strong>Mimic human sending patterns.</strong> Pace emails as if each were written individually—spread them throughout the day (e.g., one every 10 minutes) with some randomness, rather than blasting them all at once.</li></ul></div><div style="display:contents" dir="auto"><h2 id="eed738fa-02bf-46af-8d67-38d8a51ef828" class="">FAQs</h2></div><div style="display:contents" dir="auto"><h3 id="b1c548ad-2150-41bc-aafc-0aa66242400d" class="">What if I already have a Smartlead account? Can I use my API key?</h3></div><div style="display:contents" dir="auto"><p id="2ffb71b7-7d93-4daf-90f4-4c9f9b83c1f4" class="">Our sequencer is powered by Smartlead, but everything runs on Clay credits. You don&#x27;t need a Smartlead account, and you can&#x27;t use an existing Smartlead API key with the sequencer. If you have a key, you can still use it with our in-table enrichments.</p></div><div style="display:contents" dir="auto"><h3 id="de7d67a1-ab55-43ad-b8d5-9c816cc3ed5b" class="">I updated my campaign, but the changes didn&#x27;t save.</h3></div><div style="display:contents" dir="auto"><p id="b7294df4-c8c3-43f9-83d8-59807c0b086c" class="">Be sure to press <code>Save settings</code> after making edits. We&#x27;re working on making this process smoother.</p></div><div style="display:contents" dir="auto"><h3 id="4a26a309-7021-4860-830d-61a9edd91cfd" class="">How much does the sequencer cost?</h3></div><div style="display:contents" dir="auto"><p id="3d4bd4ce-add1-43e4-a69f-40f22a89b82c" class="">The Clay email sequencer is available on all plans and costs 0.03 Clay credits per email sent. AI snippets in your messages are charged at standard Clay AI rates in addition to the per-email cost.</p></div><div style="display:contents" dir="auto"><h3 id="4cb29b40-27f3-4e4c-93ab-409461bef07c" class="">Can I send multiple sequences to the same email address?</h3></div><div style="display:contents" dir="auto"><p id="b4c335f4-7065-468c-acac-04cd94b24b7b" class="">Each lead can only be sequenced once per campaign. To send multiple sequences to the same email address (like <a href="mailto:bob@example.com">bob@example.com</a>), create a separate campaign for each sequence. Best practice: wait at least a couple of months between sequences to the same person unless you have a completely different offer.</p></div><div style="display:contents" dir="auto"><h3 id="486a207c-059e-4bb0-8375-66a9a21b2571" class="">My sender account got disconnected. What happened?</h3></div><div style="display:contents" dir="auto"><p id="dc6a347d-bf67-4dd0-9f4c-613f77c5514e" class="">Email providers like Google and Microsoft occasionally revoke access due to inactivity, security checks, or suspicious activity detection. To fix this, delete the disconnected account from your sequencer settings and re-authenticate it.</p></div><div style="display:contents" dir="auto"><h3 id="2be7e66e-b014-8099-937e-ff7ce0b51ad0" class="">What is email account warmup?</h3></div><div style="display:contents" dir="auto"><p id="2be7e66e-b014-8074-bda1-c249ea2bbd2e" class="">Warmup is the process of automatically sending and receiving emails from other inboxes in Smartlead&#x27;s warmup pool so your actual campaign traffic looks similar to the emails you&#x27;re already sending. We recommend you keep warmup on at all times for email accounts in the sequencer to maximize deliverability.</p></div><div style="display:contents" dir="auto"><p id="2be7e66e-b014-80b2-8a65-eb0e3f42cfe7" class="">When you add accounts via OAuth, we will automatically set up labels and filters to make it clear what emails are warmups and reduce clutter in your inbox. Your workspace has a unique two-word filter key (e.g., <code>clever-rocket</code>) that marks all warmup emails so you can apply these labels and filters.</p></div><div style="display:contents" dir="auto"><h3 id="d5905ca8-4ad8-48a7-bd82-c6f30db8fe74" class="">Why did warmup turn itself off?</h3></div><div style="display:contents" dir="auto"><p id="62cc5f88-4341-45c5-a74c-add7ec11cc0d" class="">Warmup automatically disables when your emails are being throttled by your email provider. This protects your sender reputation. You can manually turn warmup back on from the <code>Sender Accounts</code> tab once the throttling issue is resolved.</p></div><div style="display:contents" dir="auto"><h3 id="d6956f0b-24e7-40b9-9394-b1632f9bd2d5" class="">I&#x27;m getting an error that my email account is already in use. What does this mean?</h3></div><div style="display:contents" dir="auto"><p id="5112af52-fb2e-4ecf-8ee7-ed41b3df93c0" class="">Your email account is already connected to another Smartlead account. Smartlead only allows each email address to be connected to one account at a time. If you have access to the other Smartlead account, delete the email account there to free it up. Otherwise, contact support for help.</p></div><div style="display:contents" dir="auto"><h3 id="6d6be72a-f500-4bd2-bfe2-c4f02b937c5b" class="">Are personal email accounts supported (e.g., Gmail, Hotmail)?</h3></div><div style="display:contents" dir="auto"><p id="a897cfc3-4bcc-42c2-a110-4c9592119841" class="">No, only business accounts (Google Workspace, Microsoft Outlook) are supported for OAuth. Personal Gmail accounts can be connected through a legacy SMTP method (see <a href="https://helpcenter.smartlead.ai/en/articles/4-connect-gmail-with-smtp">these docs</a>), but this workaround may stop working if Google discontinues it.</p></div><div style="display:contents" dir="auto"><h3 id="2c0898c6-13f3-486d-add9-f6e62c62ab77" class="">I saw an error toast pop up. What should I do?</h3></div><div style="display:contents" dir="auto"><p id="9bd01000-2ba9-4c29-95de-8dbf8855f93f" class="">Often errors in the app are transient. We&#x27;re calling Smartlead APIs under the hood, and sometimes the request has an issue—usually you can retry the operation and it will succeed (especially if it says a 502 error code). If you keep running into an error, contact support.</p></div><div style="display:contents" dir="auto"><h3 id="85f495a6-1ec6-4551-ae66-d051f68d028d" class="">How do I sync campaign data to HubSpot?</h3></div><div style="display:contents" dir="auto"><p id="57685263-2ca4-426d-b326-c2f9c71148c6" class="">You can use our existing table integration in the campaign events table to push updates into HubSpot.</p></div><div style="display:contents" dir="auto"><h3 id="82277023-4b6b-4b25-9857-5df43ff8ea77" class="">How do unsubscribes work in the sequencer?</h3></div><div style="display:contents" dir="auto"><p id="95d80b99-f912-4dd5-8032-6dab132e03a5" class="">If HTML is enabled, you can add an unsubscribe link to the email that&#x27;s appended at the bottom of the message. You can also use the <code>Add lead to blocklist</code> action in the campaign events table to block them from being sequenced in the future.</p></div><div style="display:contents" dir="auto"><h3 id="bf809f55-623e-4a79-ae5d-22dc09ed50fc" class="">What is a cold lead? What is a warm lead?</h3></div><div style="display:contents" dir="auto"><p id="a602a415-2894-4456-8077-adcf70e93c9a" class="">A cold lead is someone who doesn&#x27;t already know about your business and you. A warm lead is someone who has already responded to your email or expressed interest in some other way. The kinds of emails you send to each type are completely different—you can send a lot more emails from your main domain to warm leads than you can to cold leads.</p></div><div style="display:contents" dir="auto"><h3 id="e70316fd-f61a-405c-90c9-755b6107e0f0" class="">What exact Gmail permissions does sequencer require?</h3></div><div style="display:contents" dir="auto"><p id="e99495f8-168d-43d1-9d5d-b7450f394dd5" class="">These are disclosed when you add your account via OAuth. We request: full Gmail email access, basic Gmail settings access, OpenID, user email address and profile picture. Additionally, you will need to have a Google Workspace admin authorize our app to request these permissions for the domain(s) you want to add to the sequencer.</p></div><div style="display:contents" dir="auto"><h3 id="f95d9d8d-f0e6-4496-99b4-178f4d54366b" class="">How do I authorize Clay&#x27;s app in the Google Admin panel?</h3></div><div style="display:contents" dir="auto"><p id="48075ee4-29d4-44da-b675-018d5a865388" class="">Follow the instructions in the modal and have your Google Workspace admin set our Clay sequencer app to <code>Trusted</code>. It can take up to 24 hours for Google to recognize the update; once it&#x27;s taken hold, all accounts in your domain (e.g., <a href="http://example.com">example.com</a>) can now add themselves to the Clay sequencer.</p></div><div style="display:contents" dir="auto"><h3 id="d9b4aed7-f458-4a98-920d-2c6dd13eb885" class="">What exact Microsoft permissions does sequencer require?</h3></div><div style="display:contents" dir="auto"><p id="4b4e8a70-e95f-4014-97df-640df8d2d7cc" class="">These are disclosed when you add your account via OAuth. We request: offline_access, openid, email, profile, Mail.Send, Mail.Send.Shared, Mail.ReadWrite, Mail.ReadWrite.Shared, <a href="http://User.Read">User.Read</a>, MailboxSettings.ReadWrite.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

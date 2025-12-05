@@ -1,0 +1,718 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Guide: Ways to Save Clay Credits</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="11e7e66e-b014-8056-b97f-f97fb29c8b90" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Guide: Ways to Save Clay Credits</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-yellow">Getting Started - Clay Core</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-purple">Brevity</span><span class="selected-value select-value-color-yellow">Quality</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-pink">Getting started</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/clay-credit-conservation" class="url-value">https://www.clay.com/university/guide/clay-credit-conservation</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="1277e66e-b014-8027-8805-e1aad5019eff" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="1277e66e-b014-8090-ad50-cc05fd058409" class=""><strong>[Internal] Overview</strong></h1></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-8070-8b47-d23787fcdafe" class=""><strong>When do we use this doc?</strong></p></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-80d8-b1bd-df289599dcd9" class="">When someone burned through a bunch of credits and they don’t know why or what happened. They’re looking for tips on how to avoid this in the future so they don’t make the same mistake again. <br/><br/>This is what anyone in support will send whenever they give credits refunds to users that just depleted their credits. This doc is also a good guide for CX to send when customers also are more proactively looking to conserve credits</p></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-802b-bc23-e920010d773d" class="">
+</p></div><div style="display:contents" dir="auto"><hr id="1277e66e-b014-8045-96ba-e52c725b5bb6"/></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-8047-bd39-c5625803fabd" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-80e2-a7e7-f4f18b218096" class="">Clay credits are valuable resources that help you save both time by automating manual work and money on go-to-market resources. By optimizing how you use credits, you can ensure your workflows remain efficient while delivering the results you need growth. This guide outlines a few best practices to help you get the most out of your credits</p></div><div style="display:contents" dir="auto"><h3 id="1237e66e-b014-80be-b413-ecfa549b17ff" class="">Pause enrichments for new entries by turning off auto-update</h3></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-8052-a224-ff189b417a7d" class=""><strong>How does this save credits?  </strong></p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-8044-a5af-ccdc5d639cfd" class="">Auto-update allows Clay to automatically enrich any new rows added to your table. While this can be helpful when your table is set up for a fully automated workflow, it can also result in unnecessary credit usage if rows are added by mistake or before you’re ready.</p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-809b-b525-e30eba3c07b7" class="">The best practice here is to <strong>turn off auto-update</strong> while you’re building your table. Once your setup is finalized, you can turn it back on when you’re ready to launch and start enriching new entries. </p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-8006-8271-d7dbebe64b9a" class=""><strong>How do I stop auto-update? </strong></p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-80f5-9b7b-e37f964c81e9" class="">To turn off auto-update for a column, go to <strong>Run Settings</strong> and toggle off the Auto-Update button:</p></div><div style="display:contents" dir="ltr"><figure id="1277e66e-b014-803b-9a9c-f5b894fc7c48" class="image"><a href="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.33.362x.png"><img style="width:707.9900512695312px" src="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.33.362x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-802e-9832-cfa6a88dc5e2" class="">You can also “turn off” an entire table from auto-updating by clicking the three little dots next to your table name, then click on “Auto-Update Columns”</p></div><div style="display:contents" dir="ltr"><figure id="1277e66e-b014-8066-8580-f996ede57ae7" class="image"><a href="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.32.502x.png"><img style="width:707.9900512695312px" src="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.32.502x.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="1207e66e-b014-8003-9d0e-c55894e5691b" class="">Leveraging your API Keys</h3></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-80e2-84f2-e425f9b0a6ea" class=""><strong>How does this save credits?</strong></p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-80bb-90ea-c96769e12192" class="">If you have credits with other data providers, Clay allows you to integrate your own API keys, giving you the flexibility to use those resources directly within your workflows.</p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-80c3-a62e-f04944ef85f8" class=""><strong>How to use your own API key? </strong></p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-806d-8ccb-f7539b69f7b9" class="">You can access adding your API key two ways. </p></div><div style="display:contents" dir="auto"><ol type="1" id="1237e66e-b014-80c3-a8ce-fea6403f2b67" class="numbered-list" start="1"><li>Profile picture  &gt; Settings &gt; Navigation Bar<div style="display:contents" dir="auto"><p id="1247e66e-b014-801a-b416-ff10f695ad4a" class="">Go to your profile picture in the top right corner, navigate to Settings, and head over to the Connections section. From there you can add your API keys to the Clay panel.</p></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1237e66e-b014-8090-9577-fad5152be7b1" class="numbered-list" start="2"><li>Enrichment Panel &gt; Account &gt; Add Account<div style="display:contents" dir="auto"><p id="1237e66e-b014-80de-ac1f-c2175723c66b" class="">When setting up an enrichment that accepts an API key, you can add an account linked to your API key. By default, Clay’s API key will be selected, but if you want to use your own, simply switch to your account by selecting <strong>Add Account</strong>.</p></div></li></ol></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-8063-990d-ef19c4d85201" class="">Some common API keys you can swap out</p></div><div style="display:contents" dir="auto"><ul id="1247e66e-b014-803e-bd1d-c8d9edc2814e" class="bulleted-list"><li style="list-style-type:disc"><strong>OpenAI API keys</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="1247e66e-b014-80cf-86c3-d1bd2421e305" class="bulleted-list"><li style="list-style-type:disc"><strong>Anthropic</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="1247e66e-b014-8005-8661-da720e960474" class="bulleted-list"><li style="list-style-type:disc"><strong>Apollo</strong><div style="display:contents" dir="auto"><p id="1247e66e-b014-8095-ac3c-e048a3c39e97" class=""><em>Make sure to use the correct API key for the specific service you are integrating.</em></p></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1247e66e-b014-80a3-b377-d839b923a6d7" class="bulleted-list"><li style="list-style-type:disc"><strong>Email Providers</strong> (e.g., Findymail, Prospeo)</li></ul></div><div style="display:contents" dir="auto"><ul id="1247e66e-b014-80a2-9b5d-daebe66c36b5" class="bulleted-list"><li style="list-style-type:disc"><strong>Email Verifiers</strong> (e.g., Debounce, NeverBounce)</li></ul></div><div style="display:contents" dir="ltr"><figure id="1277e66e-b014-8039-aec0-fdd1c6dd8565" class="image"><a href="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.36.502x.png"><img style="width:576px" src="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.36.502x.png"/></a><figcaption>You can add your own API keys when you select the account your enrichment runs on.</figcaption></figure></div><div style="display:contents" dir="auto"><h3 id="1237e66e-b014-805d-99e6-ef3ea0ec6359" class="">Qualify leads before enriching</h3></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-8021-a710-d0f42ff45ea9" class=""><strong>How does this help conserve credits?</strong></p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-808a-913a-f0300bb7a694" class="">By adjusting the order of enrichments, you can save credits by enriching only the leads that meet specific criteria. If you have leads that can be disqualified early in the process, filtering them out ensures that only qualified contacts are enriched, preventing unnecessary credit usage.</p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-80fb-b70b-fc28c5126ce8" class=""><strong>How to implement?</strong></p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-80a1-9f60-f8bfcf5321eb" class="">You can set up <strong>conditional runs</strong> or use <strong>AI formulas</strong> to filter rows based on specific criteria (e.g., location, company size, or industry) to enrich only the contacts that are most relevant to your criteria</p></div><div style="display:contents" dir="ltr"><figure id="1277e66e-b014-80c2-bb42-c042cfe1284f" class="image"><a href="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.40.122x.png"><img style="width:2436px" src="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.40.122x.png"/></a><figcaption>Here is an example of a way to use AI formulas to filter out leads</figcaption></figure></div><div style="display:contents" dir="auto"><h3 id="1237e66e-b014-80b3-afc5-ed379f5b9beb" class="">Test out your data </h3></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-8077-bf43-c37235357321" class=""><strong>How does this save credits?</strong></p></div><div style="display:contents" dir="auto"><p id="1247e66e-b014-80dc-a059-e68bfa922833" class="">When using a new integration, it’s best to start by testing a small sample—about 10 rows—before running the entire column. This allows you to identify and fix any errors in advance (ex. import errors, column filter error)</p></div><div style="display:contents" dir="auto"><p id="1247e66e-b014-8016-96b0-e7e6242274ae" class="">For AI enrichments, prompts may need several iterations to get right, so testing and refining your prompts before running the full enrichment will help ensure better results.</p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-80d8-b18d-e77b9bff5c8c" class=""><strong>How to use this?</strong></p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-800b-979c-c5d841c40d72" class="">Before running an enrichment, you can choose to test it on 10 rows or apply it to the entire column. This gives you flexibility in troubleshooting and improving your setup before committing fully.</p></div><div style="display:contents" dir="ltr"><figure id="1277e66e-b014-8026-b05a-da9ad1f24000" class="image"><a href="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.29.422x.png"><img style="width:384px" src="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.29.422x.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="1237e66e-b014-8033-96b0-e82efa56de6c" class="">Conditional runs</h3></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-8003-98dd-daa20b9866a5" class=""><strong>How does this save credits?</strong></p></div><div style="display:contents" dir="auto"><p id="1247e66e-b014-805a-94e0-cf85f51989ec" class="">Conditional formulas help you conserve credits by ensuring that enrichments only run when specific conditions are met. Instead of enriching every row, you can create rules that limit enrichments to only the most relevant rows, such as leads that meet certain criteria. This prevents unnecessary enrichments on disqualified or low-priority leads, allowing you to use credits more efficiently.</p></div><div style="display:contents" dir="auto"><p id="1247e66e-b014-80b6-97da-e5e799d70b0c" class=""><strong>How to implement?</strong></p></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-801c-947b-c0abc9632fff" class="">There are two ways to implement conditional runs: </p></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-8074-90fe-cba628141ce1" class=""><strong>Method #1: Conditional Runs</strong><div class="indented"><div style="display:contents" dir="auto"><ol type="1" id="1247e66e-b014-80f5-8012-de25382bbd52" class="numbered-list" start="1"><li>Go to the <strong>Run Settings</strong> of any enrichment column.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1247e66e-b014-801c-b968-dc7540741f8d" class="numbered-list" start="2"><li>In the <strong>“Only run if”</strong> box, add your conditional formula to specify when the enrichment should run.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1247e66e-b014-80dc-90f2-eb1107cd7690" class="numbered-list" start="3"><li><strong>Tip:</strong> Use the <strong>“Use AI”</strong> button to input plain language instructions, making it easier to define your conditions without needing complex formulas.</li></ol></div></div></p></div><div style="display:contents" dir="ltr"><figure id="1277e66e-b014-80db-994b-fa09ced57868" class="image"><a href="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.30.492x.png"><img style="width:480px" src="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-21_at_23.30.492x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-80fa-9fd1-c588bb51298c" class=""><strong>Method #2: Filter Existing Rows</strong></p></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-80ef-90e0-e3f5134ed618" class="">You can also conditionally run columns through filtering rows. <br/><br/>Filtered views only enriches the rows you&#x27;re viewing so this can be used as a way to run enrichments conditionally</p></div><div style="display:contents" dir="ltr"><figure id="1277e66e-b014-80a0-87ba-d27d6d5d420e" class="image"><a href="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-22_at_11.09.012x.png"><img style="width:2508px" src="Guide%20Ways%20to%20Save%20Clay%20Credits/CleanShot_2024-10-22_at_11.09.012x.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="1237e66e-b014-80d4-a998-f97b30f4ff52" class="">Utilize existing enrichments with lookup columns within workbooks</h3></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-8086-a625-d72acbc2f9ec" class="">If you’ve already enriched contacts in another table, you can use <strong>Lookup</strong> columns to pull that existing data, saving credits by avoiding duplicate enrichments. Before running a new enrichment, check if the data already exists in your CRM or another Clay table. If it does, use a Lookup column to pull the data into your current table.</p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-80ad-ae2a-f980e905170d" class=""><strong>How to run this action?</strong></p></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-807a-aac5-f5dab30e3c15" class=""><strong>Lookup CRM</strong></p></div><div style="display:contents" dir="ltr"><figure id="1237e66e-b014-8013-b2c4-efb282d60157"><div class="source"><a href="https://www.loom.com/share/f8c011b41b154913bd925d17ea025b6e?sid=a0f1f165-28bf-4cca-95f5-b5e80cbebf8c">https://www.loom.com/share/f8c011b41b154913bd925d17ea025b6e?sid=a0f1f165-28bf-4cca-95f5-b5e80cbebf8c</a></div></figure></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-80cd-8638-d5d065747598" class=""><strong>Lookup Table </strong></p></div><div style="display:contents" dir="ltr"><figure id="1237e66e-b014-8078-ac50-c7ee289710d6"><div class="source"><a href="https://www.loom.com/share/ec99734367fb486db763c0d0400468d5?sid=cdb1b35d-40bf-4454-9609-2de695031cf3">https://www.loom.com/share/ec99734367fb486db763c0d0400468d5?sid=cdb1b35d-40bf-4454-9609-2de695031cf3</a></div></figure></div><div style="display:contents" dir="auto"><p id="1237e66e-b014-804c-871c-c5595f2b5d74" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1277e66e-b014-8014-acd4-e867e1d754bd" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

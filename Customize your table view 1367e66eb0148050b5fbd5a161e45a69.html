@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Customize your table view</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1367e66e-b014-8050-b5fb-d5a161e45a69" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Customize your table view</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-gray">Settings and Admin</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-red">Bleeding</span><span class="selected-value select-value-color-purple">Brevity</span><span class="selected-value select-value-color-green">Good to Go</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>In Product Link?</th><td><span class="selected-value select-value-color-red">No</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-blue">Tables and workbooks</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="www.clay.com/university/guide/customizing-your-table-view" class="url-value">www.clay.com/university/guide/customizing-your-table-view</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><h1 id="15d7e66e-b014-80b9-b435-e418e448d749" class="">Views</h1></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-808e-a38d-e6a1dad18b6a" class="">Views are saved combinations of filters, sorts, and column customizations that let you display your table data in different ways. You can quickly switch between views to focus on specific data without altering the underlying table.</p></div><div style="display:contents" dir="auto"><h2 id="15d7e66e-b014-8080-9feb-f736d0668e87" class="">View types</h2></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-806e-9743-d58cc4ec92de" class="">There are a few views you can use to visualize the data within your table. Here’s an overview of each view type:</p></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8002-9ca2-f803373ee21b" class="numbered-list" start="1"><li><strong>Default View</strong><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-8089-ac9c-c138f50fda95" class="bulleted-list"><li style="list-style-type:disc">The standard view that shows all rows and columns in your table. Use this as a baseline for creating new views.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-808b-82ed-d88fc3a13412" class="numbered-list" start="2"><li><strong>Non-Enrichment Columns</strong><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-8079-a8f0-def987691246" class="bulleted-list"><li style="list-style-type:disc">A view helping you focus on manually added data.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-80df-97d0-d9ef79d87e91" class="numbered-list" start="3"><li><strong>Errored Rows</strong><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-80a5-a3a8-dd7594d03f8c" class="bulleted-list"><li style="list-style-type:disc"> A focused view that highlights rows where errors occurred (e.g., missing data, failed conditions).</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-802d-a81d-d4b95c0141c3" class="numbered-list" start="4"><li><strong>Custom Views</strong><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-80ca-b376-ee711af7dc79" class="bulleted-list"><li style="list-style-type:disc">Views that you create to suit specific workflows. Examples include: Rows filtered by <strong>date</strong> or <strong>status </strong>or columns customized for team-specific needs (e.g., Sales vs. Operations).</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h2 id="15d7e66e-b014-80ac-99ab-f067b7dfcab3" class="">Manage views</h2></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-80fb-b025-da526f7026cb" class="">To manage your views:</p></div><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-80de-a402-c7c48989f065" class="bulleted-list"><li style="list-style-type:disc"><strong>Switch Views</strong>: Use the dropdown menu at the top of your table to select a saved view.</li></ul></div><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-806e-a7b5-f962c7b4057e" class="bulleted-list"><li style="list-style-type:disc"><strong>Add a New View</strong>: Use the same dropdown menu to create a new view based on your current setup.</li></ul></div><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-80ec-be0c-edfbd77bede0" class="bulleted-list"><li style="list-style-type:disc"><strong>Duplicate a View</strong>: Click <strong>Duplicate View</strong> to make a copy of an existing view and modify it without changing the original.</li></ul></div><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-801b-881f-d025ca9c8867" class="bulleted-list"><li style="list-style-type:disc"><strong>Delete a View</strong>: Click <strong>Delete View</strong> to remove views you no longer need.</li></ul></div><div style="display:contents" dir="auto"><h1 id="1587e66e-b014-808a-8f31-e2119b8be10d" class="">Filters</h1></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-804a-85c7-e23eef5c71af" class="">Filters allow you to display only the data that meets specific criteria. You can use filters to <strong>include</strong>, <strong>exclude</strong>, or <strong>group</strong> records based on rules you define.</p></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-80e4-b885-db95669984fd" class="">You can also <strong>act on filtered records</strong> by selectively running actions, such as enriching a set of contacts, sending emails, or updating data, based on the filters you’ve applied.</p></div><div style="display:contents" dir="auto"><h2 id="1587e66e-b014-80eb-ab1c-f3a3598ed0fc" class="">Add a filter</h2></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-800d-bd60-d9d923a86041" class="">To add a filter:</p></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-807c-b554-f9ffcdbf0027" class="numbered-list" start="1"><li>Select the filters button at the top of your table</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-807e-9732-d123427f65a9" class="numbered-list" start="2"><li>In the filter menu, click <strong>+ Add filter</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-80fd-9ff4-ccc092a736bd" class="numbered-list" start="3"><li>Select the column you want to filter from the dropdown (e.g., Created at)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-806f-80a9-ce38955fddf3" class="numbered-list" start="4"><li>Choose a <a href="https://www.clay.com/university/guide/comparison-operators">comparison operator</a> you want to filter by (e.g., <strong>equal to</strong>, <strong>greater than</strong>)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8019-bab3-f0ad5b403183" class="numbered-list" start="5"><li>Enter the value you want to compare against. </li></ol></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-8084-ac28-db45b119a3ab" class=""><strong>Example:</strong> To show records created on “2024-01-01,” set the filter as:</p></div><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-80ff-8997-cf3ef03f931f" class="bulleted-list"><li style="list-style-type:disc"><strong>Where:</strong> Created At</li></ul></div><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-801b-b512-c318e592cb51" class="bulleted-list"><li style="list-style-type:disc"><strong>Operator:</strong> equal to</li></ul></div><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-800d-b50c-f93ad0a7a6a2" class="bulleted-list"><li style="list-style-type:disc"><strong>Value:</strong> 2024-01-01</li></ul></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-8003-a6ad-ed1269a658dd" class=""><strong>Important Note:</strong> When adding filters, you can set the logic to either <strong>AND</strong> (all conditions must be true) or <strong>OR</strong> (any condition can be true). However, you cannot mix <strong>AND</strong> and <strong>OR</strong> logic within the same set of filters. If you need mixed logic, consider using <strong>filter groups</strong>.</p></div><div style="display:contents" dir="auto"><h2 id="1587e66e-b014-80ec-9f6a-e9df0cf8ff6a" class="">Add a filter group</h2></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-80d9-9c1b-d142cce2627f" class="">Filter groups allow you to combine multiple filters using <strong>AND</strong> or <strong>OR</strong> logic. You can also layer filter groups up to <strong>two levels deep</strong> to create more advanced filtering conditions.</p></div><div style="display:contents" dir="auto"><ol type="1" id="1587e66e-b014-80ff-bf3a-f670d56ed12e" class="numbered-list" start="1"><li>Open the filter menu by clicking on the Filters icon in the top menu of your table. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8019-b09f-ef79f10c23d1" class="numbered-list" start="2"><li>In the filter menu, click <strong>+ Add filter group</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8085-acff-e9b2e35ffef7" class="numbered-list" start="3"><li>Inside the group:<div style="display:contents" dir="auto"><ul id="15d7e66e-b014-802e-bd69-efbfff11d633" class="bulleted-list"><li style="list-style-type:disc">Add individual filters using <strong>+ Add filter</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="15d7e66e-b014-80a5-a5e9-cf729d52c23a" class="bulleted-list"><li style="list-style-type:disc">Select <strong>AND</strong> (all conditions must be true) or <strong>OR</strong> (any condition can be true) as the group logic.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h2 id="15d7e66e-b014-8065-8a60-deb3ebad39fc" class="">Sorts</h2></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-802c-8022-f64b374d7af5" class="">Sorting allows you to organize your table by rearranging rows based on the values in a column. You can sort alphabetically, numerically, or by date, depending on the column’s data type.</p></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-8031-9a4e-d116e0d5ad39" class="">To sort your table:</p></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-80d5-bdc8-e60583619043" class="numbered-list" start="1"><li>Click the <strong>Saort</strong> button in the top menu of your table.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8072-8c75-e593910bedd6" class="numbered-list" start="2"><li>In the dropdown that appears, select the column you’d like to <strong>sort</strong> by.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-803e-8744-ca380a08244b" class="numbered-list" start="3"><li>Choose <strong>Ascending</strong> (e.g., A → Z, smallest to largest) or <strong>Descending</strong> (e.g., Z → A, largest to smallest).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8025-a7ae-c6a537f90112" class="numbered-list" start="4"><li>Add additional sorts by clicking <strong>+ Add sort</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8077-95c8-da39be4924a9" class="numbered-list" start="5"><li>Rearrange multiple sorts by dragging them up or down in the list.Remove a sort by clicking the <strong>trash icon</strong> next to the condition.</li></ol></div><div style="display:contents" dir="auto"><h3 id="15d7e66e-b014-801a-ab37-cf99d56efcb1" class="">Example</h3></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-801a-88ca-f0d82b31397a" class="">You want to organize your table so that rows are sorted by <strong>Created At</strong> (earliest date first).</p></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-80b5-b0c9-fc21b5423fae" class="">To achieve this: </p></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8049-be11-cf0ee4b8d867" class="numbered-list" start="1"><li>Click the <strong>Sort</strong> button.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-80df-b2d7-d91cfdc8a8f7" class="numbered-list" start="2"><li>Select <strong>Created At</strong> and set it to <strong>Ascending</strong>.</li></ol></div><div style="display:contents" dir="auto"><h2 id="15d7e66e-b014-802f-94d7-c296301b9128" class="">Show or hide columns</h2></div><div style="display:contents" dir="auto"><p id="17c7e66e-b014-8012-a796-cda6b4c1a941" class="">Columns view settings allow you to control which data appears in your table. </p></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-8001-823a-c8d1f4431cfa" class="">You can choose which columns to display to organize your table or highlight specific fields. To do this:</p></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-801f-868d-fe3b7dc0c3b7" class="numbered-list" start="1"><li>Click the <strong>Columns</strong> button at the top of your table.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-80e4-a94d-f0f1f98f8cb0" class="numbered-list" start="2"><li>A menu will appear with a list of all columns in your table.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-80d0-9638-f2b9c14761ff" class="numbered-list" start="3"><li>Use the toggle next to each column to <strong>show</strong> or <strong>hide</strong> it.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-807a-bd8d-c610b7f28185" class="numbered-list" start="4"><li>To display all columns, click <strong>Show all columns</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-80f4-8615-e3d4bccc49b8" class="numbered-list" start="5"><li>To hide all columns, click <strong>Hide all columns</strong>, then turn on only the columns you need.</li></ol></div><div style="display:contents" dir="auto"><h2 id="15d7e66e-b014-80a2-82d9-f4c62abdc7d3" class="">Rearrange columns</h2></div><div style="display:contents" dir="auto"><p id="15d7e66e-b014-80bb-8459-c6fd662858f5" class="">You can reorganize the order of columns displayed within your table. To rearrange columns: </p></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8099-893e-dc5d0605712e" class="numbered-list" start="1"><li>Open the <strong>Columns</strong> menu.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-8091-8105-d8fce138085e" class="numbered-list" start="2"><li>Click and drag the <strong>reorder icon</strong> next to a column name to move it up or down in the list.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15d7e66e-b014-80aa-9967-e24138cf6b52" class="numbered-list" start="3"><li>The column’s position will update immediately in your table.</li></ol></div><div style="display:contents" dir="auto"><h2 id="1807e66e-b014-803b-ba0e-ef7427576915" class=""><strong>Format Rows</strong></h2></div><div style="display:contents" dir="auto"><p id="1807e66e-b014-8076-8d13-d227da85977b" class="">Formatting rows allows you to specify the starting point and limit the number of rows displayed in your table.</p></div><div style="display:contents" dir="auto"><h3 id="1807e66e-b014-8099-b5ca-d6b4325a4fca" class=""><strong>Set Row Limits</strong></h3></div><div style="display:contents" dir="auto"><p id="1807e66e-b014-8042-ac65-c32ae67ec4b0" class="">Row limits allow you to control the number of rows displayed in your table. To set a row limit:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1807e66e-b014-80e1-95e2-cb06391e3350" class="numbered-list" start="1"><li>Click the <strong>Rows</strong> button at the top of your table.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1807e66e-b014-8099-8149-ce37dda5ab54" class="numbered-list" start="2"><li>Enter the value for <strong>Starting Row</strong> and the desired <strong>Row Limit</strong> in the popup.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1807e66e-b014-805d-874d-fa6a46a2df16" class="numbered-list" start="3"><li>Click <strong>Save Changes</strong> to apply.</li></ol></div><div style="display:contents" dir="auto"><h3 id="1807e66e-b014-8027-8e5a-dfc6d1da8f81" class=""><strong>Show All Rows</strong></h3></div><div style="display:contents" dir="auto"><p id="1807e66e-b014-8076-bd1d-e2cecb55ce99" class="">To display all rows in the table:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1807e66e-b014-80fd-81f3-d5f91411cbf2" class="numbered-list" start="1"><li>Click the <strong>Show All Rows</strong> button.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1807e66e-b014-80ca-9bb6-e62fe7a426ac" class="numbered-list" start="2"><li>This will remove any previously applied limits, showing all rows in the table.</li></ol></div><div style="display:contents" dir="auto"><h2 id="15e7e66e-b014-805f-8efa-e6a1d0fb6dbc" class="">Change your column color</h2></div><div style="display:contents" dir="auto"><p id="15e7e66e-b014-8034-9e79-e26f090b5f27" class="">To change the color of your column:</p></div><div style="display:contents" dir="auto"><ol type="1" id="15e7e66e-b014-80cc-9fde-f22598102918" class="numbered-list" start="1"><li>Click the <strong>column header</strong> you want to edit to open the dropdown menu. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15e7e66e-b014-8013-8cb5-c9f02da606fe" class="numbered-list" start="2"><li>Select <strong>Change color.</strong></li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="15e7e66e-b014-8069-b2a5-f8ff37b97237" class="numbered-list" start="3"><li>Choose a color from the list (Red, Yellow, Blue, Green, Violet, or Default).</li></ol></div><div style="display:contents" dir="auto"><h2 id="1807e66e-b014-80b2-8c88-e84819e3bf2c" class="">Find cells with text search</h2></div><div style="display:contents" dir="auto"><p id="1807e66e-b014-8057-807a-c25bdf1a9029" class="">You can use text search to find cells that match your criteria in your table.</p></div><div style="display:contents" dir="auto"><p id="1807e66e-b014-8008-8802-e612353ff37c" class="">To search for cell text matches: </p></div><div style="display:contents" dir="auto"><p id="1807e66e-b014-80f2-a676-fbaa06dd2158" class="">1.	Click the <strong>Search Bar</strong> at the top of your table.</p></div><div style="display:contents" dir="auto"><p id="1807e66e-b014-8006-b906-e20cf5c057f6" class="">2.	Enter your search criteria and press <strong>Search</strong>.</p></div><div style="display:contents" dir="auto"><p id="1807e66e-b014-80ea-a402-e83e7fd18395" class="">3.	View the highlighted cells in your table that match your criteria.</p></div><div style="display:contents" dir="auto"><p id="1807e66e-b014-80c7-b9fd-ddd5b6b1447a" class="">4.	Use the navigation arrows (↑ and ↓) next to the search bar to move between matches.</p></div><div style="display:contents" dir="auto"><h2 id="17c7e66e-b014-8060-a20b-c14c2728ae07" class="">Set row limits</h2></div><div style="display:contents" dir="auto"><p id="17c7e66e-b014-8016-bad9-f51718030702" class="">Row limits allow you to control the number of rows displayed in your table. </p></div><div style="display:contents" dir="auto"><p id="17c7e66e-b014-80f6-93ca-f36690fad5a7" class="">To set a row limit:</p></div><div style="display:contents" dir="auto"><ol type="1" id="17c7e66e-b014-8010-b333-dd4799d15cac" class="numbered-list" start="1"><li>Click the <strong>Rows</strong> button in the toolbar at the top of your table.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="17c7e66e-b014-80fb-83c0-f057f2754e39" class="numbered-list" start="2"><li>Enter the <strong>Starting row</strong> and the desired <strong>Row limit</strong> in the popup.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="17c7e66e-b014-80f7-a1f0-e5516aff31cb" class="numbered-list" start="3"><li>Click <strong>Save changes</strong> to apply.</li></ol></div><div style="display:contents" dir="auto"><p id="15e7e66e-b014-80f5-b3a1-d46f49d8a356" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

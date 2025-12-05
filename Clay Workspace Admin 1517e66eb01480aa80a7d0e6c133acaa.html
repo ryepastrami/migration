@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Clay Workspace Admin</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1517e66e-b014-80aa-80a7-d0e6c133acaa" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Clay Workspace Admin</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-gray">Settings and Admin</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-red">Bleeding</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>In Product Link?</th><td><span class="selected-value select-value-color-red">No</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-yellow">Settings and admin</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/workspace-administration-documentation" class="url-value">https://www.clay.com/university/guide/workspace-administration-documentation</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-8086-b753-eb653ed0595e" class="">Account settings</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80cf-8f86-e4ae14f67a49" class="">Your account settings allow you to keep your personal data up to date and ensure your account remains secure. Below are the steps for updating key details like your profile picture, name, and password.</p></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-8017-95fd-e44339c162ae" class="">Update your profile picture</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80e1-8634-f526bc393112" class="">To update your profile picture:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8075-bba1-ecfdd293e071" class="bulleted-list"><li style="list-style-type:disc">Go to <strong>Settings</strong> and select <strong>Account</strong> from the left-hand menu.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80c4-8ed5-ef862144469c" class="bulleted-list"><li style="list-style-type:disc">In the <strong>Your details</strong> tab under <strong>Your profile</strong>, click <strong>Upload new picture</strong> to upload an image or choose an icon.<div style="display:contents" dir="auto"><ul id="1517e66e-b014-81d7-9a2d-de03300eafd2" class="bulleted-list"><li style="list-style-type:circle">Please ensure the image is in png, jpg, jpeg, or gif format with a max size of 5MB.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8115-ad8b-cce3934984c1" class="bulleted-list"><li style="list-style-type:circle">Use the <strong>Delete</strong> button if you wish to remove your current profile picture.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80c2-8ca9-fda2c2369f3c" class="bulleted-list"><li style="list-style-type:disc">Click <strong>Save</strong> to confirm your changes.</li></ul></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-80f1-8335-ef1c4ac88fa9" class="">Update your name</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-808f-a33e-f0d4d90f96d6" class="">To update your account name: </p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-801b-a583-ca3172f2e18e" class="bulleted-list"><li style="list-style-type:disc">Go to <strong>Settings</strong> and select <strong>Account</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8016-be23-c4ae39360c39" class="bulleted-list"><li style="list-style-type:disc">Under the <strong>Your details</strong> tab, edit your name in the <strong>Name</strong> field.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80af-9b52-f5cbd9f89256" class="bulleted-list"><li style="list-style-type:disc">Click <strong>Save</strong> to ensure your changes are updated.</li></ul></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-805f-af03-e846f7012566" class="">Change your password</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8000-9482-cc512c56881b" class="">To change your account password:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8043-9a5c-c34568d80cec" class="bulleted-list"><li style="list-style-type:disc">Visit your <strong>Settings</strong> and head to the <strong>Account</strong> section.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80b4-883c-c27d1a4c4887" class="bulleted-list"><li style="list-style-type:disc">Open the <strong>Security</strong> tab under <strong>Your profile</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8059-a98f-ffa5c02734e6" class="bulleted-list"><li style="list-style-type:disc">Click <strong>Change password</strong>. A magic link will be sent to your registered email address.<div style="display:contents" dir="auto"><ul id="1517e66e-b014-815c-8f15-e21d7ad64f94" class="bulleted-list"><li style="list-style-type:circle"><em>Note: This option is available only if you signed in using a password and not via an authentication service such as Google or SSO.</em></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80bd-b599-cdb8084fa752" class="bulleted-list"><li style="list-style-type:disc">Follow the instructions in the email to securely update your password.</li></ul></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-80c0-8f29-fb1918283b7b" class="">Clay API key access</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-807c-b0ee-e8c42ac9d22e" class="">Your Clay API key enables Clay-specific integrations and external connections. To manage your API key:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8086-bed2-e05a672daa9d" class="bulleted-list"><li style="list-style-type:disc">Go to <strong>Settings</strong> &gt; <strong>Your profile</strong> &gt; <strong>API key</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-804e-9c93-c1cfdc7c4287" class="bulleted-list"><li style="list-style-type:disc">Use the following options:<div style="display:contents" dir="auto"><ul id="1517e66e-b014-81ce-a30c-d69539f11378" class="bulleted-list"><li style="list-style-type:circle"><strong>Copy</strong> the key for application use.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8142-9cb0-c9059aaeaa3c" class="bulleted-list"><li style="list-style-type:circle"><strong>Regenerate</strong> the key if compromised.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h1 id="1517e66e-b014-8064-a0f7-c36262d6818f" class="">Workspace settings</h1></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80a1-91b8-e93da6dc2549" class="">Workspace settings give you control over key aspects of your workspace, such as its name, profile picture, and billing email. These settings ensure your workspace is easily identifiable and that billing communications reach the correct contact. Below are the steps for updating key workspace details. </p></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-8093-98aa-e8aaece1561b" class="">Workspace picture </h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80c6-854f-f253c1681863" class="">To update your Workspace picture</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-805c-be60-e40c5f26cbe5" class="bulleted-list"><li style="list-style-type:disc">Navigate to <strong>Settings</strong> &gt; <strong>Workspace settings</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8039-874c-cbf17b40ca39" class="bulleted-list"><li style="list-style-type:disc">Click <strong>Upload new picture</strong> to upload an image or choose an icon.<div style="display:contents" dir="auto"><ul id="1517e66e-b014-81ec-8a61-daf58406cb5d" class="bulleted-list"><li style="list-style-type:circle">Please ensure the image is in png, jpg, jpeg, or gif format with a max size of 5MB.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8123-8ea9-d8f017055526" class="bulleted-list"><li style="list-style-type:circle">Use the <strong>Delete</strong> button if you wish to remove your current profile picture.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80a0-8139-f11e4434bd98" class="bulleted-list"><li style="list-style-type:disc">Click <strong>Save</strong> to apply your changes.</li></ul></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-804c-90c7-f0d433d7e51a" class="">Workspace name</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80c9-9b4d-e85f9e56b6aa" class="">To update your workspace name:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8045-b854-c9fd13d334cc" class="bulleted-list"><li style="list-style-type:disc">Go to <strong>Settings</strong> &gt; <strong>Workspace settings</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8099-a906-d2afa8d61feb" class="bulleted-list"><li style="list-style-type:disc">Update the <strong>Workspace name</strong> field with your desired name.<div style="display:contents" dir="auto"><ul id="1517e66e-b014-819e-82dd-e52e8d961894" class="bulleted-list"><li style="list-style-type:circle">This name will be displayed across your workspace and should be accessible for team identification.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80f8-9ae9-db9f8dae0e8f" class="bulleted-list"><li style="list-style-type:disc">Click <strong>Save</strong> to confirm your changes.</li></ul></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-801e-932f-dcd0424c7110" class="">Billing email</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80c0-8571-e0ee044d8486" class="">To update your billing email:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8072-9303-c8e4d1781000" class="bulleted-list"><li style="list-style-type:disc">In <strong>Workspace settings</strong>, edit the <strong>Billing email</strong> field to update the email address used for all billing-related communication.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80e8-9509-c760bc67195e" class="bulleted-list"><li style="list-style-type:disc">Click <strong>Save</strong> to ensure the new email is recorded.</li></ul></div><div style="display:contents" dir="auto"><h1 id="1517e66e-b014-8099-bc0a-e795954d5780" class="">Managing team members</h1></div><div style="display:contents" dir="ltr"><figure id="1517e66e-b014-803e-87cd-e16ba849dcd7" class="image"><a href="Clay%20Workspace%20Admin/CleanShot_2024-12-03_at_15.28.052x.png"><img style="width:707.984375px" src="Clay%20Workspace%20Admin/CleanShot_2024-12-03_at_15.28.052x.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-80d0-bc4e-f5820f0be63d" class="">Roles and permissions</h2></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-800e-a801-d371bf1db902" class="">User</h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80c8-8d54-fa5bfaa34631" class=""><strong>Users</strong> have limited access and are primarily focused on editing workspace resources.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-805b-a7be-f20bf64f6acf" class=""><strong>Capabilities: </strong></p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-808f-ac73-f144e7874995" class="bulleted-list"><li style="list-style-type:disc">Edit workspace resources (e.g., tables, workflows, and integrations).</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-80b5-9136-fd58513310f1" class=""><strong>Admin</strong></h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-805a-bd7d-cab212d4a5a8" class=""><strong>Admins</strong> have elevated permissions and can manage both workspace resources and team members.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-807f-bc8d-f1c4db79b5dc" class=""><strong>Capabilities: </strong></p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80c7-b7db-e07f86c4b501" class="bulleted-list"><li style="list-style-type:disc">Edit all workspace resources. </li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8099-b542-e1d012ed8c6c" class="bulleted-list"><li style="list-style-type:disc">Invite and remove team members. </li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8026-8fdc-c2fa76285f1b" class="bulleted-list"><li style="list-style-type:disc">Assign or update roles (User or Admin).</li></ul></div><div style="display:contents" dir="auto"><h1 id="1517e66e-b014-8070-b4de-ee324b62b11c" class=""><strong>Managing team members</strong></h1></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-8061-91ba-c9ced7640111" class="">Add a team member to your workspace</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8070-9ba8-fb5fd15d78db" class="">To invite a new member to your workspace:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80ca-a8a7-e3c00a8776b8" class="bulleted-list"><li style="list-style-type:disc">Go to <strong>Settings</strong> &gt; <strong>Team members</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8093-9fb1-e3c73599b48a" class="bulleted-list"><li style="list-style-type:disc">Click the <strong>+ Invite</strong> button in the top-right corner.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80e8-bb56-caa52616ad57" class="bulleted-list"><li style="list-style-type:disc">Enter the email address of the person you want to invite.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80fe-a63e-d568a4647d71" class="bulleted-list"><li style="list-style-type:disc">Select the appropriate role (User or Admin) from the dropdown.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-809a-9383-dc36f81520d6" class="bulleted-list"><li style="list-style-type:disc">Send the invitation.</li></ul></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80ea-a9f0-dd7451001164" class="">The invited person will receive an email to join the workspace with the specified role.</p></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-8017-8bdb-e4869d2fcc7f" class=""><strong>Changing a team member’s role</strong></h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80da-a431-d2c772a3e3db" class="">To update a member’s role:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80a9-9266-d300745a1e3d" class="bulleted-list"><li style="list-style-type:disc">Navigate to <strong>Settings</strong> &gt; <strong>Team members</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80fe-8a58-fa73b812c643" class="bulleted-list"><li style="list-style-type:disc">Locate the team member whose role you want to update.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-808c-b807-db38410c028a" class="bulleted-list"><li style="list-style-type:disc">Use the dropdown menu next to their name to select the desired role (User or Admin).</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80f7-a8ef-ef22cea88414" class="bulleted-list"><li style="list-style-type:disc">Changes are applied immediately.</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-8070-b23f-e43c53745988" class=""><strong>Removing a team member</strong></h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8012-baff-cad05494d4e2" class="">To remove a member from your workspace:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8088-857f-fcc52f4e533a" class="bulleted-list"><li style="list-style-type:disc">Go to <strong>Settings</strong> &gt; <strong>Team members</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80a6-8424-c984988f0f93" class="bulleted-list"><li style="list-style-type:disc">Find the member you wish to remove.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-808a-83eb-db839553caa4" class="bulleted-list"><li style="list-style-type:disc">Click the <strong>Trash</strong> icon next to their name.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80ad-8cdc-cf6dc05e1463" class="bulleted-list"><li style="list-style-type:disc">Confirm the removal.</li></ul></div><div style="display:contents" dir="auto"><h1 id="1517e66e-b014-80c8-890b-f754e11a6955" class="">Connections</h1></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80ad-9db6-f3d4e81eab4b" class="">The <strong>Connections</strong> settings allow you to manage integrations with external services. Each integration is represented as an <strong>account</strong> with its own authentication and configuration. </p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80b7-985f-e0eb0b056a0a" class="">You can connect multiple accounts to the same integration for added flexibility, designate default accounts for specific integrations, and modify, reconnect, or remove accounts as needed.</p></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-80b8-a388-fe5dc7f84533" class="">What is an integration account?</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8015-8ad9-c2b532e07833" class="">An <strong>integration account</strong> is a configured connection between your workspace and an external service, such as an API or data provider. Each account enables your workspace to authenticate and interact with the service to perform specific tasks or access features</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80a1-95f9-e8212d4eb823" class="bulleted-list"><li style="list-style-type:disc"><strong>Account / Key Name</strong>: A user-defined name to identify the account, such as “Marketing HubSpot Account” or “Development Anthropic Key.” This helps distinguish it from other accounts in the same service.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8042-a1a7-f55e273750e1" class="bulleted-list"><li style="list-style-type:disc"><strong>Account Credentials</strong>: The authentication details (e.g., API keys or OAuth tokens) required to connect securely to the external service. Credentials can be tested or updated if they become invalid.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-808d-8d8a-f526ba90f27d" class="bulleted-list"><li style="list-style-type:disc"><strong>Default Status</strong>: An optional setting that makes the account the default choice for its service, streamlining its use in workflows.</li></ul></div><div style="display:contents" dir="ltr"><figure id="1517e66e-b014-80d7-90c9-e7dac8dd617a" class="image"><a href="Clay%20Workspace%20Admin/CleanShot_2024-12-03_at_15.18.302x.png"><img style="width:707.9921875px" src="Clay%20Workspace%20Admin/CleanShot_2024-12-03_at_15.18.302x.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-802d-a2c4-da5b0322b1b9" class="">Types of accounts</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80b4-b57e-dab8ac81d8e4" class=""><strong>User-managed accounts</strong>:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8044-9b27-d9dae6895d08" class="bulleted-list"><li style="list-style-type:disc">Configured by users with their own credentials, such as personal API keys or OAuth tokens.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80f6-b880-c22a68eb6feb" class="bulleted-list"><li style="list-style-type:disc">Ideal for integrations that require team- or project-specific access.</li></ul></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-802f-a8e4-c9fe549752f3" class=""><strong>Clay-managed accounts</strong>:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-807d-a1d5-ccfa6835f726" class="bulleted-list"><li style="list-style-type:disc">Provided by Clay and configured for public use.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80d2-809c-ceea9ed567fc" class="bulleted-list"><li style="list-style-type:disc">These accounts use workspace credits instead.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-806d-8412-caa9f2025839" class="bulleted-list"><li style="list-style-type:disc">Clearly labeled in the <strong>Connections</strong> section, and often pre-set as default.</li></ul></div><div style="display:contents" dir="ltr"><figure id="1517e66e-b014-805c-a40c-cd24a851c796" class="image"><a href="Clay%20Workspace%20Admin/CleanShot_2024-12-03_at_15.19.592x.png"><img style="width:707.984375px" src="Clay%20Workspace%20Admin/CleanShot_2024-12-03_at_15.19.592x.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-8033-9431-f8ea53f00d12" class="">Add a new integration account</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-806a-8ac8-cc3ddfbe7681" class="">To add a new account for an integration:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80a1-95dd-ff5bd8b181c4" class="bulleted-list"><li style="list-style-type:disc">Navigate to <strong>Settings</strong> &gt; <strong>Connections</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80de-bf31-d5d296aa3b2c" class="bulleted-list"><li style="list-style-type:disc">Click <strong>+ Add connection</strong> in the top-right corner.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-805e-9c4c-ee1088091e99" class="bulleted-list"><li style="list-style-type:disc">Use the search bar to locate the service you want to integrate with.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80f6-bba3-f3c343645a8a" class="bulleted-list"><li style="list-style-type:disc">Follow the on-screen instructions to authenticate and configure the connection.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80eb-8ca9-e51f1ec34093" class="bulleted-list"><li style="list-style-type:disc">Once completed, the account will appear under the corresponding service in the <strong>Connections</strong> list.</li></ul></div><div style="display:contents" dir="auto"><h1 id="1517e66e-b014-8091-bed6-fcacf703e17f" class=""><strong>Managing Existing Accounts</strong></h1></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-803d-9ee4-cbf58aa7adbd" class=""><strong>View your integration accounts</strong></h2></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8081-a7fe-dd4440361456" class="bulleted-list"><li style="list-style-type:disc">Navigate to <strong>Settings</strong> &gt; <strong>Connections</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80de-998a-d25c33c26426" class="bulleted-list"><li style="list-style-type:disc">Select a service (e.g., HubSpot or Anthropic) to see all associated accounts.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-808e-8156-e1c2daf6fba4" class="bulleted-list"><li style="list-style-type:disc">Use the search bar to quickly locate a specific account.</li></ul></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-8031-8702-f1160ddc34de" class="">Edit your integration accounts</h2></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80a8-acb6-caccbad216e8" class="bulleted-list"><li style="list-style-type:disc">Select the service and click the <strong>…</strong> menu next to an account.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8093-a7ed-f9f4582081a8" class="bulleted-list"><li style="list-style-type:disc">Choose <strong>Edit</strong> to:<div style="display:contents" dir="auto"><ul id="1517e66e-b014-81ce-96f1-e874d44bd5b2" class="bulleted-list"><li style="list-style-type:circle">Update the <strong>Key Name</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8133-9065-e4f049f7fdf4" class="bulleted-list"><li style="list-style-type:circle">Modify or re-enter credentials.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-813f-b374-d70054f31c28" class="bulleted-list"><li style="list-style-type:circle">Toggle <strong>Set as Default</strong> to make this account the default.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-808e-9ac0-c8e1177f39cd" class="bulleted-list"><li style="list-style-type:disc">Click <strong>Save</strong> to apply changes.</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-8026-8001-e88daefe4f34" class=""><strong>Testing credentials</strong></h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8003-a2bf-f2cc52fffee2" class="">To ensure your account credentials are valid and the integration is functioning correctly:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8046-b2e1-d069e49378f6" class="bulleted-list"><li style="list-style-type:disc">Navigate to <strong>Settings</strong> &gt; <strong>Connections</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-809c-9fcc-d515da019488" class="bulleted-list"><li style="list-style-type:disc">Select the service (e.g., Anthropic) to view its associated accounts.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80ca-97f0-de75a4d81e5a" class="bulleted-list"><li style="list-style-type:disc">Locate the account you want to test.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8070-aeca-d012f1ff9808" class="bulleted-list"><li style="list-style-type:disc">Click the <strong>…</strong> menu next to the account and select <strong>Test Connection</strong>.</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-802f-aba0-c1ffa81064c6" class=""><strong>Setting default accounts</strong></h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80a8-8451-e81184b069d1" class="">A <strong>default account</strong> is automatically selected for workflows or integrations where no specific account is specified. To set an account as default:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80ea-80ac-eee03e0f25ae" class="bulleted-list"><li style="list-style-type:disc">Navigate to <strong>Settings</strong> &gt; <strong>Connections</strong> and select the desired service (e.g., Anthropic).</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-808a-96bc-d8dde8be24a9" class="bulleted-list"><li style="list-style-type:disc">Locate the account you wish to set as the default.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8048-ae1f-f40bfb2bc7dd" class="bulleted-list"><li style="list-style-type:disc">Click the <strong>…</strong> menu next to the account, and select <strong>Set as Default</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-801c-aa6b-e42f2e51bf37" class="bulleted-list"><li style="list-style-type:disc">The account will now display a <strong>default</strong> label to indicate its status.</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-80e5-b415-f1c159200fae" class=""><strong>Deleting accounts</strong></h3></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-809c-ae84-e999b4ad91f1" class="bulleted-list"><li style="list-style-type:disc">Navigate to the service in the <strong>Connections</strong> section.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80e5-8f25-e674ac5e9c9a" class="bulleted-list"><li style="list-style-type:disc">Click the <strong>…</strong> menu next to the account and select <strong>Delete</strong>.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80c8-be44-d09a0c0e8046" class="bulleted-list"><li style="list-style-type:disc">Confirm the deletion.</li></ul></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-8030-93e2-c4d4369fb2ac" class="">Clay-managed accounts</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8091-827b-cac664cfb64b" class="">Clay-managed accounts simplify access to external services by providing pre-configured integrations that use workspace credits instead of requiring individual credentials.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8084-b882-c4992bbd17b4" class="">For some integrations, only Clay-managed accounts are supported. For others, you will need to provide your own API key.</p></div><div style="display:contents" dir="auto"><h1 id="1517e66e-b014-8093-bd82-d7fa1788b902" class="">Plans and Billing </h1></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-8027-9c11-d3547891f329" class="">Plans</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80f3-91ff-c80cf9e4434c" class="">Clay is available in five plans: Free, Starter, Explorer, Pro, and Enterprise. For more comprehensive comparison of all the plans, please visit our <a href="https://www.clay.com/pricing">pricing page</a>.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8008-b0a8-c3bd32c6ddde" class="">You are able to adjust your yearly or monthly credit limits for most plans to match your usage needs. These adjustments can be made directly during sign-up or by contacting our team.</p></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-803c-9a2a-c43bb0726c0c" class="">Upgrade your plan</h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80c5-9b4e-e4c387ab3cfb" class="">To upgrade your Clay workspace plan:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-8050-979c-f2847c7c0cba" class="numbered-list" start="1"><li>Click on your profile picture in the top-right corner of the screen, and select <strong>Settings</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-80df-aeeb-d2288d7e3105" class="numbered-list" start="2"><li>In the left-hand sidebar, navigate to <strong>Plans &amp; billing, </strong>then click the <strong>Change plan</strong> button.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-8030-a431-d424d7e37860" class="numbered-list" start="3"><li>Select the plan you want to upgrade to and review the details.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-802f-8eca-f542aeba50f7" class="numbered-list" start="4"><li>Confirm your selection by clicking <strong>Upgrade</strong>.</li></ol></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8049-b6b5-c358e6067fdd" class="">Your new plan will be activated immediately, and any applicable charges will be applied.</p></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-80a4-a8f8-c213e0606147" class="">Free plan </h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80e1-ae72-cd8779a315fa" class="">Get started with 1.2K credits per year (or 100 credits per month) at no cost.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80a5-999b-ff081f7979f5" class="">With the Free Plan, you are able to:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8012-924b-dbb2c8c0cd4a" class="bulleted-list"><li style="list-style-type:disc">Add unlimited users to your workspace. </li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8085-a1d1-edb71759caa8" class="bulleted-list"><li style="list-style-type:disc">Run up to 5,000 searches per people, company, and job search.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80a8-ba98-c5fa64fdf1f4" class="bulleted-list"><li style="list-style-type:disc">Export data from your Clay table.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80c1-b95e-ea9582ad5d9e" class="bulleted-list"><li style="list-style-type:disc">Access AI features and Claygent.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-802c-a896-ce829b279feb" class="bulleted-list"><li style="list-style-type:disc">Rollover unused credits, capped at twice your monthly credit limit.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-809a-ad75-c36b43008993" class="bulleted-list"><li style="list-style-type:disc">Access Clay’s 100+ integration providers using the Clay-managed account.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80f6-b969-d8cad2758d6b" class="bulleted-list"><li style="list-style-type:disc">Use Clay’s <a href="https://chromewebstore.google.com/detail/clay-for-chrome/acmfklpkefjlldbkdgmjoiknfgidadoh">Chrome extension</a>.</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-8037-85af-c686d2bd253e" class="">Starter plan </h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8027-95a3-c2f63e06ff9a" class="">The Starter Plan is available in two credit quantities: 24K credits per year (2K credits per month) or 36K credits per year (3K credits per month).</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8077-a6ac-cf1b9b46a844" class="">Along with everything in the Free Plan, you are able to:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8002-bcf1-ca844ecfaab0" class="bulleted-list"><li style="list-style-type:disc">Access phone number enrichments.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8012-b8c6-d68084d0d5ee" class="bulleted-list"><li style="list-style-type:disc">Utilize your own API keys to create your own integration accounts (in addition to Clay-managed account)</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-808e-a09e-ddc0c74f2b2b" class="">Explorer plan</h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8051-b969-e1e6391e0e99" class="">The Explorer Plan is available in three credit quantities: 120K credits per year (10K credits per month), 168K credits per year (14K credits per month), or 240K credits per year (20K credits per month).</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8052-80ca-e4e4ba836af5" class="">You get everything in the Starter Plan, plus:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8008-b8b3-f3b2d0be386b" class="bulleted-list"><li style="list-style-type:disc">Integrate with any HTTP API. </li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80d9-afbe-c0128138f84f" class="bulleted-list"><li style="list-style-type:disc">Utilize webhooks as a source.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80e3-b5dd-f9fac9133cdf" class="bulleted-list"><li style="list-style-type:disc">Access email sequencing integrations, including Outreach and Salesloft.</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-809b-a60e-fbff4fcb9684" class="">Pro plan</h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-801c-9ab2-e4a36ac588ae" class="">The Pro Plan is available in four credit quantities: 600K credits per year (50K credits per month), 840K credits per year (70K credits per month), 1.2M credits per year (100K credits per month), or 1.8M credits per year (150K credits per month).</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-802d-9158-ef41fb3d39f4" class="">The Pro Plan includes all the features in the Explorer Plan. In addition you can:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80ef-8173-fc92708d1d72" class="bulleted-list"><li style="list-style-type:disc">Access CRM integrations (Salesforce, Hubspot, etc.).</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-80cb-83da-c3f2fe55f950" class="">Enterprise plan</h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80b4-ba73-c7f94afff9c9" class="">The Enterprise Plan offers tailored controls to support your entire organization, including a customizable amount of credits to match your organization’s needs.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8070-a508-ea803ca8a835" class="">You are able to access all the features in the Pro Plan. In addition, you can:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8010-9971-de12dce8af52" class="bulleted-list"><li style="list-style-type:disc">Build tables with unlimited rows using Passthrough Tables.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8091-9acf-d9390b4c31ad" class="bulleted-list"><li style="list-style-type:disc">Run up to 40 column actions per table. </li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8085-9998-fe14d3709097" class="bulleted-list"><li style="list-style-type:disc">Receive dedicated AI prompting support. </li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80ce-963b-e58b0c3c3cb0" class="bulleted-list"><li style="list-style-type:disc">Access the Snowflake integration. </li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8080-b875-ca9f286719be" class="bulleted-list"><li style="list-style-type:disc">Receive dedicated Slack support.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-800c-a484-f668b3e92227" class="bulleted-list"><li style="list-style-type:disc">Gain insights into your credit usage with credit reporting analytics.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8098-886b-d1d7f684e401" class="bulleted-list"><li style="list-style-type:disc">Manage employee access with SSO. </li></ul></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-8034-849a-e0a7f9fb050c" class="">Downgrade your plan</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8043-a451-ef3767b6ec73" class="">To downgrade your Clay workspace plan:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-8009-b70f-ccfeb8d51603" class="numbered-list" start="1"><li>Open the dropdown menu by clicking your profile picture in the top-right corner, then select <strong>Settings</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-8014-b7e8-c8fb5cbb2ba4" class="numbered-list" start="2"><li>Navigate to <strong>Plans &amp; billing</strong> and click <strong>Change plan</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-803b-906c-d83bbbdfa300" class="numbered-list" start="3"><li>Choose the plan you’d like to downgrade to and confirm your selection.</li></ol></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-80ac-b67e-f447fa233cc5" class="">Billing</h2></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-802d-8b47-e068e2a66710" class="">Update your payment method and billing email</h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80ef-825b-e8c2b7b9a256" class="">To update your billing and payment information:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-8084-ae81-c98f2fc67c76" class="numbered-list" start="1"><li>Click on your profile picture in the top-right corner and select <strong>Settings</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-8080-ae3a-fa2440d2d4ea" class="numbered-list" start="2"><li>In the sidebar, navigate to <strong>Plans &amp; billing</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-80c2-a78d-e5b0973d6344" class="numbered-list" start="3"><li>Click <strong>Update credit card</strong> to edit your payment method or <strong>Update email</strong> to change your billing email. </li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-802f-8dd1-ece3caf30f74" class="numbered-list" start="4"><li>Enter the updated information for your payment method or billing email.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-806a-95e3-dbd72cdd97db" class="numbered-list" start="5"><li>Confirm your changes and click <strong>Update</strong>.</li></ol></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-808c-84c3-e9de45863069" class="">Trialsl</h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-804c-99e1-f208e194f1e9" class="">Clay offers a 14-day free trial with 1,000 credits, giving you access to key features like webhooks, CRM integrations, email sequencers, and HTTP API capabilities.</p></div><div style="display:contents" dir="auto"><p id="15f7e66e-b014-80cd-99c8-d5e85c6e0f3e" class="">If your team wants to do a trial, each team member can create their own trial account to explore Clay independently</p></div><div style="display:contents" dir="auto"><h1 id="1517e66e-b014-8012-8d0d-e19e041d94b6" class="">Referrals</h1></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80e3-95b3-d60f996140d3" class="">Clay’s referral program allows you to invite others to join and earn rewards. When someone signs up using your referral link and activates a <strong>paying workspace</strong>, both of you will earn <strong>3,000 Clay credits</strong>.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80c6-a690-f143a6d607d0" class="">To access and share your referral link:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-80d4-9828-c64a4150da21" class="numbered-list" start="1"><li>Click on your profile picture in the top-right corner and select <strong>Settings</strong>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-803a-8760-d03867d702fd" class="numbered-list" start="2"><li>Navigate to <strong>Referrals</strong> in the sidebar.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-808f-bbd6-f062a570d6fc" class="numbered-list" start="3"><li>Copy your unique referral link displayed in the Referrals section.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1517e66e-b014-80f5-909b-ebad68eff18c" class="numbered-list" start="4"><li>Share the link with friends, colleagues, or teams who might benefit from using Clay.</li></ol></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8036-a6fa-f6922c53ce9a" class="">You can monitor your referral activity, including the number of leads, converted users, and credits earned, directly in the Referrals section.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

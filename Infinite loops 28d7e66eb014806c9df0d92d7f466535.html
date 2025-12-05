@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Infinite loops</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="28d7e66e-b014-806c-9df0-d92d7f466535" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Infinite loops</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-default">Troubleshooting</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-green"><div class="status-dot status-dot-color-green"></div>Live</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td></td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/Explain-infinite-loop-problem-2337e66eb01481348e4bf86f06af3611?pvs=21">Explain infinite loop problem</a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>1</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/infinite-loops" class="url-value">https://www.clay.com/university/guide/infinite-loops</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="7eb403b1-dcf2-4b6d-b156-882997ef9dc3" class="">An <strong>infinite loop</strong> occurs when a workflow or automation continuously triggers itself without stopping, creating a cycle that can consume credits, slow down your workspace, and disrupt your work.</p></div><div style="display:contents" dir="auto"><p id="4732f847-53e2-4a88-9797-c86140872d5a" class="">An infinite loop happens when the output of an action becomes the input that triggers the same action again, creating a never-ending cycle. In workflow automation, this typically occurs when:</p></div><div style="display:contents" dir="auto"><ul id="a6ad5360-fcde-4ece-99dd-5c76b0aab2be" class="bulleted-list"><li style="list-style-type:disc">Action A triggers Action B</li></ul></div><div style="display:contents" dir="auto"><ul id="02616c42-747c-4203-bcd5-a071cf4583c4" class="bulleted-list"><li style="list-style-type:disc">Action B&#x27;s result triggers Action A again</li></ul></div><div style="display:contents" dir="auto"><ul id="24a30659-0bc1-42ff-af68-36317dbbb94a" class="bulleted-list"><li style="list-style-type:disc">The cycle repeats indefinitely</li></ul></div><div style="display:contents" dir="auto"><p id="12accdbb-2b35-4162-9a03-cc446097c045" class="">&lt;div style=&quot;background-color: #FDF0F9; padding: 16px; border-radius: 8px; border: 1px solid #F7CCE2; font-family: Arial, sans-serif;&quot;&gt;</p></div><div style="display:contents" dir="auto"><p id="9267487a-2edf-4f5a-8041-90c739a800ab" class="">&lt;strong&gt;Warning:&lt;/strong&gt; Infinite loops can rapidly consume credits and may require intervention to stop. Always test workflows carefully before deploying them at scale.</p></div><div style="display:contents" dir="auto"><p id="072535c2-b4b5-4d20-90d0-325bde990080" class="">&lt;/div&gt;</p></div><div style="display:contents" dir="auto"><hr id="ece3167e-3e39-4153-a45b-68bbeff8c56d"/></div><div style="display:contents" dir="auto"><h3 id="02dbe045-c9fb-4646-b0e0-ca8f76b383e1" class="">Why infinite loops occur in Clay</h3></div><div style="display:contents" dir="auto"><p id="19bcf276-e875-441a-8098-a790eb26ed45" class="">Infinite loops in Clay typically happen in these scenarios:</p></div><div style="display:contents" dir="auto"><p id="efe124f6-bb05-4e28-be3f-4b9d917508ce" class=""><strong>1. Webhook-triggered table updates</strong></p></div><div style="display:contents" dir="auto"><p id="10f2460b-092c-4cb8-bb1a-04dc877fd902" class="">When a table sends data to a webhook, and that webhook writes back to the same table, creating a continuous loop.</p></div><div style="display:contents" dir="auto"><p id="94fe9867-1ada-4e9d-bc51-8a919a0fbda6" class=""><strong>2. Cross-table circular references</strong></p></div><div style="display:contents" dir="auto"><p id="4e245d43-7ae4-4d77-b4c5-2389352d1e3a" class="">When Table A enriches data and writes to Table B, and Table B&#x27;s automation writes back to Table A, triggering the cycle again.</p></div><div style="display:contents" dir="auto"><p id="ed0ba21b-da09-4b41-a8be-579aa6066463" class=""><strong>3. Auto-enrichment recursion</strong></p></div><div style="display:contents" dir="auto"><p id="9ca88c87-0d63-471b-b625-01a10d5b78ed" class="">When an enrichment column triggers based on a field that the enrichment itself updates, causing it to re-run continuously.</p></div><div style="display:contents" dir="auto"><p id="2240870f-c3f0-4bca-961c-913f0f0d0a86" class=""><strong>4. API integrations with bidirectional sync</strong></p></div><div style="display:contents" dir="auto"><p id="aa39f682-a2cd-49a7-8988-aa36a3ad5a7a" class="">When Clay sends data to an external system, and that system has a webhook configured to send updates back to Clay, which then triggers another send.</p></div><div style="display:contents" dir="auto"><hr id="4023bee3-d372-46f7-8b48-026c9aa7dca5"/></div><div style="display:contents" dir="auto"><h3 id="efbe4834-25ae-4128-afc6-8eaacb3922d4" class="">Common Clay examples</h3></div><div style="display:contents" dir="auto"><h3 id="48363622-eb16-45b0-9333-21b6e1a4e962" class="">Example 1: Webhook loop</h3></div><div style="display:contents" dir="auto"><p id="a373691d-2409-4696-9209-102abe232c49" class=""><strong>The scenario:</strong> A table triggers a webhook on new rows, which sends data back to Clay via API, creating or updating rows and retriggering the webhook.</p></div><div style="display:contents" dir="auto"><p id="c1ef2078-0889-429e-91e6-071b9d17d1ac" class=""><strong>The loop:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="e25d133f-2f30-4a71-8e9b-eb38681a6fd7" class="numbered-list" start="1"><li>New row → Webhook fires</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3b522ccb-22e7-435d-9af3-ebf9911202a9" class="numbered-list" start="2"><li>External system processes → Sends to Clay</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9759da81-f575-4aed-856f-ac9225f6b46e" class="numbered-list" start="3"><li>Clay receives data → Row added/updated</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="a509e382-1066-403b-89d3-438c0630b90c" class="numbered-list" start="4"><li><strong>Repeat step 1</strong></li></ol></div><div style="display:contents" dir="auto"><p id="b2398f28-808b-48c8-ace5-cb215b8b20cc" class=""><strong>How to fix it:</strong></p></div><div style="display:contents" dir="auto"><ul id="c8147e36-5dc3-44b2-8ef4-c36bbeff9fdc" class="bulleted-list"><li style="list-style-type:disc">Use a status column (e.g., &quot;Not Sent&quot;, &quot;Sent&quot;, &quot;Completed&quot;)</li></ul></div><div style="display:contents" dir="auto"><ul id="1a7c6216-35bb-408b-ad24-4ae15654b565" class="bulleted-list"><li style="list-style-type:disc">Only trigger webhook when status is &quot;Not Sent&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="22796000-51a3-4157-a0a3-d1b85c55b7dd" class="bulleted-list"><li style="list-style-type:disc">Update status to &quot;Sent&quot; immediately after webhook fires</li></ul></div><div style="display:contents" dir="auto"><ul id="a299c291-89c2-4c59-852b-14fca3c58a74" class="bulleted-list"><li style="list-style-type:disc">Configure external system to NOT write back to the triggering table</li></ul></div><div style="display:contents" dir="auto"><h3 id="c95e93ee-0ddb-445d-a4af-7a52eb810677" class="">Example 2: Cross-table enrichment loop</h3></div><div style="display:contents" dir="auto"><p id="6973bf01-7b87-4d4c-a794-183a7504c0c4" class=""><strong>The scenario:</strong> Table A enriches contacts and writes to Table B. Table B enriches company data and writes back to Table A, creating a cycle.</p></div><div style="display:contents" dir="auto"><p id="926923f8-f825-4a19-8a9a-2ba76d4cf850" class=""><strong>The loop:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="0ea9e823-9106-4e9b-bfb6-bf64104034d2" class="numbered-list" start="1"><li>Table A enriches → Writes to Table B</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="3554ec92-d79c-4f28-bbf9-f9154469d3d9" class="numbered-list" start="2"><li>Table B processes → Enriches → Updates Table A</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f6af8c2b-51e0-466d-8e3b-86f3b2f52821" class="numbered-list" start="3"><li>Table A update triggers enrichment → Writes to Table B</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2aa17bf8-eaeb-4571-a78e-f7a02a1f7b5e" class="numbered-list" start="4"><li><strong>Repeat step 2</strong></li></ol></div><div style="display:contents" dir="auto"><p id="032ad269-e075-4e41-9b0d-04a94a98d347" class=""><strong>How to fix it:</strong></p></div><div style="display:contents" dir="auto"><ul id="469a2be1-6cb6-421c-8c34-2bb728c0c8cc" class="bulleted-list"><li style="list-style-type:disc">Design unidirectional data flow (no circular references)</li></ul></div><div style="display:contents" dir="auto"><ul id="cf990dfb-85b8-43a6-aa36-f94aeff507ac" class="bulleted-list"><li style="list-style-type:disc">Use conditional logic to only run enrichments when fields are empty</li></ul></div><div style="display:contents" dir="auto"><ul id="6f9f1a28-2c97-4ec5-8f15-411ee4c70961" class="bulleted-list"><li style="list-style-type:disc">Implement a &quot;processed&quot; flag to prevent re-triggering</li></ul></div><div style="display:contents" dir="auto"><h3 id="2296f3ed-92f7-437b-a549-b7194a6f095d" class="">Example 3: Auto-run enrichment on its own output</h3></div><div style="display:contents" dir="auto"><p id="bd17a7f5-ed91-419f-8afe-b6c50a92059d" class=""><strong>The scenario:</strong> An enrichment column auto-runs when a field changes, but the enrichment updates that same field, causing continuous re-runs.</p></div><div style="display:contents" dir="auto"><p id="40e2efed-6826-439e-b186-e3fee43cff01" class=""><strong>The loop:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="cfaadb82-52df-44e6-8218-c04be732c6bc" class="numbered-list" start="1"><li>Field X updates → Enrichment runs</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="b021f293-9bf2-44f5-8f1e-c5c0e988b947" class="numbered-list" start="2"><li>Enrichment modifies Field X (or trigger field)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="bb19d706-21e5-49a6-8728-9909b85f0718" class="numbered-list" start="3"><li>Field change detected → Enrichment runs again</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="91e31ce5-cc16-47e5-8a73-5988cdc81f0a" class="numbered-list" start="4"><li><strong>Repeat step 2</strong></li></ol></div><div style="display:contents" dir="auto"><p id="8ab5d95b-e531-4aff-b362-95cf6ecfab8c" class=""><strong>How to fix it:</strong></p></div><div style="display:contents" dir="auto"><ul id="1ab64e9c-3fc0-49ee-8f51-a4b200351c40" class="bulleted-list"><li style="list-style-type:disc">Set enrichments to manual or specific triggers only</li></ul></div><div style="display:contents" dir="auto"><ul id="77793482-005b-4e0b-a4e2-2db3d671977f" class="bulleted-list"><li style="list-style-type:disc">Use a separate trigger field that the enrichment doesn&#x27;t update</li></ul></div><div style="display:contents" dir="auto"><ul id="e32943ed-29f6-4ead-ad5e-0adc1060e292" class="bulleted-list"><li style="list-style-type:disc">Add conditional logic: &quot;Only run if [processed field] is empty&quot;</li></ul></div><div style="display:contents" dir="auto"><hr id="83587001-c800-4968-87da-8544b18b1e83"/></div><div style="display:contents" dir="auto"><h3 id="5695cbe8-cfe4-47bf-8bd6-1bc1b4a3b55a" class="">How to identify an infinite loop</h3></div><div style="display:contents" dir="auto"><p id="c85dde68-b4a3-439f-8c2b-69c27f812bba" class=""><strong>Signs you&#x27;re in a loop:</strong></p></div><div style="display:contents" dir="auto"><ul id="e021eaf6-f25d-4f35-b473-ccd30670825b" class="bulleted-list"><li style="list-style-type:disc">Credits depleting rapidly without clear cause</li></ul></div><div style="display:contents" dir="auto"><ul id="eca49ef8-a77e-417b-8cfb-73495f7fbb53" class="bulleted-list"><li style="list-style-type:disc">Tables continuously showing &quot;running&quot; enrichments</li></ul></div><div style="display:contents" dir="auto"><ul id="9b1f1881-394d-4661-a324-78ec6936f1bb" class="bulleted-list"><li style="list-style-type:disc">Duplicate rows appearing repeatedly</li></ul></div><div style="display:contents" dir="auto"><ul id="f9dd9572-fd80-499d-8b21-9557a203572d" class="bulleted-list"><li style="list-style-type:disc">Same enrichment columns running multiple times on the same row</li></ul></div><div style="display:contents" dir="auto"><ul id="93cb923f-9649-40a8-b3d0-990de83898b6" class="bulleted-list"><li style="list-style-type:disc">Webhook logs showing repeated calls in quick succession</li></ul></div><div style="display:contents" dir="auto"><p id="73e9083e-909f-4be4-a526-0c9d4c7643d3" class=""><strong>Diagnostic steps:</strong></p></div><div style="display:contents" dir="auto"><ol type="1" id="7e9b5f68-020f-4516-9bd5-19faaa69f049" class="numbered-list" start="1"><li><strong>Check your table activity</strong> – Look for patterns of repeated enrichments on the same rows</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="0dfbeb7d-4b07-49ce-8a1c-42a4bcb806a6" class="numbered-list" start="2"><li><strong>Review webhook configurations</strong> – Identify any bidirectional webhook setups</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="0c6d39a1-9da5-480b-a4df-7801c2d5a732" class="numbered-list" start="3"><li><strong>Examine column dependencies</strong> – Map out which columns trigger which enrichments</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="67a2a5f9-f7c1-4686-b177-b26aa716e3e0" class="numbered-list" start="4"><li><strong>Check external integrations</strong> – Review if external systems are writing back to Clay</li></ol></div><div style="display:contents" dir="auto"><hr id="6ea159b8-1901-4e57-99f5-fc6d7ddf4fed"/></div><div style="display:contents" dir="auto"><h3 id="d50a5b31-8bfb-4d28-bb22-c73ba39dc409" class="">How to fix and prevent infinite loops</h3></div><div style="display:contents" dir="auto"><h3 id="eb5dbe45-beac-4936-968d-47fbac2bb2a7" class="">Immediate fixes:</h3></div><div style="display:contents" dir="auto"><ol type="1" id="b174eb02-78c4-4b66-b46e-78825caaccec" class="numbered-list" start="1"><li><strong>Pause or disable the triggering automation</strong> – Turn off auto-run on suspect enrichment columns</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="cec1bc63-3d56-440d-a892-fb8cc1f8bb71" class="numbered-list" start="2"><li><strong>Stop webhook deliveries</strong> – Temporarily disable webhook integrations</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2f943b07-99a4-4560-ab9a-420f6f43fa8e" class="numbered-list" start="3"><li><strong>Use filters to break the cycle</strong> – Add conditions that prevent re-triggering</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="b99bfe8b-55c9-4b01-b649-a02f51ca1341" class="numbered-list" start="4"><li><strong>Archive or delete problem rows</strong> – If specific rows are looping, remove them</li></ol></div><div style="display:contents" dir="auto"><h2 id="dbdf0629-0b62-40c0-86d5-75834583480f" class="">Prevention strategies:</h2></div><div style="display:contents" dir="auto"><ul id="28d7e66e-b014-80bb-aab1-e041fca8b793" class="bulleted-list"><li style="list-style-type:disc"><strong>Use status/flag columns</strong><div style="display:contents" dir="auto"><ul id="3409da12-df7a-4513-aead-6a7e3554d99a" class="bulleted-list"><li style="list-style-type:circle">Create a column that tracks whether a row has been processed. Only trigger actions on unprocessed rows.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="4b5f48c0-c009-4406-8900-9a0419dae515" class="code code-wrap"><code class="language-undefined" style="white-space:pre-wrap;word-break:break-all">IF(Status = &quot;Not Processed&quot;, [run enrichment], [skip])</code></pre></div><div style="display:contents" dir="auto"><ul id="26ac230f-b8c4-416f-a427-d70e470a2afd" class="bulleted-list"><li style="list-style-type:disc"><strong>Implement one-way data flows</strong><div style="display:contents" dir="auto"><ul id="00458d6e-6ef2-4777-b743-84d6a522f560" class="bulleted-list"><li style="list-style-type:circle">Design your workflow so data flows in a single direction. Avoid circular references between tables.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="dc64aff9-af88-4e3c-8489-9c2ff70a56e5" class="code code-wrap"><code class="language-undefined" style="white-space:pre-wrap;word-break:break-all">Source → Table A → Table B → Destination
+(No writes back from B to A)</code></pre></div><div style="display:contents" dir="auto"><ul id="3e0f4f33-e67a-4a9d-94e5-310460929edc" class="bulleted-list"><li style="list-style-type:disc"><strong>Add conditional triggers</strong><div style="display:contents" dir="auto"><ul id="28d7e66e-b014-80a5-9e25-d469ea545d6c" class="bulleted-list"><li style="list-style-type:circle">Only run enrichments when specific conditions are met, not on every change.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="1478bffd-4ded-449f-949d-3e093d02bc57" class="code code-wrap"><code class="language-undefined" style="white-space:pre-wrap;word-break:break-all">Auto-run when: Company Name is not empty AND Enriched is empty</code></pre></div><div style="display:contents" dir="auto"><ul id="cb73e677-e49a-4963-b708-8c85f7e0d30e" class="bulleted-list"><li style="list-style-type:disc"><strong>Use manual run for sensitive operations</strong><div style="display:contents" dir="auto"><ul id="28d7e66e-b014-80d1-920e-ea1540398538" class="bulleted-list"><li style="list-style-type:circle">For enrichments that could create loops, disable auto-run and trigger them manually or via API.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="28d7e66e-b014-807a-bdd4-fbe08093b7c6" class="bulleted-list"><li style="list-style-type:disc"><strong>Separate trigger fields from output fields</strong><div style="display:contents" dir="auto"><ul id="28d7e66e-b014-80c8-b8fe-ea6ad0ea6e6f" class="bulleted-list"><li style="list-style-type:circle">Don&#x27;t let an enrichment modify the field that triggers it.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="28d7e66e-b014-8025-b846-c571dc0e090e" class="bulleted-list"><li style="list-style-type:disc"><strong>Test with small batches first</strong><div style="display:contents" dir="auto"><ul id="28d7e66e-b014-8031-94d7-c9a2cabd188d" class="bulleted-list"><li style="list-style-type:circle">When setting up new automations, test with 5-10 rows before scaling up.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><hr id="31e58519-449b-4f4c-a586-4ce2ed8f1c51"/></div><div style="display:contents" dir="auto"><h3 id="9cb7b702-1dd5-43e0-a64a-539f11e401f8" class="">Best practices for loop-free workflows</h3></div><div style="display:contents" dir="auto"><ol type="1" id="25a05123-fbf0-4c75-b4cb-5c88e22b3ea2" class="numbered-list" start="1"><li><strong>Map your workflow before building</strong> – Diagram how data flows through your tables and integrations</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="02a72c23-a7a4-4bb1-a418-348723dd3f20" class="numbered-list" start="2"><li><strong>Use clear naming conventions</strong> – Label status columns consistently (e.g., &quot;Enrichment_Complete&quot;, &quot;Webhook_Sent&quot;)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="e1dd6ab5-ff05-46c7-9638-8ccbefba9c72" class="numbered-list" start="3"><li><strong>Set up monitoring</strong> – Regularly check credit usage and enrichment run counts</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="d6d9c239-ea2c-4e15-aeee-54a42a6066ab" class="numbered-list" start="4"><li><strong>Document trigger conditions</strong> – Keep notes on what triggers each automation</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="79bb1b3d-61ed-4155-b833-f839c894649f" class="numbered-list" start="5"><li><strong>Leverage pass-through patterns</strong> – For high-volume data that doesn&#x27;t need storage, use auto-delete to prevent accumulation</li></ol></div><div style="display:contents" dir="auto"><hr id="0b03888a-4c6c-4a08-b038-e42490c7dff9"/></div><div style="display:contents" dir="auto"><h3 id="844b4f31-7893-4bff-8966-c0e4168227d4" class="">Getting help</h3></div><div style="display:contents" dir="auto"><p id="bc086d25-ffdb-41c2-ad3a-bf0133deac9b" class="">If you&#x27;re experiencing an infinite loop that you can&#x27;t resolve:</p></div><div style="display:contents" dir="auto"><ol type="1" id="c113b507-5a86-4bd6-9798-a5c46eea27f3" class="numbered-list" start="1"><li>Pause all automations in the affected table(s).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="9be8ec2c-075a-4333-8fe2-9a0e0bced94a" class="numbered-list" start="2"><li>Document the loop pattern (which columns/webhooks are involved).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="fdffedd5-0721-4e8a-8bc3-f3af9c1d1ba3" class="numbered-list" start="3"><li>Reach out to Clay support with details about your workflow structure.</li></ol></div><div style="display:contents" dir="auto"><p id="09e0fdc4-4b17-48f8-b85e-397246feb262" class="">The support team can help identify the root cause and suggest architectural changes to prevent future loops.</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Autobound integration</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2467e66e-b014-8047-9b1c-fce0d100db31" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Autobound integration</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-purple">Export</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td></td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/Docs-for-2457e66eb014810cb23ac85c3a35eee3?pvs=21"><img class="icon" src="Credit%20Usage/Document.png"/>Docs for @@Not found</a>, <a href="https://www.notion.so/Docs-for-the-Autobound-Integration-23e7e66eb01481e9a34df6383f80af40?pvs=21">Docs for the Autobound Integration</a>, <a href="https://www.notion.so/Docs-for-the-Autobound-Integration-2467e66eb014815e9a20df266e62b277?pvs=21">Docs for the Autobound Integration</a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>1</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="2467e66e-b014-803d-9983-f1ea7ca87cee" class="">Autobound automates personalized email creation and insight generation, improving outreach efficiency by tailoring content to each contact&#x27;s unique profile and company data.</p></div><div style="display:contents" dir="auto"><p id="2467e66e-b014-80ea-b7e8-c8af980a880b" class="">With this integration, you can create targeted outreach, generate personalized content, and gather comprehensive company insights based on data analysis.</p></div><div style="display:contents" dir="auto"><h2 id="2467e66e-b014-80fe-8ca3-f81b34b861cd" class=""><strong>Enriching data with Autobound</strong></h2></div><div style="display:contents" dir="auto"><ol type="1" id="2467e66e-b014-80d7-82f9-d8275629edc7" class="numbered-list" start="1"><li>While in a Clay table, click <code>Add enrichment</code> and search for <code>Autobound</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2467e66e-b014-8035-9c9f-c74c48626217" class="numbered-list" start="2"><li>Under <code>Integrations</code>, select one of the Autobound options.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2467e66e-b014-8031-9109-c16aa0914a17" class="numbered-list" start="3"><li>In the modal, you will be asked to <code>Select Autobound account</code>.<div style="display:contents" dir="auto"><ul id="2497e66e-b014-803c-97de-ccff394906b2" class="bulleted-list"><li style="list-style-type:disc">If you have your own account, click <code>+ Add account</code> and go through authentication. Otherwise, use the Clay provided key.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h3 id="2467e66e-b014-80fa-b153-df62f10a90f2" class=""><code>Action</code> Generate personalized content</h3></div><div style="display:contents" dir="auto"><p id="2467e66e-b014-8091-b03f-d82a0ffc8a40" class="">Use this action to create highly personalized outreach by leveraging 300+ data points about both sender and recipient, including news, growth trends, social media, and podcast mentions.</p></div><div style="display:contents" dir="auto"><p id="2467e66e-b014-804d-a6a0-e3deb3bae930" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80c8-b3ea-f350ba09faff" class="bulleted-list"><li style="list-style-type:disc"><strong>User Identity</strong> (at least one required):<div style="display:contents" dir="auto"><ul id="2467e66e-b014-80b4-84d0-dbcdf9ed26b6" class="bulleted-list"><li style="list-style-type:circle">User LinkedIn URL: Identifies sender for relevant insights</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80c7-b7aa-d503d4d26126" class="bulleted-list"><li style="list-style-type:circle">User email address: Alternative sender identification</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8027-9c68-c54c3e8b9a87" class="bulleted-list"><li style="list-style-type:circle">User company URL: Explicitly sets sender&#x27;s company</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-804c-a08b-f2d19b593dc7" class="bulleted-list"><li style="list-style-type:disc"><strong>Contact Identity</strong> (at least one required):<div style="display:contents" dir="auto"><ul id="2467e66e-b014-80c7-8041-d4abedb7981a" class="bulleted-list"><li style="list-style-type:circle">Contact LinkedIn URL: Identifies prospect and their company</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8008-9595-d95dc6f9b9c5" class="bulleted-list"><li style="list-style-type:circle">Contact email address: Alternative prospect identification</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-807a-8ae5-c4073f063136" class="bulleted-list"><li style="list-style-type:circle">Contact company URL: Identifies company when other identifiers unavailable</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8067-b050-d368d8ce8951" class="bulleted-list"><li style="list-style-type:disc"><strong>Content type:</strong><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80a9-af96-f3a1bc6e90d3" class="bulleted-list"><li style="list-style-type:circle">Email</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-809f-972d-f7a1f55f81b0" class="bulleted-list"><li style="list-style-type:circle">Email opener</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8030-85f9-ec7e31e3b9db" class="bulleted-list"><li style="list-style-type:circle">Call script</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80d6-8606-e02c71f369b6" class="bulleted-list"><li style="list-style-type:circle">LinkedIn connection request</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-803a-9aa0-eac86082fab4" class="bulleted-list"><li style="list-style-type:circle">SMS text</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-808a-8cfe-d4252b9005fc" class="bulleted-list"><li style="list-style-type:circle">Email sequence (2 steps, 10.5 credits)</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-802a-b60b-ff4b79798792" class="bulleted-list"><li style="list-style-type:circle">Email sequence (3 steps, 14 credits)</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80eb-aa10-df648ba7b6de" class="bulleted-list"><li style="list-style-type:circle">Email sequence (4 steps, 17.5 credits)</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80c2-abd4-d0a27e2c14e8" class="bulleted-list"><li style="list-style-type:disc"><strong>Writing style:</strong> Basho, Challenger sale, Clever poet, C-suite pitch, Data-driven, Why you why now, or Custom</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-800b-ba74-efa539b80d5f" class="bulleted-list"><li style="list-style-type:disc"><strong>Value proposition:</strong> Format example: &quot;Most [personas] struggle with [pain point]. We help achieve [benefit] by [unique approach]&quot;</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8025-b181-ee86901c7fd9" class="bulleted-list"><li style="list-style-type:disc"><strong>Additional context:</strong> Freeform guidance like opportunity notes or past conversations</li></ul></div><div style="display:contents" dir="auto"><p id="2467e66e-b014-8027-99bd-fc0dac485d80" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8025-b89c-f95fa9a7c64d" class="bulleted-list"><li style="list-style-type:disc">Emails: Subject line and message body</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-809d-bf5f-cca0a5ba19c6" class="bulleted-list"><li style="list-style-type:disc">Email sequences: Multiple email messages with subject lines</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80d0-b33b-eca08f435580" class="bulleted-list"><li style="list-style-type:disc">Other content types: Appropriately formatted content</li></ul></div><div style="display:contents" dir="auto"><h3 id="2467e66e-b014-809a-b9e8-d19e037c700f" class=""><code>Action</code> Generate people and company insights</h3></div><div style="display:contents" dir="auto"><p id="2467e66e-b014-802d-b7a4-f1ad288d4a26" class="">Use this action to create personalized insights for outreach by leveraging LinkedIn and email data to streamline research and power personalized content creation.</p></div><div style="display:contents" dir="auto"><p id="2467e66e-b014-8028-a6f9-f1c7fb547f87" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-801f-8083-e06a34b03abc" class="bulleted-list"><li style="list-style-type:disc"><strong>User LinkedIn URL or User email address (Required):</strong> Used to identify the seller for generating relevant relationship insights.</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8001-9516-c8d47561a19f" class="bulleted-list"><li style="list-style-type:disc"><strong>Contact LinkedIn URL or Contact email address (Required):</strong> Used to identify the prospect and their company.</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-803a-a6ac-c1dd46e27f76" class="bulleted-list"><li style="list-style-type:disc"><strong>Insight subtypes (Optional):</strong> Specify up to 5 types of insights you want to focus on.</li></ul></div><div style="display:contents" dir="auto"><h3 id="2467e66e-b014-80a6-a6db-f7015ab91c6b" class=""><code>Action</code> Generate company insights</h3></div><div style="display:contents" dir="auto"><p id="2467e66e-b014-8010-9126-c35b9d27b8eb" class="">Use this action to gather company-level intelligence to enhance lead engagement and conversion strategies.</p></div><div style="display:contents" dir="auto"><p id="2467e66e-b014-80da-ac50-c15524b43222" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8085-a179-c1bd502238fa" class="bulleted-list"><li style="list-style-type:disc"><strong>Contact company URL (Required):</strong> Used to resolve the prospect&#x27;s company domain.</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-804f-b528-ff27b9b9e6b9" class="bulleted-list"><li style="list-style-type:disc"><strong>Optional Identification Fields (at least one required):</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-800f-b136-d31c72b7ba46" class="bulleted-list"><li style="list-style-type:disc"><strong>User LinkedIn URL:</strong> Used to identify the seller for returning relevant insights, including relationship insights between companies.</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-808f-ab4b-f8120a0287c8" class="bulleted-list"><li style="list-style-type:disc"><strong>User email address:</strong> Alternative way to identify the seller.</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8051-81a5-e0bbe6843042" class="bulleted-list"><li style="list-style-type:disc"><strong>User company URL:</strong> Used to identify the seller&#x27;s company.</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80e0-ba92-eb9cd170a9ba" class="bulleted-list"><li style="list-style-type:disc"><strong>Insight subtypes (Optional):</strong> Specify up to 5 specific insight types:<div style="display:contents" dir="auto"><ul id="2467e66e-b014-8033-b882-d5bfa7eaff0c" class="bulleted-list"><li style="list-style-type:circle">Company business model</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80cb-aeb3-cad7e591b8f2" class="bulleted-list"><li style="list-style-type:circle">Employee breakdown and growth (by department &amp; over time)</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80b3-b124-df8fbcdd0018" class="bulleted-list"><li style="list-style-type:circle">HR Specific: Employee breakdown and growth</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80c7-ac87-f7e8792a3647" class="bulleted-list"><li style="list-style-type:circle">Finance Specific: Employee breakdown and growth</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80d0-be51-fa750b4feb62" class="bulleted-list"><li style="list-style-type:circle">Market trends</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8004-8a3f-c394b548b33a" class="bulleted-list"><li style="list-style-type:circle">Prospect&#x27;s case study</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8097-8a52-e155b94a0658" class="bulleted-list"><li style="list-style-type:circle">Prospect&#x27;s customers</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8069-a848-c6abcdd41629" class="bulleted-list"><li style="list-style-type:circle">Prospect&#x27;s investors</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8003-b7b0-e4cf3167209b" class="bulleted-list"><li style="list-style-type:circle">Competitor&#x27;s earnings call</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-805b-8c6b-c31874566d1f" class="bulleted-list"><li style="list-style-type:circle">Names of prospect&#x27;s competitors</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80d2-8ee8-c5e0e5d29591" class="bulleted-list"><li style="list-style-type:circle">Prospect&#x27;s competitor is your customer</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8086-9ac2-e02ce33b01ed" class="bulleted-list"><li style="list-style-type:circle">Company is earning less and profits are shrinking</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8080-939a-c49c5f4a59d4" class="bulleted-list"><li style="list-style-type:circle">Company&#x27;s earnings and operational efficiency are too low</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="2467e66e-b014-8081-90c1-ea57dc4c8d79" class=""><strong>Output</strong></p></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8026-8fee-ca00df3ba700" class="bulleted-list"><li style="list-style-type:disc">Funding rounds</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8041-90a9-eebcde9c5058" class="bulleted-list"><li style="list-style-type:disc">Hiring trends</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-804b-b858-ce0242eb2804" class="bulleted-list"><li style="list-style-type:disc">Competitor moves</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8025-ad1e-d4e164c0b6cb" class="bulleted-list"><li style="list-style-type:disc">10-K filings</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8045-94ca-d2dcd900d6fe" class="bulleted-list"><li style="list-style-type:disc">Earnings calls</li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-80b2-9c9c-d5fdf49b29ee" class="bulleted-list"><li style="list-style-type:disc">35+ news event types</li></ul></div><div style="display:contents" dir="auto"><h3 id="2467e66e-b014-80e6-99fd-c78048f9c27c" class=""><strong>Run settings</strong></h3></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8081-8b8c-d931e344b6b8" class="bulleted-list"><li style="list-style-type:disc"><strong>Auto-update</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2467e66e-b014-8022-82ae-e3d4a2805fa5" class="bulleted-list"><li style="list-style-type:disc"><strong>Only run if: </strong>The enrichment will only run if conditions are met. (<a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">Learn more about conditional formulas here!</a>)</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
