@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Modash integration</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1887e66e-b014-8070-b601-fe3afa1632f8" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Modash integration</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-blue">Find</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-green">Good to Go</span></td></tr><tr class="property-row property-row-text"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/description_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Comments</th><td>Overview</td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/Audit-for-Modash-1b77e66eb01480589bf9ed32246c0460?pvs=21"><img class="icon" src="Credit%20Usage/Document.png"/>Audit for Modash  </a>, <a href="https://www.notion.so/EPD-Docs-for-2037e66eb01481ddb536e0017c11a915?pvs=21"><img class="icon" src="Credit%20Usage/Document.png"/>(EPD) Docs for @modash (audience overlap action)</a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>1</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>In Product Link?</th><td><span class="selected-value select-value-color-red">No</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-brown">Integrations</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/modash-integration-overview" class="url-value">https://www.clay.com/university/guide/modash-integration-overview</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="1887e66e-b014-80d8-9808-fc6bf9904da6" class="">Modash is an influencer marketing platform for discovering and analyzing social media creators.</p></div><div style="display:contents" dir="auto"><p id="1887e66e-b014-800a-935b-d29d9212c795" class="">With this integration, you can utilize Modash&#x27;s creator data and analytics capabilities directly within your Clay table.</p></div><div style="display:contents" dir="auto"><h2 id="1887e66e-b014-80be-81fb-fe84533f2f2b" class="">Creating a table with Modash</h2></div><div style="display:contents" dir="auto"><ol type="1" id="1897e66e-b014-80e0-9f55-fcb3870f569a" class="numbered-list" start="1"><li>In your workspace, click <code>Create new</code> → <code>Table...</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1897e66e-b014-8048-8c01-f34a203b58fa" class="numbered-list" start="2"><li>Search for <code>Modash</code> and select <code>Find social media influencers with Modash</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1897e66e-b014-8052-b98e-df0fbc70cbc6" class="numbered-list" start="3"><li>Enter inputs for:<div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-8020-bef0-dd6346a43a7b" class="numbered-list" start="1"><li><strong>Social platform:</strong> Select Instagram, TikTok, or YouTube.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-8062-8f76-ebb2fcb818af" class="numbered-list" start="2"><li><strong>Bio key phrase (Optional): </strong>Find influencers who mention a specific phrase in their bio.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-8092-9b1b-f864ec598103" class="numbered-list" start="3"><li><strong>Mentions (@accounts, #hashtags, keywords) (Optional):</strong> Find influencers using specific mentions in their captions.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-80bb-a1ea-cc81b07447a7" class="numbered-list" start="4"><li><strong>Lookalike influencer (Optional)</strong>: Find creators similar to your ideal influencer.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-8079-8f1c-ee4a44e524be" class="numbered-list" start="5"><li><strong>Minimum followers:</strong> Set the minimum follower count.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-80a1-8c15-c0713aac95bd" class="numbered-list" start="6"><li><strong>Maximum followers (Optional):</strong> Set an upper limit on follower count.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-804b-be30-d2fc0c6f10d6" class="numbered-list" start="7"><li><strong>Language (Optional):</strong> Filter by the creator&#x27;s primary content language.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-80f4-b8fc-d29b80f832c8" class="numbered-list" start="8"><li><strong>Audience location (Optional):</strong> Filter by where the creator&#x27;s audience is based</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-8061-9b2f-f157045020cf" class="numbered-list" start="9"><li><strong>Audience age (Optional):</strong> Target influencers whose audience has at least 30% of followers within each of the selected age ranges.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-804a-8816-f97d89f893da" class="numbered-list" start="10"><li><strong>Audience gender (Optional):</strong> Target influencers whose audience is predominantly (&gt;50%) of the selected gender.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-8039-a92a-e10571593d38" class="numbered-list" start="11"><li><strong>Maximum number of results:</strong> The maximum number of influencer search results to return. 1 credit per influencer &amp; must be between 1 and 1500.</li></ol></div><div style="display:contents" dir="auto"><ol type="a" id="1897e66e-b014-80c9-af40-c6ca860cc593" class="numbered-list" start="12"><li><strong>Advanced filters (Optional):</strong> Additional filtering options (note: may reduce the number of results).</li></ol></div></li></ol></div><div style="display:contents" dir="auto"><h2 id="2047e66e-b014-80a7-95ce-dc4b9d871802" class=""><strong>Enriching data with Modash</strong></h2></div><div style="display:contents" dir="auto"><ol type="1" id="2047e66e-b014-80e9-9f21-f58f029ab150" class="numbered-list" start="1"><li>While in a Clay table, click <code>Add enrichment</code> and search for <code>Modash</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2047e66e-b014-80ab-bd93-d7e6e3bb2eb5" class="numbered-list" start="2"><li>Under <code>Integrations</code>, select one of the Modash options.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="2047e66e-b014-8017-9ad1-e66cda4dbf45" class="numbered-list" start="3"><li>In the modal, you will be asked to <code>Select Modash account</code>.<div style="display:contents" dir="auto"><ul id="2047e66e-b014-80d7-81ad-e8e40393d4c6" class="bulleted-list"><li style="list-style-type:disc">If you have your own account, click <code>+ Add account</code> and go through authentication. Otherwise, use the Clay provided key.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h3 id="2047e66e-b014-8071-959e-d4540454070e" class=""><code>Action</code> Enrich influencer details</h3></div><div style="display:contents" dir="auto"><p id="2047e66e-b014-8025-80f6-c463cada4e2a" class="">Use this action to enrich social media influencers data with Modash.</p></div><div style="display:contents" dir="auto"><p id="2047e66e-b014-80c5-88f0-fab194500c4b" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="2047e66e-b014-808e-9796-fe4d6db1ed2e" class="bulleted-list"><li style="list-style-type:disc"><strong>Social platform</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-8001-86a0-edc76e9746da" class="bulleted-list"><li style="list-style-type:disc"><strong>Username</strong></li></ul></div><div style="display:contents" dir="auto"><h3 id="2057e66e-b014-8024-a2f3-d932389eb879" class=""><code>Action</code> Find audience overlap between two creators</h3></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-802a-b22b-cdc8f2ffefa1" class="">Use this action to enrich social media influencers data with Modash.</p></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-8005-badb-db96acbae92d" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-80c0-b0e4-d9091fa64bdc" class="bulleted-list"><li style="list-style-type:disc"><strong>Social platform</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-8008-a39b-e3571510c375" class="bulleted-list"><li style="list-style-type:disc"><strong>Source influencer: </strong>One of the creators you want to compare.</li></ul></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-80f1-a24f-e0391fd2704e" class="bulleted-list"><li style="list-style-type:disc"><strong>Target influencer: </strong>One of the creators you want to compare.</li></ul></div><div style="display:contents" dir="auto"><h3 id="2057e66e-b014-80db-b319-fa5782a693b8" class=""><code>Action</code> Find social profiles by creator email</h3></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-8073-a013-f680a0bacd89" class="">Use this action to find a list of social profiles matching a particular email address.</p></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-802d-9bbb-e24d6c7b32f6" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-8005-b78e-ca89843b9ac4" class="bulleted-list"><li style="list-style-type:disc"><strong>Email address</strong></li></ul></div><div style="display:contents" dir="auto"><h3 id="2057e66e-b014-8062-b276-c86c0a3f911e" class=""><code>Action</code> Influencer contacts</h3></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-8003-aea0-d7c6115b7715" class="">Use this action to find the relevant contacts of a social media influencer.</p></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-80f5-b476-ed4538589861" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-8063-9d4b-fb619e942a69" class="bulleted-list"><li style="list-style-type:disc"><strong>Social platform</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-80fb-9bea-f860c350890b" class="bulleted-list"><li style="list-style-type:disc"><strong>Username</strong></li></ul></div><div style="display:contents" dir="auto"><h3 id="2057e66e-b014-8093-bf75-dd9040b69575" class=""><code>Action</code> Find creator personal email</h3></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-80bb-a81a-ec02f96ae70e" class="">Use this action to find creator email address from Instagram, TikTok, or YouTube profile.</p></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-8009-b760-f3c08bd5f1af" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-8081-8312-da86dd656523" class="bulleted-list"><li style="list-style-type:disc"><strong>Social platform</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-8049-bae6-ebd25b9b81a2" class="bulleted-list"><li style="list-style-type:disc"><strong>Username</strong></li></ul></div><div style="display:contents" dir="auto"><h3 id="2057e66e-b014-80bf-a8b3-e1cd8ed00a3a" class=""><code>Action</code> Find lookalike creator profiles</h3></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-807b-b9c2-fac7103cc199" class=""><strong>Find up to 40 related accounts</strong> for a social media profile, including similar-audience profiles or influencer lookalikes.</p></div><div style="display:contents" dir="auto"><p id="2057e66e-b014-80a3-aa29-caaa082e1716" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-8022-8668-c8339f750114" class="bulleted-list"><li style="list-style-type:disc"><strong>Social platform</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2057e66e-b014-80ae-8b2c-de572ece8b54" class="bulleted-list"><li style="list-style-type:disc"><strong>Username</strong></li></ul></div><div style="display:contents" dir="auto"><h3 id="2047e66e-b014-80b9-a924-dd5456f4ad26" class=""><strong>Run settings</strong></h3></div><div style="display:contents" dir="auto"><ul id="2047e66e-b014-8092-b412-e5a40eb81b5b" class="bulleted-list"><li style="list-style-type:disc"><strong>Auto-update</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="2047e66e-b014-80b8-be44-d9110cdbe4e4" class="bulleted-list"><li style="list-style-type:disc"><strong>Only run if: </strong>The enrichment will only run if conditions are met. (<a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">Learn more about conditional formulas here!</a>)</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

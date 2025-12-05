@@ -1,0 +1,731 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Salesforce </title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1457e66e-b014-80b4-96fa-cf075d5c99e8" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Salesforce </h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-purple">Export</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-green">Good to Go</span></td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/Audit-for-Salesforce-20f7e66eb0148018a32cd759767f61b2?pvs=21">Audit for Salesforce  </a>, <a href="https://www.notion.so/Specific-high-usage-actions-better-docs-for-26a7e66eb014817aaf90e3d7738414e8?pvs=21">Specific, high usage actions - better docs for</a>, <a href="https://www.notion.so/2557e66eb0148036b949fafa91b52c6a?pvs=21">@Salesforce (SFDC) 101 </a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>0.3333333333333333</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>In Product Link?</th><td><span class="selected-value select-value-color-red">No</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-brown">Integrations</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/salesforce-integration-overview" class="url-value">https://www.clay.com/university/guide/salesforce-integration-overview</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80cd-a42f-c9d018358ea9" class="">Salesforce is a customer relationship management (CRM) platform that helps businesses manage their customer data and relationships. This integration lets you sync your Salesforce data with Clay to streamline your workflow.</p></div><div style="display:contents" dir="auto"><h2 id="20f7e66e-b014-80e6-a26b-e91e88957785" class=""><strong>Creating a table with Salesforce</strong></h2></div><div style="display:contents" dir="auto"><ol type="1" id="20f7e66e-b014-8084-8bc7-f038e6464e44" class="numbered-list" start="1"><li>In a workbook, click <code>+ Add</code> at the bottom.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="20f7e66e-b014-801a-a53b-f9d6b1e4a479" class="numbered-list" start="2"><li>Search for <code>Salesforce</code> and select from the results.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="20f7e66e-b014-8028-a7ff-fd4c3acc728d" class="numbered-list" start="3"><li>In the modal, you will be asked to <code>Select Salesforce account</code>.<div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8093-86b6-cf69f02497d0" class="bulleted-list"><li style="list-style-type:disc">If you haven&#x27;t already connected your Salesforce account, click <code>+ Add account</code> and go through authentication.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-8005-ad71-ea110897a47a" class=""><code>Source</code> Import records from a Salesforce list</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80a3-b41b-dedb8283df00" class=""><strong>Inputs:</strong></p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8000-bc01-e5fc550b19fd" class="bulleted-list"><li style="list-style-type:disc"><strong>Salesforce object: </strong>The type of object to look for in Salesforce.</li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80c1-8127-fcba88744557" class="bulleted-list"><li style="list-style-type:disc"><strong>List view: </strong>The view to sync into Clay.<div style="display:contents" dir="auto"><ul id="20f7e66e-b014-804e-81db-cdcb5e2fbacd" class="bulleted-list"><li style="list-style-type:circle">Views that are not SOQL-compatible (those that cannot be generated from a SOQL query) have a 2,000-record limit. For more</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-805b-9720-f8887be5951f" class=""><code>Source</code> Import records from a Salesforce report</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80c9-8a55-d199bc0b122b" class=""><strong>Inputs:</strong></p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8097-90b8-f29680586a8c" class="bulleted-list"><li style="list-style-type:disc"><strong>Report to run: </strong>The report to run in your Salesforce instance.<div style="display:contents" dir="auto"><ul id="20f7e66e-b014-803a-ab2a-ca7f08ae6b63" class="bulleted-list"><li style="list-style-type:circle">Only tabular and matrix reports are supported. Salesforce limits reports to a maximum of 2,000 records.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8003-b68c-ff86a8d2664d" class="bulleted-list"><li style="list-style-type:disc"><strong>Uniqueness fields: </strong><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8094-801f-ecf6cd36ae40" class="bulleted-list"><li style="list-style-type:circle">Since Salesforce reports lack unique identifiers, select specific fields to identify each row. This prevents duplicate records from appearing when the report updates.</li></ul></div></li></ul></div><div style="display:contents" dir="ltr"><figure class="block-color-red_background callout" style="white-space:pre-wrap;display:flex" id="20f7e66e-b014-80fc-a264-f1d40187f6cc"><div style="width:100%"><div style="display:contents" dir="auto"><p id="20f7e66e-b014-806c-a252-d98c4e2649b9" class=""><strong>Important: </strong>If you don&#x27;t select any fields, Clay will use the entire row content as the unique identifier. This can result in many duplicate entries in your Clay table.</p></div></div></figure></div><div style="display:contents" dir="auto"><h2 id="20f7e66e-b014-80b6-b356-fd45081adb00" class=""><strong>Enriching data with Salesforce</strong></h2></div><div style="display:contents" dir="auto"><ol type="1" id="20f7e66e-b014-80f6-9a98-e650ac5110cc" class="numbered-list" start="1"><li>While in a Clay table, click <code>Add enrichment</code> and search for <code>Salesforce</code>.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="20f7e66e-b014-809b-b4ef-dca28f6d11f5" class="numbered-list" start="2"><li>Under <code>Integrations</code>, select one of the Salesforce options.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="20f7e66e-b014-8075-a15a-f4b4f6ef49c4" class="numbered-list" start="3"><li>In the modal, you will be asked to <code>Select Salesforce account</code>.<div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80e1-9602-da3d8d5871e7" class="bulleted-list"><li style="list-style-type:disc">If you haven&#x27;t already connected your Salesforce account, click <code>+ Add account</code> and go through authentication.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-8068-a0df-e240b6b9e037" class=""><code>Action</code> Lookup records via SOQL</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8033-bfaf-e9847606e93c" class="">Look up records in Salesforce using a SOQL query.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80df-aa40-cd32a26de0ac" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80a9-993a-fae308b4517f" class="bulleted-list"><li style="list-style-type:disc">SOQL query<div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8050-8bb2-e53717c70da9" class="bulleted-list"><li style="list-style-type:circle">For more information about SOQL and Salesforce, <a href="https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm">check out their documentation</a>.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-807e-b0f6-f22ed4f5ad2e" class=""><code>Action</code> Create record</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-803b-9e78-c54d99055c8f" class="">Use this action to create a new record in Salesforce.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8055-9657-c6cb6bdac4d8" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80f3-b560-f6e7469759d6" class="bulleted-list"><li style="list-style-type:disc"><strong>Salesforce object:</strong> The object type to look for in your Salesforce.</li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8036-86e0-fc452eca8bf3" class="bulleted-list"><li style="list-style-type:disc"><strong>Duplicate rule override: </strong>When enabled and you have a <strong><a href="https://help.salesforce.com/s/articleView?id=sf.duplicate_rules_map_of_reference.htm&amp;type=5">duplicate rule</a></strong>, Clay will bypass the rule and create a new record, even if it duplicates an existing one.</li></ul></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-801f-ab9c-e71abdb2c457" class=""><code>Action</code> Lookup record</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8092-b8de-dbfde9285c9b" class="">Use this action to find existing records in Salesforce.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8055-a2ed-c5aca014bd2b" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80c6-ab74-f49da49c8847" class="bulleted-list"><li style="list-style-type:disc"><strong>Salesforce object:</strong> The object type to look for in your Salesforce.</li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8010-a074-f9b2bf250756" class="bulleted-list"><li style="list-style-type:disc"><strong>Exact match? (Optional): </strong>When enabled, finds exact matches across all search fields.</li></ul></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-8061-9da5-c8209005bb78" class=""><code>Action</code> Upsert object</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8061-be7c-d64896d41358" class="">Use this action to create a new record or update an existing one.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8025-b885-cea4cdc3ff30" class=""><em>Note: In order for upsert to work, you need to have an </em><em><a href="https://help.salesforce.com/s/articleView?id=000385174&amp;language=en_US&amp;type=1">external ID</a></em><em> on the object.</em></p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80ae-8154-c63f6c521863" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-807c-b0c4-f4bdcfcda636" class="bulleted-list"><li style="list-style-type:disc"><strong>Salesforce object:</strong> The object type to look for in your Salesforce.</li></ul></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-80a5-ba3b-f8fb16983f4e" class=""><code>Action</code> Update record</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80f6-bca5-e3acb504cf26" class="">Use this action to modify existing records in Salesforce.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80b5-9479-d9eb6483287d" class=""><strong>Inputs</strong></p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8043-ae89-c9c51948e62c" class="bulleted-list"><li style="list-style-type:disc"><strong>Record ID</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8010-872d-e8c8fce6b5f7" class="bulleted-list"><li style="list-style-type:disc"><strong>Salesforce object:</strong> The object type to look for in your Salesforce.</li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80a3-9a8e-c119d730742f" class="bulleted-list"><li style="list-style-type:disc"><strong>Ignore blank values (Optional)</strong></li></ul></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-80d0-b251-eaff3fc6855a" class=""><code>Action</code> Convert lead</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80e6-9a48-fb6fd4c3f8b0" class="">Use this action to convert a lead.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8061-b60b-cbbe3706f81d" class=""><strong>Inputs:</strong></p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8007-b1aa-d3d1f2e0ff01" class="bulleted-list"><li style="list-style-type:disc"><strong>Lead ID</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-807b-a02d-fde8b7b0c118" class="bulleted-list"><li style="list-style-type:disc"><strong>Converted status: </strong>The status to assign to the lead after conversion.</li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8056-97dc-fc4612bc02bb" class="bulleted-list"><li style="list-style-type:disc"><strong>Account ID (Optional): </strong>The ID of the account to link to the converted lead.</li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80c1-ad32-eb087c302aa4" class="bulleted-list"><li style="list-style-type:disc"><strong>Contact ID (Optional): </strong>The ID of the contact to link to the converted lead.</li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80db-86fc-c41658cf87a9" class="bulleted-list"><li style="list-style-type:disc"><strong>Create opportunity? (Optional)</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-804c-b73d-f94908a2a384" class="bulleted-list"><li style="list-style-type:disc"><strong>Opportunity ID (Optional): </strong>The ID of the opportunity to link to the converted lead.</li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-801b-8942-c3b59509a8c0" class="bulleted-list"><li style="list-style-type:disc"><strong>Opportunity name (Optional): </strong>The name of the opportunity to create.<div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8085-9000-f504caf9ec15" class="bulleted-list"><li style="list-style-type:circle">If not provided, the lead&#x27;s name will be used.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-80da-ade2-cafa716e6eee" class=""><strong>Run settings</strong></h3></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80f7-8849-c650b73419d5" class="bulleted-list"><li style="list-style-type:disc"><strong>Auto-update</strong></li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80b2-8681-f90a2949c13d" class="bulleted-list"><li style="list-style-type:disc"><strong>Only run if: </strong>The enrichment will only run if conditions are met. (<a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">Learn more about conditional formulas here!</a>)</li></ul></div><div style="display:contents" dir="auto"><h1 id="20f7e66e-b014-80b3-a5e2-e83cdf937949" class="">Salesforce integration best practices</h1></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-80e5-ab11-ea38f8608430" class="">Test before automating</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8072-b897-c27bf8b2ec90" class="">Start with auto-update disabled when using <strong>Create</strong> or <strong>Update</strong> actions. Test manually with a few rows first before enabling automation.</p></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-80f6-a9db-faac2016735f" class="">Begin with lookup records</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-806c-9d2b-ed3ddc84e613" class="">Use the free <strong>Lookup records</strong> action first to check for duplicates, enhance data, and screen against suppression lists.</p></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-80b7-9e9c-df09f265a692" class="">Qualify early</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-801e-8088-c235b1cbd309" class="">Use <strong>conditional runs</strong> and free enrichment actions to qualify leads before spending credits on deeper enrichment.</p></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-801f-96bb-d1f928ca0a58" class="">Mind your relationships</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80b2-b5ff-fcfb42ea2f18" class="">Pay attention to contact-company relationships and duplicates. Plan how to handle unassociated contacts and merge duplicate records to maintain data quality and efficiency.</p></div><div style="display:contents" dir="auto"><h1 id="20f7e66e-b014-8040-9776-d989bfbb7124" class=""><strong>FAQs</strong></h1></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-803c-baf9-c24f2c78b5dd" class=""><strong>What permissions and scope do I need for the Salesforce enrichment?</strong></h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-802a-8734-d19b3af5bb8e" class=""><strong>Required Permissions for Your Clay User</strong></p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-806d-b6d5-de0eee03538e" class="">To connect Clay to Salesforce, your Clay user needs:</p></div><div style="display:contents" dir="auto"><ol type="1" id="20f7e66e-b014-80f9-94fd-c65210621d43" class="numbered-list" start="1"><li>Access Identity Information (profile, email, address, phone)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="20f7e66e-b014-804b-938f-ded632152351" class="numbered-list" start="2"><li>Manage Data via APIs</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="20f7e66e-b014-8062-91cf-e3ba83482eeb" class="numbered-list" start="3"><li>Perform Requests Anytime (refresh_token, offline_access)</li></ol></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8024-89f2-d6817baa1ba2" class="">An OAuth user must set up the initial connection. After that, any user in your Clay workspace can use the integration.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80ae-a20c-d07286b35093" class=""><strong>Connection Scope and Permissions</strong></p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8065-b319-ff79f43a3ab9" class="">The Salesforce connection is tied to the OAuth user who sets it up:</p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-80d1-9413-d58d77293cce" class="bulleted-list"><li style="list-style-type:disc"><strong>Data Pull</strong>: Import or look up Salesforce records, limited to the fields and objects the OAuth user can access</li></ul></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-8038-b42c-fc230851ac0f" class="bulleted-list"><li style="list-style-type:disc"><strong>Data Push</strong>: Create or update Salesforce records where the OAuth user has write access</li></ul></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80e8-8b8f-dcc81b900789" class="">For sensitive fields, you can create a permission set to restrict the OAuth user&#x27;s access.</p></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-8007-9f7c-ec7707790e27" class="">Will Clay create duplicate records in Salesforce?</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8016-b5fc-c800cd4a7d0d" class="">No. By default, Clay prevents duplicate records. However, you can allow duplicates by enabling the &quot;Duplicate Rule Override&quot; in the Create Record enrichment.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80ec-984c-fada9c6a60b5" class="">To avoid creating duplicates from your Clay table, first look up an object to check if it exists, then create it only if it doesn&#x27;t.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80d3-96e6-f49899d6eb37" class=""><a href="https://help.salesforce.com/s/articleView?id=sales.duplicate_rules_map_of_reference.htm&amp;type=5">Learn more about Salesforce&#x27;s duplicate rules here.</a></p></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-8030-9f89-db9c6f4cb858" class="">What are the default sync settings for CRM integrations?</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-805e-aca6-e8d9a7dd81a4" class="">By default, Clay syncs Salesforce imports every 24 hours. When new records or updates occur, this triggers action runs that enrich and export the updated fields.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8031-86c1-ca84917d2810" class=""><strong>How do I turn on or off autoupdate?</strong></p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-809f-9a2b-cb30fda49e91" class="">To modify this setting, click your <strong>Table name</strong> in the top bar. From the dropdown menu, select <code><strong>Disable</strong></code> or <code><strong>Enable auto-update</strong></code>.</p></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-80a9-b81b-fa48d0dfa925" class="">Is there a way I can test Salesforce enrichments?</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8012-8a26-ebab70d19dd0" class="">Yes, you can test enrichments by connecting your sandbox test environment.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80d7-8957-fa9e47e01570" class="">Go to <code><strong>Settings</strong></code><strong> → </strong><code><strong>Connections</strong></code><strong> → </strong><code><strong>Salesforce Test Env</strong></code> to set it up.</p></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-80ca-b3b9-c37ca8f1b539" class="">Can I reverse my Salesforce Enrichment?</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8068-bf29-e4b2db9b57db" class="">No, once you update or create an object in Salesforce from Clay, you cannot undo these actions.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8034-b3d4-df9c78a6f8f4" class="">Please check with your Salesforce admin before making any changes to your Salesforce CRM.</p></div><div style="display:contents" dir="auto"><h3 id="20f7e66e-b014-80dd-9bd7-caf3149550ed" class="">Do we need to create a custom Salesforce object to integrate Salesforce data?</h3></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-80ae-9474-df8eb3d46405" class="">Nope! One of Clay&#x27;s benefits is that you can update any object and any field in Salesforce.</p></div><div style="display:contents" dir="auto"><p id="20f7e66e-b014-8044-b347-d2b928f59787" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="20f7e66e-b014-808a-b73c-e2017d5282a0" class="toggle"><li><details open=""><summary><strong>Old version</strong></summary><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8034-aaab-eca6e7bd9a4b" class=""><a href="https://docs.elastic.io/components/salesforce/actions.html">https://docs.elastic.io/components/salesforce/actions.html</a></p></div><div style="display:contents" dir="ltr"><nav id="14c7e66e-b014-801a-b048-f48cfa73a114" class="block-color-gray table_of_contents"><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#20f7e66e-b014-80e6-a26b-e91e88957785"><strong>Creating a table with Salesforce</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-8005-ad71-ea110897a47a"><code>Source</code> Import records from a Salesforce list</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-805b-9720-f8887be5951f"><code>Source</code> Import records from a Salesforce report</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#20f7e66e-b014-80b6-b356-fd45081adb00"><strong>Enriching data with Salesforce</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-8068-a0df-e240b6b9e037"><code>Action</code> Lookup records via SOQL</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-807e-b0f6-f22ed4f5ad2e"><code>Action</code> Create record</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-801f-ab9c-e71abdb2c457"><code>Action</code> Lookup record</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-8061-9da5-c8209005bb78"><code>Action</code> Upsert object</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-80a5-ba3b-f8fb16983f4e"><code>Action</code> Update record</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-80d0-b251-eaff3fc6855a"><code>Action</code> Convert lead</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-80da-ade2-cafa716e6eee"><strong>Run settings</strong></a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#20f7e66e-b014-80b3-a5e2-e83cdf937949">Salesforce integration best practices</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-80e5-ab11-ea38f8608430">Test before automating</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-80f6-a9db-faac2016735f">Begin with lookup records</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-80b7-9e9c-df09f265a692">Qualify early</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-801f-96bb-d1f928ca0a58">Mind your relationships</a></div><div class="table_of_contents-item table_of_contents-indent-0"><a class="table_of_contents-link" href="#20f7e66e-b014-8040-9776-d989bfbb7124"><strong>FAQs</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-803c-baf9-c24f2c78b5dd"><strong>What permissions and scope do I need for the Salesforce enrichment?</strong></a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-8007-9f7c-ec7707790e27">Will Clay create duplicate records in Salesforce?</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-8030-9f89-db9c6f4cb858">What are the default sync settings for CRM integrations?</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-80a9-b81b-fa48d0dfa925">Is there a way I can test Salesforce enrichments?</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-80ca-b3b9-c37ca8f1b539">Can I reverse my Salesforce Enrichment?</a></div><div class="table_of_contents-item table_of_contents-indent-1"><a class="table_of_contents-link" href="#20f7e66e-b014-80dd-9bd7-caf3149550ed">Do we need to create a custom Salesforce object to integrate Salesforce data?</a></div></nav></div><div style="display:contents" dir="auto"><h1 id="14c7e66e-b014-80dc-96bc-d1d0056d8b7e" class=""><strong>Overview</strong></h1></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8038-9f23-c9dee2baac94" class="">Clay&#x27;s Salesforce integration enables users to interact with your Salesforce data by looking up, creating, and updating current records with the enrichment panel. Alternatively, you can import records or reports as a source.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80e0-bbc5-c68561d8d5f6" class="">This guides covers the following tutorials around Salesforce:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-806a-b29b-ff8ba8c7834c" class="bulleted-list"><li style="list-style-type:disc">Salesforce use cases </li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80f6-9f16-c1f33c04e0f7" class="bulleted-list"><li style="list-style-type:disc">Setting up the Salesforce integration</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8017-9ce7-d61523335791" class="bulleted-list"><li style="list-style-type:disc">Importing Salesforce data into Clay</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8023-a074-f7fad31d9aa5" class="bulleted-list"><li style="list-style-type:disc">Available Salesforce actions</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80ed-a661-ed440cb7c5ec" class="bulleted-list"><li style="list-style-type:disc">Working with SOQL within Clay</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-802c-a6d0-e9366649c086" class="bulleted-list"><li style="list-style-type:disc">Managing Salesforce duplicates</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80e3-a62e-eb8e7db6aaf9" class="bulleted-list"><li style="list-style-type:disc">Salesforce integration best practices</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80f3-96c4-cc13393d675f" class="bulleted-list"><li style="list-style-type:disc">(Enterprise Only) Salesforce package overview</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-807c-9b35-c7ba651110a3" class="bulleted-list"><li style="list-style-type:disc">Frequently asked questions around Salesforce</li></ul></div><div style="display:contents" dir="auto"><h3 id="1517e66e-b014-80e5-b4dc-c3134f72e9d0" class="">Supported Actions</h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-807f-a785-e2ca390938c4" class="">Clay currently supports the following Salesforce actions:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80cc-8ab6-eee105bf50b3" class="bulleted-list"><li style="list-style-type:disc">Import records from a list</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80cd-92ad-d48d418832d2" class="bulleted-list"><li style="list-style-type:disc">Import records from a report</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8047-9134-df65fc98798d" class="bulleted-list"><li style="list-style-type:disc">Create Record</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8039-931e-d73ba72fc049" class="bulleted-list"><li style="list-style-type:disc">Lookup Record</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8029-b473-cf482f67a59a" class="bulleted-list"><li style="list-style-type:disc">Update Record</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-8047-9a67-ee61f6c4d9b5" class="bulleted-list"><li style="list-style-type:disc">Upsert Object</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80fe-93f8-d77d1cceab08" class="bulleted-list"><li style="list-style-type:disc">Lookup Records via SOQL</li></ul></div><div style="display:contents" dir="auto"><h1 id="1507e66e-b014-8094-bfad-d37b368006f8" class="">Salesforce Use Cases  </h1></div><div style="display:contents" dir="auto"><h3 id="1507e66e-b014-80a9-a709-db6d74665c69" class=""><strong>Inbound</strong></h3></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-8069-b918-fb39daf462cd" class=""><strong>Auto-Enrich Lead Data from Form Submissions</strong></p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-80c0-88aa-c74105a878f4" class="">Automatically enrich inbound leads with data like contact emails, company size, location, and industry using webhooks. Enrichment actions like <strong>Find People</strong>, <strong>Find Technology</strong>, or <strong>Email Waterfall</strong> ensure comprehensive lead profiles. Push this enriched data to Salesforce for lead scoring and prioritization. Check out Clay University’s <a href="https://www.clay.com/university/lesson/intro-to-typeforms-webhooks-and-inbound-lead-sources-automated-inbound">lesson on inbound enrichment</a>.</p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-8029-b760-c2b8fbeb2fce" class=""><strong>Build accurate lead scores</strong></p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-803c-b3cf-ddb7f71434b2" class="">Use Clay’s 95+ enrichment data points and the <strong>Formula Tool</strong> to create custom lead scores directly in Clay. With AI-powered formulas, easily select key data points for scoring. Push these scores back to Salesforce to prioritize high-value leads. For a detailed guide on lead scoring, check out the <a href="https://www.clay.com/university/lesson/lead-scoring-clay-101">Clay University walkthrough</a>.</p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-8065-8a17-fde4638d17b6" class=""><strong>Sort customers into custom industry categories</strong></p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-80a3-af18-cf20c7f4d550" class="">Overcome broad CRM filters by categorizing leads into custom-defined industry segments. With <strong>Claygent</strong>, create detailed classifications (e.g., B2B vs. B2C or 50+ custom categories). Push these segments to Salesforce for more meaningful customer segmentation. <a href="https://www.clay.com/blog/anthropic-case-study#use-case-2-build-unique-customer-segmentation-with-custom-industry-categories">Learn how Anthropic </a><a href="https://www.clay.com/blog/anthropic-case-study#use-case-2-build-unique-customer-segmentation-with-custom-industry-categories">used this feature.</a></p></div><div style="display:contents" dir="auto"><h3 id="1507e66e-b014-800e-861e-d7eef136ca0f" class=""><strong>Outbound</strong></h3></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-801e-9490-c359ffcadc88" class=""><strong>Find New Companies Matching Your ICP</strong></p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-8098-aefa-cdf092235216" class="">Streamline lead generation by identifying companies that fit your Ideal Customer Profile (ICP). Use the <strong>Find Companies</strong> action to locate prospects, check for duplicates with <strong>Lookup Records</strong>, and enrich new leads. Apply conditional logic to skip enrichment for existing customers and push new ICP-fit records to Salesforce. Explore our <a href="https://www.notion.sowww.clay.com/university/lesson/find-your-icp-based-on-your-domain">guide</a> on how to identify your ICP with Clay based your domain to discover leads.</p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-80a8-a878-d83c05401341" class=""><strong>Engage customers that have changed jobs</strong></p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-804f-a260-d23918c5058a" class="">Reconnect with customers in new roles to influence purchasing decisions at their new companies. Use Clay’s <strong>Track Job Changes</strong> action to monitor key contacts and set up enrichment (e.g., <strong>Find People</strong>) for personalized outreach. Craft tailored messages using <strong>GPT</strong> and integrate with a sequencer for timely follow-ups.</p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-8040-bb5e-e95f34306789" class=""><strong>Run personalized sequences based on company size</strong></p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-80a5-bd0e-d6fca7e4a5ee" class="">Segment leads by company size for targeted sequences. Flag high-priority leads using demographic and firmographic data, then draft tailored messages via <strong>Actions &gt; Draft Email</strong>. Create dropdown columns (e.g., <strong>Add Column &gt; Select</strong>) for company size segments and apply conditional snippets for personalized messaging.</p></div><div style="display:contents" dir="auto"><h1 id="14c7e66e-b014-80f0-8337-ef9710aab8e7" class="">Setting up the Salesforce Integration</h1></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-804a-addd-c200296c4354" class="">Requirements to Getting Set Up</h2></div><div style="display:contents" dir="auto"><h3 id="1507e66e-b014-80c5-8f05-c4b0abcccfd3" class="">Setting up Export Fields </h3></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-807e-b088-fe3d1325257d" class="">When setting up export fields for your Salesforce integration, you have two options:</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80f9-a56a-dfb81395e81f" class=""><strong>Option 1: Export Clay data into existing fields</strong></p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-802b-8a3f-eefdcaa2a2b0" class="">This is ideal once you’re familiar with your workflow and want to integrate Clay data directly into your existing fields.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-802c-8a9e-f0641dcf993e" class=""><strong>Option 2: Export Clay data into custom fields</strong></p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-806c-99ff-d3c849507d0a" class="">This option is better suited for beginners. You can use a Clay table to export data into custom fields, which can then be merged into your main fields later.</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-80c6-b348-cd3b72e5ab05" class="">Salesforce Permissions </h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-809f-9efb-cb4b542f5cc5" class="">To connect Clay to Salesforce, your Clay user needs the following permissions:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80e8-ac63-e15ece14dccd" class="bulleted-list"><li style="list-style-type:disc"><strong>Administrative Permissions:</strong> API Enabled, View and Edit Converted Leads, View Setup and Configuration</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-80c3-b8f9-e06b9daee68c" class="bulleted-list"><li style="list-style-type:disc"><strong>General User Permissions:</strong> Access Activities</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-800f-a183-d5e71cc347b4" class="bulleted-list"><li style="list-style-type:disc"><strong>Object Permissions: </strong>Read, Edit, Create is enabled for the objects you want to enrich (Leads, Contacts, Accounts, Custom Objects)</li></ul></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-80bb-9cf7-d647e76c125a" class="">How to connect Salesforce to Clay</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8088-9f1f-cc806862cd75" class="">You can connect multiple Salesforce accounts to your Clay workspace. </p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-806e-86bb-e66480c8e626" class=""><strong>Step 1: </strong>Navigate to the <strong>Connections </strong>within your <strong>Settings</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8011-b401-e013ed9942c6" class="">Head over to your <strong>Settings</strong> section by clicking on your profile picture. </p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-809b-9445-f25d83cafa89" class="image"><a href="Salesforce/image.png"><img style="width:3264px" src="Salesforce/image.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8034-af5b-e3b603e0080f" class="">Within Settings, navigate to the <strong>Connections </strong>section.</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80fc-ad84-d77d07abc9b9" class="image"><a href="Salesforce/image%201.png"><img style="width:707.9688110351562px" src="Salesforce/image%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80c9-b1c9-f0b917d6ada2" class="">To add a Salesforce integration, click<strong> Add connection </strong>and type in<strong> “Salesforce”</strong>.</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80d2-9f11-d392ff73120a" class="image"><a href="Salesforce/image%202.png"><img style="width:3234px" src="Salesforce/image%202.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8007-9419-ec47befd61aa" class=""><strong>Step 2: </strong>Authenticate your Salesforce account </p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-802f-b926-e6110c337383" class="">Sign into your Salesforce account and remember to have <a href="https://help.salesforce.com/s/articleView?language=en_US&amp;id=sf.connected_app_create_api_integration.htm&amp;type=5">OAuth Settings enabled</a>. For more information on permission and scope of Salesforce connection, visit our <a href="https://docs.clay.com/en/articles/9726556-faq-what-permissions-and-scope-do-i-need-for-the-salesforce-enrichment">FAQ page</a>.<div class="indented"><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-816e-bebf-cf35252c4fc9" class="image" style="text-align:center"><a href="Salesforce/CleanShot_2024-10-03_at_03.36.25.png"><img style="width:384px" src="Salesforce/CleanShot_2024-10-03_at_03.36.25.png"/></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8002-a2de-e5c94a462caf" class=""><strong>Step 3: </strong>Create your account key</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8043-818e-f55f2edd427a" class="">Once you’ve authenticated your Salesforce account, you will be taken to a page “Add Salesforce Account”.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80b8-b100-c1815dee6abf" class="">On this page, you can name your Salesforce “Key” (i.e., account name) and set this connected account as the default via the <strong>Set as default toggle</strong>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80b6-b449-f3d73b8d6ade" class="">After connecting your Salesforce account to Clay, other members of your workspace will have access to the connected account.</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8162-88d8-f838c515f1b0" class="image" style="text-align:center"><a href="Salesforce/CleanShot_2024-09-30_at_23.37.01.png"><img style="width:432px" src="Salesforce/CleanShot_2024-09-30_at_23.37.01.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8000-961c-faaa6b3772e8" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="14c7e66e-b014-80df-a6a7-d1312d59cca8" class="">How to import Salesforce data into Clay</h1></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-808f-abbc-e0bead5c5002" class="">You can import records from a Salesforce <strong>List</strong> or <strong>Report </strong>into either a new or existing Clay table. <em>Note: If your Report has groupings, the import will not work.</em></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8009-831e-e7d346492b4e" class="">To import:</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-81a1-899d-e806c642856a" class=""><strong>Step 1:</strong> Navigate to the <strong>Source panel. </strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80f3-b2f7-dd8523543e2d" class=""><strong>For New Tables:</strong> From your Workspace Home, click <strong>+ Create new</strong> and search for “Salesforce” in the source panel.</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8024-867c-d83bcee321c9" class="image"><a href="Salesforce/CleanShot_2024-11-28_at_01.38.17.png"><img style="width:707.984375px" src="Salesforce/CleanShot_2024-11-28_at_01.38.17.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8017-8a15-e3c9f3708854" class=""><strong>For Existing Tables: </strong>In an existing table, open the table and select <strong>Actions &gt; Import</strong> to configure Salesforce as a data source.</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8057-9b81-f042b87ab7fc" class="image"><a href="Salesforce/CleanShot_2024-11-28_at_01.41.01.png"><img style="width:411.984375px" src="Salesforce/CleanShot_2024-11-28_at_01.41.01.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80fb-a129-fb9e623a04bb" class=""><strong>Step 2:</strong> Select the Salesforce account you want to connect.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8047-8c3b-e8de4798abfe" class=""><strong>Step 3:</strong> Configure import settings.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8020-961e-d22750f0a0e1" class="">Specify the object you want to import. This could a company, contact, or any other custom object you’ve defined. For more information on Salesforce Objects, see <a href="https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_concepts.htm">Objects Overview</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8063-9e3e-cdbb324cfef6" class=""><strong>For lists: </strong>Select the object to import and the list view to sync with Clay. </p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8051-b909-ea226ec6dd47" class="image"><a href="Salesforce/CleanShot_2024-11-28_at_01.46.39.png"><img style="width:411.9921875px" src="Salesforce/CleanShot_2024-11-28_at_01.46.39.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-809b-a659-cd3120f9b7a0" class=""><strong>For records: </strong>Choose the record to import and optionally specify a uniqueness field. Note: A maximum of 2,000 rows can be imported for records.</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80b7-b867-c3005a39967e" class="image"><a href="Salesforce/CleanShot_2024-11-28_at_01.47.20.png"><img style="width:411.984375px" src="Salesforce/CleanShot_2024-11-28_at_01.47.20.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-80a7-a457-de02894d6963" class="">Import via Webhook-supported actions</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8051-aebb-d4e219f847a8" class="">Connecting Clay to Salesforce through webhooks involves additional API configuration. We recommend using Salesforce webhooks only if real-time data is essential for your CRM processes.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8046-b83c-dd782c757651" class="">For example, you can utilize webhooks for real-time lead scoring to quickly route inbound leads.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80b3-aa61-d6a9b2dea608" class="">To establish this connection, you will need to create a custom workflow and implement <a href="https://help.salesforce.com/s/articleView?id=sf.code_about.htm&amp;type=5">Apex code</a> to link your table to Salesforce via a webhook.</p></div><div style="display:contents" dir="auto"><h1 id="14c7e66e-b014-8019-a434-e7aee552243f" class="">Available Salesforce Actions</h1></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8082-8faa-f5fa46eb3194" class="">Within your Clay table, you’re able to run the following Salesforce-supported actions:</p></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-8075-b0af-c17e2b58fabc" class="bulleted-list"><li style="list-style-type:disc">Create Record</li></ul></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-80f0-b8dc-d1d44d5dbaab" class="bulleted-list"><li style="list-style-type:disc">Lookup Record</li></ul></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-806a-83bd-d59eb749047d" class="bulleted-list"><li style="list-style-type:disc">Update Record</li></ul></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-80c4-96ae-df9fa2a2c521" class="bulleted-list"><li style="list-style-type:disc">Upsert Object</li></ul></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-80bd-8045-dcaa2dd540e8" class="bulleted-list"><li style="list-style-type:disc">Lookup Records via SOQL</li></ul></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-804b-9ce6-c2f17f272c69" class=""><code>Action</code> Create Record </h2></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-80cb-9477-e0ce9559f31d" class="">Add new records to Salesforce directly from your Clay table. Specify the fields to create or customize records as needed. You can create both standard Salesforce objects and custom objects.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8049-a15a-d79e44597011" class="">Action Walkthrough</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8065-b77c-e8a27903eb1a" class=""><strong>Step 1:</strong> Select your Salesforce account.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-809d-b2c0-ebe1377c2906" class=""><strong>Step 2: </strong>Specify the Object you want to create.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8053-8d95-d2167af49f9a" class=""><strong>Step 3:</strong> Map fields from your Clay table to Salesforce object fields, ensuring they match the required <strong>data types</strong> and <strong>formats</strong>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8012-9a40-f5f708a426e1" class="">If needed, enable <strong>Duplicate Rule Override</strong> to allow Clay to bypass duplicate rules and create a new record, even if it’s a duplicate.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-802f-aa45-f2e2550638d0" class=""><strong>Step 4: </strong>Configure run settings.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80b1-b09c-f423b85f9b89" class="">By default, new rows in your Clay table trigger this action. Learn more about auto-update in this <a href="https://docs.clay.com/en/articles/9642165-auto-update-and-auto-dedupe-table">guide</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8000-8735-c020d38f7dd3" class="">To run only under specific conditions, use formulas that trigger the action when true. Learn more <a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">here</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-801b-8a3a-e973dc7d7188" class=""><strong>Step 5:</strong> Run the action to create a record.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-80f9-b3bd-df7a983bd0a4" class="">Input Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8093-af4c-ea7ad0ab1187" class="bulleted-list"><li style="list-style-type:disc"><strong>Object</strong>: Select the object to create (e.g., Contact, Account, Lead, or custom objects). Clay automatically populates the associated properties after selection.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-805f-8a09-f0dac531ff55" class="bulleted-list"><li style="list-style-type:disc"><strong>Required Fields</strong>: Populate all mandatory fields for the selected object (e.g., First Name, Last Name, Email for a Contact) to ensure successful record creation.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80a8-98fe-e6b246119ddd" class="bulleted-list"><li style="list-style-type:disc"><strong>Optional Fields</strong>: Add additional details (e.g., Phone, Job Title) to enhance the record.</li></ul></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8066-a505-fe73d4013b1f" class="">Output Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80a4-a6b8-daf2980d591e" class="bulleted-list"><li style="list-style-type:disc"><strong>Record ID</strong>: The unique ID of the newly created record in Salesforce (e.g., 003Hs000059er8gIAA).</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8048-abbd-c7fbaf4aa4c7" class="bulleted-list"><li style="list-style-type:disc"><strong>Created Success</strong>: A boolean value (true or false) indicating whether the record was created successfully.</li></ul></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-804e-8685-c8fd2f1890cb" class=""><code>Action</code> Lookup Record</h2></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-803c-8312-fd89813ccf02" class="">Lookup a record based on field search criteria. Retrieve specific fields from the record.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8021-8947-ebbb76fd66a1" class="">Action Walkthrough</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8036-a974-e5d013b3b03a" class="">This function searches for the key string you provide within a specific object field, similar to a VLOOKUP in Excel.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8081-bfc0-c3b240cbfb59" class=""><strong>Step 1:</strong> Select your Salesforce account.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8033-b31a-c0d5db704d81" class=""><strong>Step 2: </strong>Specify the Object you want to lookup</p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-8028-affb-f0b1c5915788" class=""><strong>Step 3:</strong> Define Search Parameters.</p></div><div style="display:contents" dir="auto"><ul id="1507e66e-b014-803c-92de-f790289f3936" class="bulleted-list"><li style="list-style-type:disc"><strong>Fields to Filter By</strong>: Select the fields you want to filter by (e.g., “First Name” or “Email”). These fields will be used as criteria for narrowing down results.</li></ul></div><div style="display:contents" dir="auto"><ul id="1507e66e-b014-80f4-adea-dbc5cd6ce147" class="bulleted-list"><li style="list-style-type:disc"><strong>Search Operator</strong> (Optional): Specify whether the search should use <strong>AND</strong> or <strong>OR</strong> logic to combine multiple filters.</li></ul></div><div style="display:contents" dir="auto"><ul id="1507e66e-b014-8052-ae3c-da20edb4b6a0" class="bulleted-list"><li style="list-style-type:disc"><strong>Field Values</strong>: Enter the specific values to search for in the selected fields (e.g., “First Name = John” or “Email = john@example.com”).</li></ul></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80fe-957f-caa3cbc4340f" class="">You can also specify whether the search should be an exact match or a “contains” search.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80ab-b7af-c6c1fd1b050c" class=""><strong>Step 4: </strong>Configure run settings.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80e2-a30c-f492735f12cd" class="">By default, new rows in your Clay table trigger this action. Learn more about auto-update in this <a href="https://docs.clay.com/en/articles/9642165-auto-update-and-auto-dedupe-table">guide</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-807f-b38e-d7ad62744de8" class="">To run only under specific conditions, use formulas that trigger the action when true. Learn more <a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">here</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-802e-bde3-f07ae35dfc88" class=""><strong>Step 5:</strong> Run the action to lookup you record.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8041-9b37-dd1aed6a5352" class="">Input Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-806d-aca4-d45c866e45e3" class="bulleted-list"><li style="list-style-type:disc"><strong>Object</strong>: Select the object to lookup (e.g., Contact, Account)</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80ab-8ceb-dbad5cf63d89" class="bulleted-list"><li style="list-style-type:disc"><strong>Object Field(s)</strong>: Specify the field(s) to search within the object.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80be-97a9-f90687a2fe90" class="bulleted-list"><li style="list-style-type:disc"><strong>Search Operator</strong>: Choose how multiple fields are matched. <code>AND</code> requires all fields to match. <code><strong>OR</strong></code> requires at least one field to match.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80a5-a5ae-f65f54183367" class="bulleted-list"><li style="list-style-type:disc"><strong>Filter Field Input</strong>: Specify the string to search for within your filter fields.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-805d-b9bc-ed909b638f5d" class="bulleted-list"><li style="list-style-type:disc"><strong>Exact Match</strong>: Toggle this to look for an exact match in all search fields. By default, a “contains” search is applied to all fields.</li></ul></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8090-987f-e1552362a246" class="">Output Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-805e-bd39-f76b23936f70" class="bulleted-list"><li style="list-style-type:disc"><strong>Records</strong>: A list of the matching records found based on the search criteria.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80b8-bef1-d16b1777dc27" class="bulleted-list"><li style="list-style-type:disc"><strong>Found At Least One</strong>: A boolean value (true or false) indicating whether at least one record was found.</li></ul></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-804d-8d05-c7fc8652db59" class=""><code>Action</code> Update Record</h2></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80c3-a5e8-db864cfb6a1e" class="">Update a record based on its Record ID. </p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8023-900a-ed3409f25c69" class="">Walkthrough</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-803e-a3c8-f447324364aa" class="">To update a record:</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-802a-86ed-f5aae048027e" class=""><strong>Step 1:</strong> Select your Salesforce account.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80a1-be4e-d7a722097549" class=""><strong>Step 2:</strong> Enter the record ID to retrieve.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80f4-8882-dfe909cc7355" class=""><strong>Step 3:</strong> Choose the object type to search for in Salesforce.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8095-aa22-ca8a8558216b" class="">Set <strong>Ignore blank values</strong> to:</p></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-809f-a716-c64378795c18" class="bulleted-list"><li style="list-style-type:disc"><strong>True</strong>: Blank values from Clay will be ignored.</li></ul></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-80a4-8070-db77ea973006" class="bulleted-list"><li style="list-style-type:disc"><strong>False</strong>: Blank values will overwrite existing Salesforce values.</li></ul></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-801c-9fd5-dbf0dfaaccbf" class=""><strong>Step 4: </strong>Configure run settings.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8067-b3ee-f4aefe87b47d" class="">By default, new rows in your Clay table trigger this action. Learn more about auto-update in this <a href="https://docs.clay.com/en/articles/9642165-auto-update-and-auto-dedupe-table">guide</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-800d-a9c2-df418eec13e9" class="">To run only under specific conditions, use formulas that trigger the action when true. Learn more <a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">here</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80e5-99bf-cadab820ff83" class=""><strong>Step 5:</strong> Run the action to update your record.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8087-a0ca-faef2f9f896d" class="">Input Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-807f-b2b6-d4bb07ceb1a3" class="bulleted-list"><li style="list-style-type:disc"><strong>Record ID</strong>: Enter the ID of the record to retrieve and update.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80ee-9d19-e5f34a1d4fe6" class="bulleted-list"><li style="list-style-type:disc"><strong>Object</strong>: Select the object to update (e.g., Contact, Account). Clay populates the associated properties automatically after selection.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8092-922a-d105869fd749" class="bulleted-list"><li style="list-style-type:disc"><strong>Record Fields</strong>: Populate required fields for the selected object (e.g., First Name, Last Name, Email for a Contact).</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80d5-ac43-ecab4334b5c9" class="bulleted-list"><li style="list-style-type:disc"><strong>Optional Fields</strong>: Add additional details to enhance the record (e.g., Phone, Job Title).</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-804e-bc8d-c72c0c19039c" class="bulleted-list"><li style="list-style-type:disc"><strong>Remove Blank Values</strong>: If toggled on, blank values will be excluded from updates to avoid overwriting existing data.</li></ul></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-80ff-9cdd-e50d433adf94" class="">Output Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8070-bfa8-d043c214e347" class="bulleted-list"><li style="list-style-type:disc"><strong>Update Success</strong>: A boolean value (true or false) indicating whether the record was updated successfully.</li></ul></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-8063-a86d-ce2651f909cd" class=""><code>Action</code> Upsert Object</h2></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-804f-95fd-f998f188f0dc" class="">Update the object based on an upsert field, or create a new one if the field doesn’t exist.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-80d5-983a-f064a441cf62" class="">Walkthrough</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-808c-b305-e28aba10ab8a" class="">To upsert an object:</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-801f-8b35-eb0c1d09ea31" class=""><strong>Step 1:</strong> Choose your Salesforce account.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8093-8959-e9cc46c056fc" class=""><strong>Step 2:</strong> Select the object type to upsert</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8034-90cb-dc9949e2e3c4" class=""><strong>Step 3:</strong> Map fields from your Clay table to Salesforce Object fields.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8037-b7ef-fb4d8264f2b9" class="">Ensure fields match the required data types and formats.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80c9-af34-ca9ef5459541" class=""><strong>Step 4: </strong>Configure run settings.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8073-a295-c64380d25e84" class="">By default, new rows in your Clay table trigger this action. Learn more about auto-update in this <a href="https://docs.clay.com/en/articles/9642165-auto-update-and-auto-dedupe-table">guide</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80e2-9c82-c6d044f6c0f6" class="">To run only under specific conditions, use formulas that trigger the action when true. Learn more <a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">here</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8005-b3c2-cdb673e338c7" class=""><strong>Step 5:</strong> Run the action to upsert an object in Salesforce.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8040-ae42-db4d55ed93cb" class="">Input Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8056-9fc8-c82319bd1496" class="bulleted-list"><li style="list-style-type:disc"><strong>Object</strong>: Select the object to update (e.g., Contact, Account). Clay automatically populates the associated properties after selection. If the fields do not refresh, manually refresh them.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-807b-8cb3-c7659a06ce67" class="bulleted-list"><li style="list-style-type:disc"><strong>Upsert Field</strong>: Specify the field to use for the upsert operation. If no matching field is found, Clay will create a new record.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80d1-9d88-c56287aaa616" class="bulleted-list"><li style="list-style-type:disc"><strong>Object Fields</strong>: Add additional details to update in the record being upserted.</li></ul></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8050-b39d-e1637046d76c" class="">Output Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80e3-9c56-c7988bd0f929" class="bulleted-list"><li style="list-style-type:disc"><strong>Type</strong>: Indicates whether the action resulted in a created or updated record.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80ca-8581-f8d2196fa446" class="bulleted-list"><li style="list-style-type:disc"><strong>Success</strong>: A boolean value (true or false) that indicates whether the upsert operation was successful.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8000-9cb2-c34499402456" class="bulleted-list"><li style="list-style-type:disc"><strong>Record ID</strong>: The unique ID of the record that was created or updated.</li></ul></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-8033-8758-f9f592877031" class=""><code>Action</code> Lookup Records via SOQL</h2></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80db-9e6a-e6f243c1ddff" class="">Use SOQL to query Salesforce data. If no data matches, an empty object is returned.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8070-823c-c45c39a56b86" class="">For more information on SOQL, please see the section below or visit  <a href="https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm">Salesforce’s documentation</a>.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-80da-ac26-fe2a4b27e326" class="">Input Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-808f-95d7-f69dc1d6f2a3" class="bulleted-list"><li style="list-style-type:disc"><strong>SOQL Query</strong>: Enter the SOQL query you want to execute to retrieve Salesforce data.</li></ul></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-804e-9e9e-fd0dedffcb92" class="">Output Fields</h3></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80cb-ad92-f9c680f3875f" class="bulleted-list"><li style="list-style-type:disc"><strong>Records</strong>: A list of records matching the query. If no records are found, this will be empty.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8034-9394-c9002c077947" class="bulleted-list"><li style="list-style-type:disc"><strong>Found At Least One</strong>: A boolean value (true or false) indicating whether at least one record was found.</li></ul></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-80ba-8b96-f358d5d0506a" class="">Walkthrough</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80be-84b4-d60ce32189ce" class="">To lookup a record via SOQL:</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8076-90e6-f25285bbfec7" class=""><strong>Step 1:</strong> Select the Salesforce account to use.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8015-8b02-efb69f4e7d62" class=""><strong>Step 2: </strong>Enter your SOQL query. ex. <code>SELECT Id, Name FROM Account WHERE Name = &#x27;Sandy&#x27;</code>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8026-a8d7-d93dc65d2995" class=""><strong>Step 3: </strong>Configure run settings.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80d3-805c-d64bbc2109d8" class="">By default, new rows in your Clay table trigger this action. Learn more about auto-update in this <a href="https://docs.clay.com/en/articles/9642165-auto-update-and-auto-dedupe-table">guide</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80fb-a0c5-c74ad287c895" class="">To run only under specific conditions, use formulas that trigger the action when true. Learn more <a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">here</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80a4-9607-e8f7065788b4" class=""><strong>Step 4:</strong> Run the action to lookup a record via SOQL in Salesforce.</p></div><div style="display:contents" dir="auto"><h1 id="14d7e66e-b014-8065-b2f3-fac56ed5168b" class="">How to work with SOQL in Salesforce</h1></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-80b9-abeb-de480576a71d" class="">Within Clay you can use Salesforce Object Query language to search your Salesforce data. Similar to SQL, it uses <code>SELECT</code> statements but is tailored for Salesforce. </p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-8052-bb7e-f497ff81287a" class="">Use SOQL when you know the objects where the data is stored, and you want to:</p></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-806e-a18c-d08039fe1a10" class="bulleted-list"><li style="list-style-type:disc">Retrieve data from a single object or related objects.</li></ul></div><div style="display:contents" dir="auto"><ul id="1517e66e-b014-800b-85b6-d145215ea11b" class="bulleted-list"><li style="list-style-type:disc">Count records that match specific criteria.</li></ul></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8073-8657-c6f36cc71e02" class="">A SOQL query consists of three main components:</p></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8025-ab37-c34e0ef252f3" class="bulleted-list"><li style="list-style-type:disc"><code><strong>SELECT</strong></code>: Specifies the fields you want to retrieve.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-800b-8b63-ca595c833b02" class="bulleted-list"><li style="list-style-type:disc"><code><strong>FROM</strong></code>: Indicates the object you want to query, which can be standard or custom Salesforce objects.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80ae-84f7-cb2f3e9d372f" class="bulleted-list"><li style="list-style-type:disc"><code><strong>WHERE</strong></code>: Filters the records and allows for sorting based on specific criteria.</li></ul></div><div style="display:contents" dir="auto"><h2 id="14d7e66e-b014-8005-863a-fd9363fb8043" class="">SOQL <code>WHERE</code> Syntax </h2></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-808f-90c5-fd08beca0340" class="">The SOQL WHERE clause uses <strong>field expression syntax</strong>:</p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-80df-af52-db3371782168" class=""><code>&lt;fieldName&gt; &lt;comparisonOperator&gt; &lt;value&gt;</code></p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-80ba-b61c-ca4410819300" class="">Comparison Operators </h3></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-80e2-b3c2-cf246dbfd813" class="">Supported comparison operators include: =, !=, &lt;, &lt;=, &gt;, &gt;=, LIKE, IN, NOT IN, INCLUDES, and EXCLUDES.</p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-804c-a3d5-ec2820d3dda8" class="">Example: <code>SELECT Name FROM Account WHERE BillingState = &#x27;California’</code></p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8012-b5ef-eb7f5c6a9116" class="">For details on using each comparison operator, see the <a href="https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql_select_comparisonoperators.htm">Comparison Operators</a> documentation.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-80c5-a617-c914729166e4" class="">Logical Operators </h3></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-80a1-a9f1-ea186e13db69" class="">Logical operators are used to combine multiple conditions in the WHERE clause of a SOQL query. The key operators are:</p></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80d8-8f78-f498c4255545" class="bulleted-list"><li style="list-style-type:disc">AND: Returns true if <strong>both</strong> conditions are true.<div style="display:contents" dir="auto"><ul id="14d7e66e-b014-801b-8a3e-e6416deb882e" class="bulleted-list"><li style="list-style-type:circle">Example: <code>SELECT Name FROM Account WHERE Type = &#x27;Customer&#x27; AND BillingCity = &#x27;San Francisco&#x27;</code></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80e0-b5c4-e5c020a4a6fa" class="bulleted-list"><li style="list-style-type:disc">OR: Returns true if <strong>either</strong> condition is true.<div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8072-b0cd-c3ccbadcc04b" class="bulleted-list"><li style="list-style-type:circle">Example: <code>SELECT Name FROM Account WHERE Type = &#x27;Customer&#x27; OR BillingCity = &#x27;San Francisco&#x27;</code></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8092-a50a-f87dd9698767" class="bulleted-list"><li style="list-style-type:disc"> NOT: Returns true if the condition is <strong>false</strong>.<div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80f7-9226-db5ddcc13bbd" class="bulleted-list"><li style="list-style-type:circle"><code>SELECT Name FROM Account WHERE NOT Type = &#x27;Prospect’</code> </li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8009-97d7-dc6893df302a" class="">For more details on using Logical Operators, see the <a href="https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql_select_logicaloperators.htm">Logical Operators</a> documentation.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-80de-8618-c7c756b91f79" class="">Date formats and Date literals in <code>WHERE</code> statements</h3></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8074-b78b-e2b2e25f1bed" class="">SOQL supports filtering by <strong>date</strong> and <strong>dateTime</strong> fields in the WHERE clause using specific formats:</p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-808c-b677-f4d6a51f6114" class=""><code><strong>Date</strong></code><strong> Format</strong></p></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80a9-ad8b-fb50ff504173" class="bulleted-list"><li style="list-style-type:disc"><strong>Format</strong>: YYYY-MM-DD<div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80a4-ae10-d3d6f24b65f9" class="bulleted-list"><li style="list-style-type:circle"><strong>Example</strong>: <code>SELECT Id FROM Account WHERE CreatedDate = 2024-01-01</code></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-80ee-a685-da970c9c4e91" class=""><code><strong>DateTime</strong></code><strong> Format</strong></p></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8090-9328-e468960d5553" class="bulleted-list"><li style="list-style-type:disc"><strong>Format</strong>: YYYY-MM-DDThh:mm:ss[Z | ±hh:mm]</li></ul></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8004-b223-cf51dd8765e9" class="">Variants:</p></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80f8-bb39-f123c3895e8e" class="bulleted-list"><li style="list-style-type:disc"><strong>UTC (</strong>Z<strong>): </strong>Use Z for Coordinated Universal Time (UTC).<div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8042-a547-ed56e6763f31" class="bulleted-list"><li style="list-style-type:circle">Example: <code>SELECT Id FROM Account WHERE CreatedDate = 2024-01-01T12:00:00Z</code></li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80d0-9e1b-dbfd483b1b4d" class="bulleted-list"><li style="list-style-type:disc"><strong>Time Zone Offset (</strong>±hh:mm<strong>)</strong>: Specify a time zone offset from UTC using +hh:mm or -hh:mm.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-800d-9436-ffd9a8010315" class="bulleted-list"><li style="list-style-type:disc">Example: <code>SELECT Id FROM Account WHERE CreatedDate = 2024-01-01T09:00:00-08:00</code></li></ul></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-80a5-b977-fa264e84d8e2" class="">For more details on using date literals and formats, see the <a href="https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql_select_dateformats.htm">Date Formats and Date Literals</a> documentation.</p></div><div style="display:contents" dir="auto"><h3 id="14d7e66e-b014-8010-b9f2-d8fa9a7370db" class="">Example SOQL Queries</h3></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-804c-b4c8-feaf3cf5cab2" class=""><strong>Retrieve accounts based on industry</strong></p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-80b8-8ab9-fd0c36cf3e55" class=""><code>SELECT Id, Name, Industry<br/>FROM Account<br/>WHERE Industry = &#x27;Technology&#x27;</code></p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-803d-94fb-fdb5b7aebaf3" class=""><strong>Explanation</strong>:</p></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-806c-8ba0-d851209c0b8d" class="bulleted-list"><li style="list-style-type:disc"><strong>Purpose</strong>: This query retrieves all accounts where the Industry field is set to “Technology.”</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8080-a5d3-d8ac2928ee9b" class="bulleted-list"><li style="list-style-type:disc"><strong>Notes</strong>:<div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8014-a162-f1597a9e3aed" class="bulleted-list"><li style="list-style-type:circle">The SELECT clause specifies which fields to include in the result (Id, Name, and Industry).</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80ed-a395-da9edc52f133" class="bulleted-list"><li style="list-style-type:circle">The WHERE clause uses the equality operator (=) to filter records based on the Industry field.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8094-9b09-e1f3236ad0f2" class=""><strong>Retrieve recently modified contacts</strong></p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8081-89bc-c2ad499536bd" class=""><code>SELECT Id, FirstName, LastName<br/>FROM Contact<br/>WHERE LastModifiedDate &gt; 2024-01-01T00:00:00Z</code></p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-804b-92b9-d800509f6a00" class=""><strong>Explanation:</strong></p></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8012-8679-db4086967acd" class="bulleted-list"><li style="list-style-type:disc"><strong>Purpose</strong>: This query retrieves all contacts updated after January 1, 2024.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8035-b63a-fe0b2bc499f5" class="bulleted-list"><li style="list-style-type:disc"><strong>Key Points</strong>:<div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80c2-8fe2-fe045d444f36" class="bulleted-list"><li style="list-style-type:circle">The LastModifiedDate field uses the <strong>dateTime format</strong> (YYYY-MM-DDThh:mm:ssZ).</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80a0-b881-d65d5601bafc" class="bulleted-list"><li style="list-style-type:circle">The &gt; operator filters records where the modification date is greater than the specified timestamp.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8059-bb9d-ca3ac2083c7c" class="">Retrieve Opportunities with multiple conditions</p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-8020-b8f6-d29e692a3397" class=""><code>SELECT Id, Name, Amount<br/>FROM Opportunity<br/>WHERE StageName = &#x27;Closed Won&#x27; AND Amount &gt; 50000</code></p></div><div style="display:contents" dir="auto"><p id="14d7e66e-b014-80be-bb75-d61b6c935522" class=""><strong>Explanation</strong>:</p></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80b8-8b78-e421b8216255" class="bulleted-list"><li style="list-style-type:disc"><strong>Purpose</strong>: This query retrieves all opportunities where:<div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80bd-b8ab-cecedf6f88a3" class="bulleted-list"><li style="list-style-type:circle">The StageName is “Closed Won.”</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80a6-b22a-de1ed8b1ff0c" class="bulleted-list"><li style="list-style-type:circle">The Amount is greater than 50,000.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-8064-874b-c4566151d028" class="bulleted-list"><li style="list-style-type:disc"><strong>Key Points</strong>:<div style="display:contents" dir="auto"><ul id="14d7e66e-b014-802e-87f3-efa9493c0f25" class="bulleted-list"><li style="list-style-type:circle">The AND logical operator combines two conditions in the WHERE clause.</li></ul></div><div style="display:contents" dir="auto"><ul id="14d7e66e-b014-80d8-9e85-ecd74adfe39f" class="bulleted-list"><li style="list-style-type:circle">Each condition must be true for a record to be included in the result.</li></ul></div></li></ul></div><div style="display:contents" dir="auto"><h1 id="1517e66e-b014-8077-894e-ca1cf4402e83" class="">Managing Salesforce duplicates</h1></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-80a5-b441-da1eb71e62a7" class="">Checking for duplicates before exporting</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-806f-926f-f1e32b3e4d2c" class="">If you’re unsure whether a record already exists within Salesforce, you can use the <strong>Lookup Records</strong> action to verify before exporting. </p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80e1-a6c8-dc542c2dd605" class="">This action allows you to check for existing records based on key details such as <strong>Email</strong>, <strong>First Name</strong>, <strong>Last Name</strong>, <strong>Company</strong>, or <strong>Phone Number</strong>.</p></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-80b9-b079-d126314f3f44" class="">Checking your can help you certain for duplicates and redundant records.</p></div><div style="display:contents" dir="ltr"><figure id="1517e66e-b014-8037-80b8-fbefb1947188" class="image"><a href="Salesforce/CleanShot_2024-12-03_at_02.04.492x.png"><img style="width:707.9921875px" src="Salesforce/CleanShot_2024-12-03_at_02.04.492x.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="1517e66e-b014-804d-8ac0-fd6f72652380" class="">Merging existing duplicate records</h2></div><div style="display:contents" dir="auto"><p id="1517e66e-b014-805f-9ef5-dc2e53fe8a56" class="">
+</p></div><div style="display:contents" dir="auto"><h1 id="14c7e66e-b014-8007-bfe1-c5d85d5532ba" class="">Bonus Enterprise Feature: Salesforce Package  </h1></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-803c-84da-fd7a43755578" class="">We also provide a Salesforce Package for enterprise plan users. If you need help setting up the SDFC package, here are the <a href="https://docs.clay.com/en/articles/9953317-bonus-sfdc-package-instructions">instructions</a>.</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-800d-b1ae-e844cec1c179" class=""><strong>Step 1: Download the Package</strong></h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80aa-822e-d59b03513e5d" class="">Install the SFDC package in the link provided to you in your email. You can make this viewable only for admins at the start if you’d like</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-8055-af46-cc7eac5dcf67" class=""><strong>Step 2: Create your Clay Table</strong></h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8068-ab50-fc55b01e0c60" class="">Create a new Clay Table with the source as “Import data from Webhook”. Keep this page open so you have quick access to the Webhook URL.</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-806b-9ae5-eeb032f30867" class="image"><a href="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203115671/746683181302361dd9c2b809056a/image.png?expires=1732786200&amp;signature=a0f4093b95e6df1f006844f5c02bd251238358b07d483897d30558ee52597355&amp;req=dSInFch%2FmIdYWPMW1HO4zZcAolaKQnUKLFCxVzBiNekrmimUqzAqKKqcfsCV%0AlwJBqW9jknM2HlEZz2c%3D%0A"><img style="width:700px" src="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203115671/746683181302361dd9c2b809056a/image.png?expires=1732786200&amp;signature=a0f4093b95e6df1f006844f5c02bd251238358b07d483897d30558ee52597355&amp;req=dSInFch%2FmIdYWPMW1HO4zZcAolaKQnUKLFCxVzBiNekrmimUqzAqKKqcfsCV%0AlwJBqW9jknM2HlEZz2c%3D%0A"/></a></figure></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8062-8f60-cca45d202079" class="image"><a href="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203116513/960f07633a50ea2f710ff8582613/image.png?expires=1732786200&amp;signature=21ec8ea9125cd9a5c7bdbc18fed261dfc0da8597ee95f4160bd2c5e37ce56db8&amp;req=dSInFch%2Fm4ReWvMW1HO4zTg2K9kQdYhAoXbLj6VPeCy0NO0fogJjgYrYqEbH%0AJuelSiLGXwIUVs1UYIc%3D%0A"><img style="width:700px" src="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203116513/960f07633a50ea2f710ff8582613/image.png?expires=1732786200&amp;signature=21ec8ea9125cd9a5c7bdbc18fed261dfc0da8597ee95f4160bd2c5e37ce56db8&amp;req=dSInFch%2Fm4ReWvMW1HO4zTg2K9kQdYhAoXbLj6VPeCy0NO0fogJjgYrYqEbH%0AJuelSiLGXwIUVs1UYIc%3D%0A"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-80e1-8e23-fb631d05c03f" class=""><strong>Step 3: Create your Menu Object(s)</strong></h2></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80f5-8770-d2c006650105" class="">In SFDC, select the App Launcher and search “Enrichment Menus”</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80a5-936f-e78b631e0449" class="">Create a new Enrichment Menu record:</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-808f-981e-c1389bd8a393" class="image"><a href="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203120897/58a831e546fc7413a4a7e75c3cfd/image.png?expires=1732786200&amp;signature=d704515d685b94823a583bb07c1c4134212ba619fd6539ad6fe455440501e545&amp;req=dSInFch8nYlWXvMW1HO4zR0cQ0Nweyz2XsTogPoeAMPRu%2F5SZbl9ppcaTrbm%0A6fvl%0A"><img style="width:700px" src="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203120897/58a831e546fc7413a4a7e75c3cfd/image.png?expires=1732786200&amp;signature=d704515d685b94823a583bb07c1c4134212ba619fd6539ad6fe455440501e545&amp;req=dSInFch8nYlWXvMW1HO4zR0cQ0Nweyz2XsTogPoeAMPRu%2F5SZbl9ppcaTrbm%0A6fvl%0A"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8007-a6e0-ea919f92045a" class="">Fill out the form with the following information</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80af-8537-ff5a3e6c5616" class="">Enrichment Menu Name: The record name for SFDC (Think of this as the name of the action).</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8043-a268-c956ab8cdbda" class="">The Clay table URL: Copy the Webhook URL from step 2 into this field.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80ad-a23b-ddd73d9bd62c" class="">User Label: The name users will see when selecting the action.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8062-80a0-e3f8b9f87b42" class="">Supported Objects: The type of object you’d like this to show up on. I.e if you have an “Enrich Company” option, you should select “Accounts” so this only shows up at the account level.</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-806f-b6f1-e9db2b5014d1" class="image"><a href="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203121604/1002b3e6e446bf00829b2214317f/image.png?expires=1732786200&amp;signature=27df14efe8d909d9464dc531506d3311c12d32df60ae578720052fe83ca68a8f&amp;req=dSInFch8nIdfXfMW1HO4zYt3JzwjGpc%2BxESg8IceMAKdwxosLyCe7XYTx5Gb%0AlEeb%0A"><img style="width:700px" src="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203121604/1002b3e6e446bf00829b2214317f/image.png?expires=1732786200&amp;signature=27df14efe8d909d9464dc531506d3311c12d32df60ae578720052fe83ca68a8f&amp;req=dSInFch8nIdfXfMW1HO4zYt3JzwjGpc%2BxESg8IceMAKdwxosLyCe7XYTx5Gb%0AlEeb%0A"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-8027-8aee-f27ef28ca55b" class=""><strong>Step 4: Add the Enrichment Menu Launcher Button</strong></h2></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8084-80c0-e93eabdf6552" class="">Click the gear button in the top right corner. Select <strong>Set up for current app</strong>.<div class="indented"><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8073-bba7-c6a5bfec1748" class="image"><a href="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203123362/18abb1ee14c7162502a6a4c1d2d1/image.png?expires=1732786200&amp;signature=70f1f384b70e26f790d191bfbf843498ff0c92f1327e3b623ae9f2846dfd2d7b&amp;req=dSInFch8noJZW%2FMW1HO4zXOSHdqdBV8licTK2k819k1TNLUYMHcb1iWV61SC%0AZ2h3%0A"><img style="width:700px" src="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203123362/18abb1ee14c7162502a6a4c1d2d1/image.png?expires=1732786200&amp;signature=70f1f384b70e26f790d191bfbf843498ff0c92f1327e3b623ae9f2846dfd2d7b&amp;req=dSInFch8noJZW%2FMW1HO4zXOSHdqdBV8licTK2k819k1TNLUYMHcb1iWV61SC%0AZ2h3%0A"/></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80e4-b3c3-fb8b00879ece" class="">Select <strong>Object Manager</strong> then click on the label for each object where you’d like this button to show up (Accounts, contacts, leads, etc) and complete the following.<div class="indented"><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-803b-9a4b-c6de498edc33" class="image"><a href="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203123988/80d4c452a3d379d67d81200f8bff/image.png?expires=1732786200&amp;signature=807c9fee7702ce9f41830aa35d10b0d3c1d20ee59c9fbcf51bf1f3aff4431cbb&amp;req=dSInFch8nohXUfMW1HO4zUIbjDPN7LBybFN4p2Sid2%2BSG8T1qngZyYs26F%2F0%0AsIX4%0A"><img style="width:700px" src="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203123988/80d4c452a3d379d67d81200f8bff/image.png?expires=1732786200&amp;signature=807c9fee7702ce9f41830aa35d10b0d3c1d20ee59c9fbcf51bf1f3aff4431cbb&amp;req=dSInFch8nohXUfMW1HO4zUIbjDPN7LBybFN4p2Sid2%2BSG8T1qngZyYs26F%2F0%0AsIX4%0A"/></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8037-9695-c70ce030b906" class="">Select <strong>Page Layouts</strong><div class="indented"><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-807a-9a1c-d7057cf88db5" class="image"><a href="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203125597/4b6bcf4361db9838aa2b26078cd7/image.png?expires=1732786200&amp;signature=d4394458a62e45566957b508e091a73bfc486375436549d12c36c6727c52246c&amp;req=dSInFch8mIRWXvMW1HO4zWpBLr%2FvV4BPyaM8ycdDFbeDcd1aPNZ6bVD0QVeb%0Ap8xB%0A"><img style="width:700px" src="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203125597/4b6bcf4361db9838aa2b26078cd7/image.png?expires=1732786200&amp;signature=d4394458a62e45566957b508e091a73bfc486375436549d12c36c6727c52246c&amp;req=dSInFch8mIRWXvMW1HO4zWpBLr%2FvV4BPyaM8ycdDFbeDcd1aPNZ6bVD0QVeb%0Ap8xB%0A"/></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8007-a8f1-d4ae66cd4d66" class="">Select the layout where you’d like this button to show up<div class="indented"><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80d4-b3bb-fbf15909c475" class="image"><a href="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203126853/6acd3842ff9c13a773de44d4bb58/image.png?expires=1732786200&amp;signature=9cd2d54290c4b591a1200b2a229d8b1aa94dcf448980afc530cc97b0a991a213&amp;req=dSInFch8m4laWvMW1HO4zdMY8zGJElvhYku78r%2BWJZN4B5KZG6HlatJbTpoI%0A9%2BC7%0A"><img style="width:700px" src="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203126853/6acd3842ff9c13a773de44d4bb58/image.png?expires=1732786200&amp;signature=9cd2d54290c4b591a1200b2a229d8b1aa94dcf448980afc530cc97b0a991a213&amp;req=dSInFch8m4laWvMW1HO4zdMY8zGJElvhYku78r%2BWJZN4B5KZG6HlatJbTpoI%0A9%2BC7%0A"/></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-805f-8cee-c062c0c29c32" class="">Select the <strong>Mobile and Lightning Actions</strong> section at the top, click and drag <strong>Launch Enrichment</strong> to the <strong>Salesforce Mobile and Lightning Actions</strong> section.<div class="indented"><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-802a-8492-ebe31420e5bb" class="image"><a href="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203127366/647039157fa13335dfafc4777531/image.png?expires=1732786200&amp;signature=aff2ad7e8dd3498ebe748ab243bfdddee62040abb434970ba01917f5de7ff334&amp;req=dSInFch8moJZX%2FMW1HO4zTPR7afYqu3seLw7ZHUzCMJJHrXaTwwk25MUUtQc%0AZIXx%0A"><img style="width:700px" src="https://downloads.intercomcdn.com/i/o/w28k1kwz/1203127366/647039157fa13335dfafc4777531/image.png?expires=1732786200&amp;signature=aff2ad7e8dd3498ebe748ab243bfdddee62040abb434970ba01917f5de7ff334&amp;req=dSInFch8moJZX%2FMW1HO4zTPR7afYqu3seLw7ZHUzCMJJHrXaTwwk25MUUtQc%0AZIXx%0A"/></a></figure></div></div></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80ad-b6ec-df853a7d95f8" class="">You’re done! Head to any object where you’ve enabled the menu and you’ll now see the button which will automatically push that record to your Clay table:)</p></div><div style="display:contents" dir="auto"><h1 id="14c7e66e-b014-80fe-b237-fc2751795df6" class=""><strong>FAQs</strong></h1></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-807e-99b4-f0901dda7e69" class=""><strong>What permissions and scope do I need for the Salesforce enrichment?</strong></h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80f7-836d-e9b9f9197fc3" class=""><strong>Required Permissions for Your Clay User</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-808c-8130-f02cf9628c97" class="">To connect Clay to Salesforce, your Clay user needs:</p></div><div style="display:contents" dir="auto"><ol type="1" id="14c7e66e-b014-8072-8ce2-f52a43d4ec5b" class="numbered-list" start="1"><li>Access Identity Information (e.g., profile, email, address, phone).</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="14c7e66e-b014-800b-8f0b-c2de256d1d2e" class="numbered-list" start="2"><li>Manage Data via APIs.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="14c7e66e-b014-80d5-bcf6-eac3c79f5e9a" class="numbered-list" start="3"><li>Perform Requests Anytime (e.g., refresh_token, offline_access).</li></ol></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80a0-ae7d-ece1b695308f" class="">An OAuth user is required to set up the connection. After setup, any user in your Clay workspace can use the integration.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8047-8e73-f3d1e24534a9" class=""><strong>Connection Scope and Permissions</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-804b-8e10-c9b330778a5e" class="">The Salesforce connection is scoped to the OAuth user who sets it up:</p></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-802f-a5c5-c5d4020d2cf9" class="bulleted-list"><li style="list-style-type:disc"><strong>Data Pull</strong>: Import or look up records within Salesforce, limited to the fields and objects accessible to the OAuth user.</li></ul></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-8082-9bfe-ff55c85d5e88" class="bulleted-list"><li style="list-style-type:disc"><strong>Data Push</strong>: Create or update Salesforce records if the OAuth user has write access.</li></ul></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-801f-b93c-ffd2be9bcb7c" class="">For sensitive fields, create a permission set to limit the OAuth user’s access.</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-8072-90ad-d9ec0d9c46d9" class="">Will Clay create duplicate records in Salesforce?</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8028-ae43-cbd861666705" class="">No. By default, Clay will not create duplicate records. You can bypass the duplicate rule option by switching on the &quot;Duplicate Rule Override&quot; in the Create Record enrichment. </p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-80b3-84d2-c1249ef1a051" class="">If you want to avoid creating duplicate records from your Clay table, you can first lookup an object to see if it exists, then create it if it doesn’t. </p></div><div style="display:contents" dir="auto"><p id="1507e66e-b014-80e9-9181-db6c9974e3b6" class="">Learn more about Salesforce&#x27;s duplicate rules here: <a href="https://help.salesforce.com/s/articleView?id=sf.duplicate_rules_map_of_reference.htm&amp;type=5">https://help.salesforce.com/s/articleView?id=sf.duplicate_rules_map_of_reference.htm&amp;type=5</a></p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-800b-a0bd-e566dfd6a891" class="">What are the default sync settings for CRM integrations?</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8094-9516-de132f8a98e6" class="">By default, Clay will sync SDFC imports every 24 hours. This means that new records or updates will trigger action runs, which enriches and exports these updated fields.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8013-97ec-f13e893732ca" class=""><strong>How do I turn on or off autoupdate?</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-806e-a459-c96bb61039cf" class="">To turn this off, navigate the top bar and click on your {<strong>Table Name}.</strong> From the dropdown you can <strong>Disable or Enable auto-update.</strong></p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-803e-8ee9-d1137da3ebe9" class="image"><a href="Salesforce/image%203.png"><img style="width:707.984375px" src="Salesforce/image%203.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-80d4-8c33-e05d0a64498d" class="">Is there a way I can test Salesforce enrichments?</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80a3-b8ca-fefe851e0582" class="">Yes, you can test Salesforce enrichments by connecting your sandbox test environment.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8009-bb04-d9e532f65e56" class="">Go to <strong>Settings &gt; Connections &gt; Salesforce Test Env</strong> to set it up.</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-80a8-82eb-c46b33160bad" class="">Can I reverse my Salesforce Enrichment?</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8021-84eb-f9fa8eb8e8fd" class="">Unfortunately, once you update or create an object in Salesforce from Clay, you cannot reverse these actions.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8021-9d86-fa52f869117a" class="">Please confirm with your Salesforce admin before making any changes you are unsure about any changes to your Salesforce CRM.</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-803f-b340-ca17acd4efaf" class="">Do we need to create a custom Salesforce object to integrate Salesforce data?</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8063-85ab-f5de63c40386" class="">Nope! One of Clay&#x27;s benefits is that the user can update any object and any field in Salesforce.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80e6-9a32-ef34fa7eac22" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-807a-89e5-e7ffe4328c2a" class="">END OF DOC</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80c6-a8a2-ff301058e76a" class="">
+</p></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-80b6-8954-ef87eba49b13" class="toggle"><li><details open=""><summary><a href="https://docs.clay.com/en/collections/9866905-salesforce">Existing Salesforce Doc</a></summary><div style="display:contents" dir="auto"><div style="display:contents" dir="auto"><div><div style="display:contents" dir="ltr"><figure id="10c7e66e-b014-80df-802b-ea03cdafb957" class="image"><a href="../../General/b048752f9b1c48989f1c8e272aba4235/Marketing/Content%20@%20Clay/Master%20Content%20Dashboard/Salesforce%20Documentation%20Update%20on%20docs%20clay%20com/CleanShot_2024-09-25_at_10.08.532x.png"><img style="width:707.9799194335938px" src="../../General/b048752f9b1c48989f1c8e272aba4235/Marketing/Content%20@%20Clay/Master%20Content%20Dashboard/Salesforce%20Documentation%20Update%20on%20docs%20clay%20com/CleanShot_2024-09-25_at_10.08.532x.png"/></a></figure></div></div></div></div></details></li></ul></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-80f1-aebb-c4173a6a2a00" class="toggle"><li><details open=""><summary>Accessing Actions</summary><div style="display:contents" dir="auto"><h1 id="14c7e66e-b014-80e8-9051-e71b42b76480" class="">Salesforce actions in your Clay table</h1></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80ae-a965-d77bd3bbaf37" class="">Within Clay, you are able to create, read, and update your Salesforce data. </p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-8030-875c-eb11850fe4d8" class="">Accessing Import Actions</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80b7-b68b-d5edb35c1a03" class="">To access the <strong>Import records</strong> or <strong>Import reports </strong>actions, please use the <strong>Import source panel.</strong></p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8079-aef0-ec5c04ca2b27" class="image"><a href="Salesforce/image%204.png"><img style="width:480px" src="Salesforce/image%204.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8024-9f8a-e2b70337c364" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80a0-90d8-efb470891414" class="">You can access the <strong>Import source panel</strong> when you create a new table via <strong>Create new table. </strong></p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80d0-ad73-eaf699378d7b" class="image"><a href="Salesforce/image%205.png"><img style="width:480px" src="Salesforce/image%205.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8082-9a1a-d724affeeb19" class="">Select <strong>Actions &gt; Import</strong> after adding a source to an existing table to access the <strong>Import Source panel</strong>. The <strong>Actions</strong> button is located just below the top navigation bar.</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80c7-b0e1-f9ec20d72290" class="image"><a href="Salesforce/image%206.png"><img style="width:480px" src="Salesforce/image%206.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-8021-94da-ebf061dc5e6e" class="">Accessing lookup, create, and update actions</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-803f-b3e1-fe96eabb3201" class="">To access <strong>Lookup records</strong>, <strong>Create records</strong>, or <strong>Update records</strong> actions, please use the <strong>Enrichment Panel</strong>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80b3-b908-c9026c69c688" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80da-9188-c042d78e6002" class="image"><a href="Salesforce/CleanShot_2024-10-02_at_17.15.062x.png"><img style="width:480px" src="Salesforce/CleanShot_2024-10-02_at_17.15.062x.png"/></a></figure></div></details></li></ul></div><div style="display:contents" dir="auto"><details open=""><summary style="font-weight:600;font-size:1.5em;line-height:1.3;margin:0">Archive / Notes</summary><div class="indented"><div style="display:contents" dir="auto"><h1 id="14c7e66e-b014-8098-9991-d7da2d44e461" class="">Implementing Salesforce into your Clay workflow</h1></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-801f-92e1-eaf98f314a34" class="">Import Salesforce data into your Clay table</h2></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80ef-adec-de621505d653" class=""><strong>Actions used:</strong> Import records, Import reports</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8046-be3e-db8457427c76" class=""><strong>Relevant use cases: </strong>CRM enrichment, lead scoring, account research</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-800a-8290-ccd7ebbe0bef" class="">If you want to start your Clay table with Salesforce data, you can import record and report data into your Clay table. In the steps below, we&#x27;ll walk you through the important steps for importing data.</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-801f-93eb-f6e3cfc806a4" class="">Tutorial</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80ec-8d51-f9796375bf79" class=""><strong>Step 1: Specify the Import Source</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-801b-a65a-dcce9c195a0e" class="">From the Source panel, choose either <strong>Import Records from Salesforce</strong> or <strong>Import Report Data from Salesforce</strong>. For instructions on how to access the Source panel, refer to <a href="https://docs.clay.com/en/articles/9959063-salesforce-integration-guide#h_51cd19de04">this guide</a>.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8077-8a25-e9c2357644f3" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8064-b043-c92203c3b492" class="image"><a href="Salesforce/image%207.png"><img style="width:384px" src="Salesforce/image%207.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-807e-ac6c-d304819dc58d" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8060-98ec-d99e53c5b1f8" class=""><strong>Step 2: Select the Salesforce account Key</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-806f-8e00-d2f576010692" class="">Choose the key associated with the Salesforce account you want to pull data from. Please remember that access to records depends on the permissions your Salesforce administrator has set for the account associated with the specified key.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-804b-8fe6-cd9c9f7ffcf0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-801a-960e-fc6d5eac8a13" class=""><strong>Step 3 (Salesforce Record): Select object and view to import</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80a7-b7d6-c0af6e9adea5" class="">Specify the records you want to import by choosing from the <strong>Salesforce Object </strong>dropdown and selecting the desired view from the <strong>List View</strong> dropdown. These selections determine the scope of data to be imported regularly.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8068-9f58-ff4b3d73dac2" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80aa-aa19-da141213767b" class="image"><a href="Salesforce/image%208.png"><img style="width:432px" src="Salesforce/image%208.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-806d-b611-f1c243476dc7" class=""><strong>Step 3 (Salesforce Report): Select report to run</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80ea-89b0-cdefe8e10f26" class="">Choose the report you wish to import from Salesforce into your Clay table. Note that Salesforce limits the retrieval to a maximum of 2,000 records per report.</p></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-8030-8cc1-ec47c558d618" class=""><strong>Lookup records from your Clay table</strong></h2></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8096-9cc5-d5b6c387198e" class=""><strong>Actions used:</strong> Lookup records</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80af-950c-c2ad5fdeb039" class=""><strong>Relevant use cases:</strong> Contact suppression, Contact company lookup (vice versa), Duplicate check, Record ID lookup</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8066-bfdf-e4af74a14461" class="">You may need to look up records in the middle of your Clay workflow. Even though the <strong>Lookup records </strong>action does not update your CRM data, it&#x27;s a critical step for your Clay workflow, whether you&#x27;re excluding leads early in the process to save credits or gaining additional context from your CRM on the leads in your table.</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-8034-8869-f335b155bec7" class=""><strong>Tutorial</strong></h3></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80ab-8439-dedcb71c8e8c" class="image"><a href="Salesforce/image%209.png"><img style="width:384px" src="Salesforce/image%209.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80ac-9d53-d17d29ceca06" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80a4-bf39-c98b82648ce6" class=""><strong>Step 1: Specify the Object Type</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80de-82a7-ff2ab3d8520b" class="">Choose the object in your Salesforce instance that you want to perform the lookup on (e.g., Lead, Contact, Account). Note that you can work with any object and field within Salesforce.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80e1-ab96-e5b30068faec" class=""><strong>Step 2: Specify the object field</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-807e-a90d-d64d80605503" class="">Select the field (column) within the object that you will use for the lookup (e.g., Email, Name, Company).</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80f5-814a-f695dd0a2cd1" class=""><strong>Step 3: Enter the string you want to search for</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80e2-9a6d-dcdb3034e8b5" class="">Enter the value you want to search for in the specified field. You can toggle between an exact match or contains search that checks if the field contains the entered value.</p></div><div style="display:contents" dir="auto"><h2 id="14c7e66e-b014-8097-b6ad-cfd4b81bd5cd" class=""><strong>Update or create new records within your CRM</strong></h2></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8018-ac90-df295b2c6a1f" class=""><strong>Actions used: </strong>Update records, Create records</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8092-8567-ece9e57ee861" class=""><strong>Relevant use cases:</strong> Upload sourced contacts, Update contacts with research, Mark contacts to contact</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8051-bc84-ee051f7b277f" class="">After enriching and orchestrating objects within your table, it&#x27;s important to upload your enrichments. Follow the steps below to ensure you upload everything you need back into your CRM smoothly.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8099-9489-d57c2ef15269" class="">
+</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-80ca-a697-dfcdf1a35bad" class="image"><a href="Salesforce/image%2010.png"><img style="width:336px" src="Salesforce/image%2010.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8041-9a76-de5b632dc8a3" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80f7-b419-d137d58d592a" class=""><strong>Step 1: Specify the Record by Record ID</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80da-8d69-e196445bc5cf" class="">Enter the record ID of the Salesforce record you want to update. If you do not have a record ID, use the <strong><a href="https://docs.clay.com/en/articles/9959063-salesforce-integration-guide#h_1cf9d46d7d">Lookup record</a></strong> action to obtain one.<br/><br/>In Salesforce, a <strong>Record ID</strong> is a unique identifier automatically generated by Salesforce for each record in the system. Every object (e.g., Account, Contact, Opportunity, or any custom object) has records, and each record is given a distinct ID. <br/><br/>This ID is used internally by Salesforce to reference and manipulate records, and you can use it in API calls, formulas, and queries.<br/></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80d9-8446-eb257ebd48fc" class=""><strong>Step 2: Identify the Salesforce Object you want to query.</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-801b-9ce5-cb0fbe8e5b23" class="">Clay will retrieve the record ID associated with this object in your Salesforce instance.<br/><br/>‍No<strong>te: To</strong> make sure you&#x27;re not overwriting a populated field with blank values, you can toggle on Re<strong>move Blank Values</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-805c-894a-c1b8cdd0536b" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-801f-977e-ee64d61ad069" class=""><strong>Step 3: Define the fields for your created or updated object</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8005-abe8-c3579860d941" class="">Map out all fields in your table that will be altered. Specify each field in Salesforce you intend to update or create, and use the forward slash to reference the data column.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80c2-aed4-c72a8f3eb032" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80fc-bbf1-c847ee76138a" class=""><strong>(Optional) Step 4: Enable Auto-update</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80ab-99ca-d43b7d3c9227" class="">Toggle on auto-update to sync records every 24 hours. If you are still experimenting with your table, it is recommended that this feature be turned off.</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8003-98b6-e6dbde3f9962" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80d4-b1c7-ddaf0a811c4a" class=""><strong>(Optional) Step 5: Create a formula for conditional runs</strong></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-80e9-9b92-f3173d1db63a" class="">If you intend only to update or create a subset of your records, make sure you specify a conditional rule.</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-8125-9e1c-ef4ba3b24df8" class="">Joseph’s FAQ Note</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-816f-8d61-cf9e7f368745" class=""><a href="https://www.notion.so/Doc-FAQ-Syncing-What-are-the-default-sync-settings-for-the-CRM-10c7e66eb0148064a528c0b32d65dd0b?pvs=21">[Doc] FAQ: Syncing - What are the default sync settings for the CRM?</a> </p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-814e-8b15-efd46306eaf9" class=""><a href="https://www.notion.so/Doc-FAQ-Permissions-What-Salesforce-permission-do-I-need-for-Salesforce-enrichments-What-is-the-10c7e66eb0148074910be5408d1065de?pvs=21">[Doc] FAQ: Permissions - What Salesforce permission do I need for Salesforce enrichments? What is the OAuth Scope? </a> </p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8174-b731-ceb750b69dd9" class=""><a href="https://www.notion.so/Doc-FAQ-Duplicates-Overwriting-Will-Clay-create-duplicate-or-overwrite-records-objects-in-Salesf-10c7e66eb01480608d6cd2c8d2b0bb28?pvs=21">[Doc] FAQ: Duplicates/Overwriting - Will Clay create duplicate or overwrite records/objects in Salesforce?</a> </p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-815b-8cb6-dd8264be1e9b" class=""><a href="https://www.notion.so/Doc-FAQ-Safety-Is-there-a-way-I-can-test-Salesforce-enrichments-Can-I-reverse-my-Salesforce-Enr-10c7e66eb01480469a41e16fc28ff92f?pvs=21">[Doc] FAQ: Safety - Is there a way I can test Salesforce enrichments? Can I reverse my Salesforce Enrichment?</a></p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8129-ae05-f6d1d1a10128" class="link-to-page"><a href="Salesforce/%5BDoc%5D%20FAQ%20Sources%20-%20When%20should%20I%20use%20a%20Webhook%2014c7e66eb0148129ae05f6d1d1a10128.html">[Doc] FAQ: Sources - When should I use a Webhook? </a></figure></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-814e-9a8b-ec3e5dec5621" class="link-to-page"><a href="Salesforce/FAQ%20How%20long%20does%20it%20take%2014c7e66eb014814e9a8bec3e5dec5621.html">FAQ: How long does it take?</a></figure></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-81de-b3a2-e62448c72f5c" class="link-to-page"><a href="Salesforce/FAQ%20I%20want%20to%20use%20Clay%20to%20fill%20in%20the%20gaps%2014c7e66eb01481deb3a2e62448c72f5c.html">FAQ: I want to use Clay to fill in the gaps</a></figure></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8137-b301-de91e366cff8" class="link-to-page"><a href="Salesforce/FAQ%20How%20cna%20I%20use%20it%2014c7e66eb0148137b301de91e366cff8.html">FAQ: How cna I use it</a></figure></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-818f-8d72-dcd6e1a6766c" class="link-to-page"><a href="Salesforce/FAQ%20Where%20do%20I%20store%20personalizatized%20snippet%20in%20o%2014c7e66eb014818f8d72dcd6e1a6766c.html">FAQ: Where do I store personalizatized snippet in our CRM?</a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8108-b741-d3f15ef83d39" class="">FAQ: What are creative ways for my CRM after my enrichment? <div class="indented"><div style="display:contents" dir="auto"><p id="14c7e66e-b014-813c-8142-c17e40b2ae0e" class="">Answer: Claygent promptss</p></div></div></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-810f-a17f-c45f086200a4" class="">FAQ: What is passthrough?</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8125-acbd-f18e9277b270" class="">FAQ: How can I guarantee the enrichment such that if I bulk import or add and it automatically?</p></div><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-81e6-9151-cc2270d35d53" class="">Other</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8128-a8c2-cf2ee9adcb91" class="">they want to make sure this process is automated </p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8179-b33b-dc711f7433e8" class="link-to-page"><a href="Salesforce/Salesforce-powered%20Clay%20use%20cases%2014c7e66eb0148179b33bdc711f7433e8.html">Salesforce-powered Clay use cases</a></figure></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8104-9b08-d8035a264dd1" class="link-to-page"><a href="Salesforce/%5BDoc%5D%20Best%20Practices%20around%20Salesforce%20Workflows%2014c7e66eb01481049b08d8035a264dd1.html">[Doc] Best Practices around Salesforce Workflows</a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-81ed-b5ec-f38eb48ee886" class=""><em>To make a Claybook table </em></p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8179-8d7b-ffa93e829830" class="">If you’re looking for inspiration on how to use Salesforce in your next Clay table, look no further!</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-815b-8ca9-e1c655188dcb" class="link-to-page"><a href="Salesforce/Inbound%20Workflow%20Auto-enrich%20inbound%20leads%2014c7e66eb014815b8ca9e1c655188dcb.html">Inbound Workflow: Auto-enrich inbound leads</a></figure></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-81df-842e-dab3a0c9d71a" class="link-to-page"><a href="Salesforce/Outbound%20Find%20companies%20within%20your%20ICP%20and%20create%2014c7e66eb01481df842edab3a0c9d71a.html">Outbound: Find companies within your ICP and create a list for new companies</a></figure></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-81ed-a932-c5fed6ac14b0" class="">
+</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-81e0-83fb-f3665256b186" class=""><a href="https://www.notion.so/SFDC-Package-Self-Serve-Test-10d7e66eb01480b78663ebe2aca0c8a4?pvs=21"><span class="icon">🧪</span>SFDC Package Self Serve Test</a> </p></div><div style="display:contents" dir="ltr"><figure id="2167e66e-b014-8038-9b73-cb7806e4e3d3" class="link-to-page"><a href="Salesforce/Bonus%20SFDC%20Package%20Install%20(External)%202167e66eb01480389b73cb7806e4e3d3.html">Bonus: SFDC Package Install (External)</a></figure></div><div style="display:contents" dir="ltr"><figure id="1dc7e66e-b014-801d-88b0-f67f128b80ec" class="link-to-page"><a href="Salesforce/SFDC%20Package%20Install%20Customer%20(ext)%201dc7e66eb014801d88b0f67f128b80ec.html">SFDC Package Install Customer (ext)</a></figure></div><div style="display:contents" dir="auto"><ul id="14c7e66e-b014-81c6-9d69-d74a92d349f5" class="toggle"><li><details open=""><summary>Archive</summary><div style="display:contents" dir="auto"><h3 id="14c7e66e-b014-81fd-892a-f6e23d22d9cf" class="">Outbound: Run exclusion lists on your automated outbound campaigns</h3></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8105-8ad1-fed3c28874c4" class="">Step 1 - Find leads via Clay’s list builder</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-81d3-a495-e91397eb125e" class="">Step 2 - Enrich contacts</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-81cd-8d60-e9bcbefd065d" class="">Step 3 - Find emails of leads</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-8196-880b-c029a768b4b0" class="">Step 4 - Check if leads currently have are in an exclusion list</p></div><div style="display:contents" dir="auto"><p id="14c7e66e-b014-81c5-8b7a-f5daaecca262" class="">Step 5 - If not write a quick personalized snippet for remaining ones </p></div><div style="display:contents" dir="ltr"><figure class="block-color-gray_background callout" style="white-space:pre-wrap;display:flex" id="14c7e66e-b014-81bf-bbca-d6fd2c0242e5"><div style="width:100%"><div style="display:contents" dir="auto"><p id="14c7e66e-b014-81ff-b742-ca47de3241d0" class="">If you prefer a practical example to follow along, we’ve created a step-by-step quickstart for the Salesforce integration</p></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8194-9b51-f0c52f0fa7fc" class="link-to-page"><a href="Salesforce/%5BWIP%5D%20Salesforce%20Quickstart%20Guide%20Inbound%20Enrichme%2014c7e66eb01481949b51f0c52f0fa7fc.html">[WIP] Salesforce Quickstart Guide: Inbound Enrichment Leads</a></figure></div></div></figure></div></details></li></ul></div></div></details></div><div style="display:contents" dir="ltr"><figure id="14c7e66e-b014-8045-a977-d668f40670e6" class="link-to-page"><a href="Salesforce/FAQ%20Is%20there%20a%20way%20I%20can%20reverse%20my%20Salesforce%20enr%2014c7e66eb0148045a977d668f40670e6.html">FAQ: Is there a way I can reverse my Salesforce enrichment? (1)</a></figure></div></details></li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

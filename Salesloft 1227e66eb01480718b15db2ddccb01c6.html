@@ -1,0 +1,714 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Salesloft</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1227e66e-b014-8071-8b15-db2ddccb01c6" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Salesloft</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-purple">Export</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-purple">Brevity</span><span class="selected-value select-value-color-yellow">Quality</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-brown">Integrations</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/salesloft-integration-overview" class="url-value">https://www.clay.com/university/guide/salesloft-integration-overview</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><h3 id="1227e66e-b014-80ca-acbb-fd1690db1aa1" class="">Integration Overview</h3></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-800b-b619-da256baf3862" class="">Salesloft in Clay allows you to manage accounts and people, including creating, updating, and looking up records, as well as adding people to cadences.</p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8056-af2b-fa4052935c16" class="">For the Clay and Salesloft integration, here’s a breakdown of the actions available:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1307e66e-b014-8096-b7ba-c9d1bd8c3559" class="numbered-list" start="1"><li><strong>Create Account/Person</strong>: Add new accounts or individuals directly to Salesloft.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1307e66e-b014-804e-b1a1-ffe0b34d6e6a" class="numbered-list" start="2"><li><strong>Lookup Account/Person</strong>: Find specific accounts or people in Salesloft using existing data fields for reference.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1307e66e-b014-80ca-8081-daed9bbe9c84" class="numbered-list" start="3"><li><strong>Add Person to Cadence</strong>: Place individuals on designated cadences for automated outreach or follow-up.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1307e66e-b014-808c-a4c0-f9b9c731b3b7" class="numbered-list" start="4"><li><strong>Upsert Account/Person</strong>: Update existing records or insert new ones to ensure the most current data for accounts and individuals.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1307e66e-b014-803c-8bf8-daba641fd34b" class="numbered-list" start="5"><li><strong>Export Data for Bulk Email Campaigns</strong>: Gather and export data efficiently for large-scale email campaigns, keeping your outreach organized and scalable.</li></ol></div><div style="display:contents" dir="auto"><h3 id="1227e66e-b014-802f-8585-e822f1e8eb69" class="">Requirements for Setting Up SalesLoft</h3></div><div style="display:contents" dir="auto"><p id="1227e66e-b014-8035-973a-f639e6b494e3" class="">To get set up with Salesloft, you’ll need to obtain an API key and have an existing Cadence if you want to send leads directly to a Cadence.</p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80ab-9da3-e1fbb47b6fc3" class=""><strong>Connect Salesloft with Clay via an API Key</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8056-8b9e-f486b4eb7c82" class="">To set up Salesloft within Clay, you’ll need to first obtain a Salesloft API Key. You can request for an API key within Salesloft’s <a href="https://developers.salesloft.com/docs/platform/external-calendars/setup-api-key/">New API Key</a> Page.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-8092-856b-ea3b09d38ef5" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.33.12.png"><img style="width:580.96875px" src="Salesloft/CleanShot_2024-10-31_at_13.33.12.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80c6-b91d-e200cae7197a" class="">Once you’ve obtained your API key, navigate to your enrichment panel and paste your API key when creating a new account.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80e7-995f-e0db4d81711f" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.39.412x.png"><img style="width:580.96875px" src="Salesloft/CleanShot_2024-10-31_at_13.39.412x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-807d-99c3-ed47fa537383" class=""><strong>Set up Cadence within Salesloft</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80b4-bcb7-ef1bd0e5867b" class="">To add leads to a Cadence directly from Clay you will need to have an existing Cadence. This must be done directly within Salesloft. Refer to <a href="https://help.salesloft.com/s/article/Create-a-Cadence?language=en_US">Salesloft’s documentation</a> if you need more help.</p></div><div style="display:contents" dir="auto"><h2 id="1307e66e-b014-805e-b561-cf90e272dc6e" class="">Salesloft use cases</h2></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8009-a244-cedf4d583be3" class="">There are a few important callouts</p></div><div style="display:contents" dir="auto"><ul id="1307e66e-b014-808c-9670-c4fd6dff0995" class="bulleted-list"><li style="list-style-type:disc">If you want to push personalized snippets to SalesLoft, please make sure to use custom variables within your enrichment</li></ul></div><div style="display:contents" dir="auto"><ul id="1307e66e-b014-80d3-984c-c1f949c1caae" class="bulleted-list"><li style="list-style-type:disc">Ensure you are mapping out all fields like first name, last name and email correctly</li></ul></div><div style="display:contents" dir="auto"><h3 id="1307e66e-b014-807e-9228-f5ed78c5a483" class="">Action: Create Account </h3></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8009-9192-c0f5b70d8c73" class="">The Salesloft Create Account action lets you create new accounts within Salesloft.</p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80b6-a8ff-e4f84d325210" class=""><strong>Step 1: Select the Create Account action</strong></p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80c0-8859-f49a8e2ebe31" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_12.58.412x.png"><img style="width:2158px" src="Salesloft/CleanShot_2024-10-31_at_12.58.412x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8063-b154-e2199a8249b2" class=""><strong>Step 2: Select your Salesloft account</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8034-9938-da83937b5c19" class="">Select the Salesloft account to send emails from. If you have not already integrated Salesloft with Clay, please enter your API key when creating an account (<a href="https://developers.salesloft.com/docs/platform/external-calendars/setup-api-key/">Salesloft API key documentation</a>). </p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80f6-ad32-c7208393cf30" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.09.382x.png"><img style="width:580.984375px" src="Salesloft/CleanShot_2024-10-31_at_13.09.382x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-800f-8bbd-f1ed78f93f60" class=""><strong>Step 3: Configure the required and optional fields</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8099-902c-cf6254cebda2" class="">Make sure fields like first name, last name, and Personal LinkedIn URL are all mapped correctly</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-8002-899e-ce2de1b78f68" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.15.172x.png"><img style="width:580.984375px" src="Salesloft/CleanShot_2024-10-31_at_13.15.172x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8000-ad7c-fe68f4c16cdb" class=""><strong>Step 4: Insert custom variables</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8075-b965-cf3416edffb7" class="">Please note this step if you are inserting custom variables. This can include summaries, AI snippets, and other custom fields within Salesloft.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-8032-a255-d593a044574a" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.58.012x.png"><img style="width:580.953125px" src="Salesloft/CleanShot_2024-10-31_at_13.58.012x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-802b-b723-f3fa559da50d" class=""><strong>Step 5: Configure run settings</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80fb-9c2d-d591abaf2ec0" class="">Specify Auto-update and Conditional run statements. </p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8083-842f-d1c07765d234" class="">If you are running trigger campaigns please make sure to turn Auto-update on.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-8033-b2c7-d5bfb237e8c8" class="image"><a href="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"><img style="width:580.984375px" src="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="1227e66e-b014-800e-b2d2-d8ca898546a3" class="">Action: Upserting an Account  </h3></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8006-8166-cf1eac72d4d7" class="">The Salesloft Upsert Account action lets you upsert accounts within Salesloft.</p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-806e-8cc0-c4e78ec24de5" class=""><strong>Step 1: Select the Upsert Account action</strong></p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80ab-963e-cc69803951fc" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_12.58.282x.png"><img style="width:2148px" src="Salesloft/CleanShot_2024-10-31_at_12.58.282x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8054-81d3-ddf3d2a64531" class=""><strong>Step 2: Select your Salesloft account</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8025-91c4-c54fb2bc0e95" class="">Select the Salesloft account to send emails from. If you have not already integrated Salesloft with Clay, please enter your API key when creating an account (<a href="https://developers.salesloft.com/docs/platform/external-calendars/setup-api-key/">Salesloft API key documentation</a>).</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-8001-a3ab-cc38e3c93027" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.09.382x%201.png"><img style="width:580.984375px" src="Salesloft/CleanShot_2024-10-31_at_13.09.382x%201.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-805a-b016-d642f969b87e" class=""><strong>Step 3: Configure the required and optional fields</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-800e-aa48-ebdf3246416a" class="">Make sure fields like first name, last name, and Personal LinkedIn URL are all mapped correctly.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-8008-8824-e32088ed0a6e" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_14.06.512x.png"><img style="width:580.984375px" src="Salesloft/CleanShot_2024-10-31_at_14.06.512x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80a4-83cc-e4d481024cad" class=""><strong>Step 4: Insert custom variables</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-809c-8564-e50b383f6ca3" class="">Please note this step if you are inserting custom variables. This can include summaries, AI snippets, and other custom fields within Salesloft.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80b8-9fbf-c9b60533f90b" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.58.012x.png"><img style="width:580.953125px" src="Salesloft/CleanShot_2024-10-31_at_13.58.012x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80ff-9ee6-c2a5f86a6901" class=""><strong>Step 5: Configure run settings</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8038-a2d9-c1f46437f28c" class="">Specify Auto-update and Conditional run statements. </p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8028-8ee5-c9454ee28753" class="">If you are running trigger campaigns please make sure to turn Auto-update on.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80b1-8868-e4d60d9f83f8" class="image"><a href="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"><img style="width:580.984375px" src="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="1307e66e-b014-8028-a852-c603eef01105" class="">Action: Adding Person to Cadence</h3></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80fd-8b48-e9f5a5d0918e" class="">The Add Person to Cadence action lets you create new leads within Salesloft.</p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8042-98f8-ef763cd2c22c" class=""><strong>Step 1: Select the Add Person to Cadence action</strong></p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80c4-8818-cc9186b8f629" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_12.57.562x.png"><img style="width:2138px" src="Salesloft/CleanShot_2024-10-31_at_12.57.562x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8003-9d72-d36df3c9c3fc" class=""><strong>Step 2: Select your Salesloft account</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8026-bfa3-d8b32a2937d8" class="">Select the Salesloft account to send emails from. If you have not already integrated Salesloft with Clay, please enter your API key when creating an account (<a href="https://developers.salesloft.com/docs/platform/external-calendars/setup-api-key/">Salesloft API key documentation</a>).</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-803d-a365-f34936e7be7a" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.09.382x%202.png"><img style="width:580.984375px" src="Salesloft/CleanShot_2024-10-31_at_13.09.382x%202.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8033-a30a-d18f69922159" class=""><strong>Step 3: Specify the Salesloft Person and Cadence ID</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-806f-8ee0-e9e719fb0365" class="">The SalesLoft Person you&#x27;d like to add to a cadence. This is normally taken from a Lookup Person or Upsert Person step.</p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8033-8d0e-fb326e7455ac" class="">The Cadence you&#x27;d like to add this person to.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80c3-9971-c03e40d12f7f" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_14.07.502x.png"><img style="width:580.96875px" src="Salesloft/CleanShot_2024-10-31_at_14.07.502x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8073-804a-e6ec768d2f89" class=""><strong>Step 4: Configure run settings</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8039-9682-e51e7a9fff42" class="">Specify Auto-update and Conditional run statements. </p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-803b-b1e5-e1c0bcf1f65c" class="">If you are running trigger campaigns please make sure to turn Auto-update on.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80fb-819b-da59448ff206" class="image"><a href="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"><img style="width:580.984375px" src="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="1307e66e-b014-80c1-b74c-fa5eaf38920e" class="">Action: Upsert Person</h3></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-802c-bc45-faea017d46d2" class="">The Upsert Person action lets you Upsert leads within Salesloft.</p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80f1-af5f-c4a38cd7e6f0" class=""><strong>Step 1: Select the Upsert Person action</strong></p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80bf-87c7-c05615f5e523" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.03.052x.png"><img style="width:2138px" src="Salesloft/CleanShot_2024-10-31_at_13.03.052x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-802e-b8e6-f35a5fc08a59" class=""><strong>Step 2: Select your Salesloft account</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80c8-a716-d3e065e2c6f3" class="">Select the Salesloft account to send emails from. If you have not already integrated Salesloft with Clay, please enter your API key when creating an account (<a href="https://developers.salesloft.com/docs/platform/external-calendars/setup-api-key/">Salesloft API key documentation</a>).</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80df-8988-eeb1182ceab6" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.09.382x%203.png"><img style="width:580.984375px" src="Salesloft/CleanShot_2024-10-31_at_13.09.382x%203.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-807a-a945-e14c412f01a0" class=""><strong>Step 3: Input mandatory and optional setup inputs</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80b0-a5c8-c9cfcb335d6a" class="">Enter the contact information of the lead you want to upsert. <br/><br/>If you want to add any additional information to the contacts you are upserting, you can map out the dynamic fields as inputs. </p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-8045-b1dc-d4eb11f554c5" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_14.12.532x.png"><img style="width:580.96875px" src="Salesloft/CleanShot_2024-10-31_at_14.12.532x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8027-bcba-d3e191650235" class="">
+</p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8074-b6c4-c0f3c37b2428" class=""><strong>Step 4: Insert custom variables</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-801e-8e26-d6fd6c0e42fc" class="">Please note this step if you are inserting custom variables. This can include summaries, AI snippets, and other custom fields within Salesloft.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-801c-be69-ed4118d76cec" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.58.012x.png"><img style="width:580.953125px" src="Salesloft/CleanShot_2024-10-31_at_13.58.012x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-801b-98e8-fe0c3ab46938" class=""><strong>Step 5: Configure run settings</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8069-bcaf-c9d7fd14925e" class="">Specify Auto-update and Conditional run statements. </p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8023-9c5b-c5da62e81f7c" class="">If you are running trigger campaigns please make sure to turn Auto-update on.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80ac-93e4-f17752cd01a9" class="image"><a href="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"><img style="width:580.984375px" src="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="1307e66e-b014-8069-8687-e3176a2d6e72" class="">Action: Create Person </h3></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8013-89ac-c8b7060d8274" class="">The Salesloft Create Person action lets you create new leads within Salesloft.</p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-800e-a219-e1f68e235c7c" class=""><strong>Step 1: Select the Create Person action</strong></p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-8025-a959-c3808c4c962e" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.03.142x.png"><img style="width:2144px" src="Salesloft/CleanShot_2024-10-31_at_13.03.142x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8083-9943-cc7ab93fadf3" class=""><strong>Step 2: Select your Salesloft account</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8031-886b-d976c370ec39" class="">Select the Salesloft account to send emails from. If you have not already integrated Salesloft with Clay, please enter your API key when creating an account (<a href="https://developers.salesloft.com/docs/platform/external-calendars/setup-api-key/">Salesloft API key documentation</a>).</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80e3-88b3-d9b06e83b194" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.09.382x%204.png"><img style="width:580.984375px" src="Salesloft/CleanShot_2024-10-31_at_13.09.382x%204.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-805d-bf08-e9b19f811178" class=""><strong>Step 3: Input mandatory and optional setup inputs</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-808f-b324-ff7a206e1b17" class="">Enter the contact information of the lead you want to upsert. </p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-803b-9c24-d6551410d9cf" class="">If you want to add any additional information to the contacts you are upserting, you can map out the dynamic fields as inputs. </p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-801f-85ea-fc08884f9e86" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_14.12.532x.png"><img style="width:580.96875px" src="Salesloft/CleanShot_2024-10-31_at_14.12.532x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-807e-a065-f5f7eb20329c" class=""><strong>Step 4: Insert custom variables</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8090-82a3-da2ded82d2eb" class="">Please note this step if you are inserting custom variables. This can include summaries, AI snippets, and other custom fields within Salesloft.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-8023-b539-de4765f4e2ed" class="image"><a href="Salesloft/CleanShot_2024-10-31_at_13.58.012x.png"><img style="width:580.953125px" src="Salesloft/CleanShot_2024-10-31_at_13.58.012x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-808e-832a-f39efbf17c6f" class=""><strong>Step 5: Configure run settings</strong></p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-80cb-ae98-d1a393ae2b40" class="">Specify Auto-update and Conditional run statements. </p></div><div style="display:contents" dir="auto"><p id="1307e66e-b014-8058-8208-d6f2bd319b28" class="">If you are running trigger campaigns please make sure to turn Auto-update on.</p></div><div style="display:contents" dir="ltr"><figure id="1307e66e-b014-80d9-985d-d983fb21d827" class="image"><a href="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"><img style="width:580.984375px" src="Smartlead/CleanShot_2024-10-31_at_02.14.572x.png"/></a></figure></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

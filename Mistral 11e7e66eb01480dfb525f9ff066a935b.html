@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Mistral</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="11e7e66e-b014-80df-b525-f9ff066a935b" class="page sans"><header><img class="page-cover-image" src="https://www.notion.so/images/page-cover/nasa_transonic_tunnel.jpg" style="object-position:center 60%"/><div class="page-header-icon page-header-icon-with-cover"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Mistral</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-orange">GenAI</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-purple">Brevity</span><span class="selected-value select-value-color-yellow">Quality</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-brown">Integrations</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/mistral-integration-overview" class="url-value">https://www.clay.com/university/guide/mistral-integration-overview</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="9220ce5f-c416-4ae1-a81f-c61756d723ea" class="">Mistral Overview</h2></div><div style="display:contents" dir="auto"><p id="4cea4c35-4a1a-4478-bba8-26d6309be68a" class=""><strong>Mistral</strong> enables you to generate text, allowing you to complete texts like content creation, data manipulation, and object categorization.</p></div><div style="display:contents" dir="auto"><h2 id="13e7e66e-b014-806f-88fe-dcee13c9c324" class="">Setting up Mistral</h2></div><div style="display:contents" dir="auto"><h3 id="7b88cee2-502d-4662-aca6-c5f7ec856d6d" class="">Accessing the Mistral integration</h3></div><div style="display:contents" dir="auto"><p id="9685b94d-41ac-49de-a625-2358634ba8fa" class="">Mistral is an integration you can use as an enrichment.</p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80af-be91-ddb9badca3bc" class="">To access Mistral, click <strong>Add Enrichment</strong> in the top-right corner and search for “Mistral” in the bar. Select <strong>Mistral</strong>. Each enriched cell costs 0.5 credits.</p></div><div style="display:contents" dir="ltr"><figure id="13e7e66e-b014-80cc-b718-cbf4b7f66481" class="image"><a href="Mistral/CleanShot_2024-11-14_at_17.41.542x.png"><img style="width:2160px" src="Mistral/CleanShot_2024-11-14_at_17.41.542x.png"/></a></figure></div><div style="display:contents" dir="auto"><h3 id="13e7e66e-b014-8086-bb87-c3fd908362df" class="">Using Mistral: Clay-Managed Account vs. Personal API Key</h3></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-8056-9028-f58d30c084c3" class="">You can connect and pay for Mistral in two options.</p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-802f-8ad0-ce20c892461c" class=""><strong>Method 1: Clay-managed account: </strong>Utilize your Clay credits to pay for Mistral enrichments utilizing the credits available in your Clay account.</p></div><div style="display:contents" dir="ltr"><figure id="13e7e66e-b014-8056-a320-ed0d38d2ad57" class="image"><a href="Mistral/CleanShot_2024-11-14_at_18.00.582x.png"><img style="width:707.998046875px" src="Mistral/CleanShot_2024-11-14_at_18.00.582x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80e1-a095-d5e28f16908f" class=""><strong>Method 2: Mistral account via API key</strong></p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80e1-a7ab-c0ef163d155a" class="">This is only available to paid Clay users. Use your Mistral account by integrating your API key into Clay. You can create a Mistral account either through the enrichment panel or <strong>Settings</strong> &gt; <strong>Connections</strong>.</p></div><div style="display:contents" dir="ltr"><figure id="13e7e66e-b014-808d-b1b8-c5d2d642cd94" class="image"><a href="Mistral/CleanShot_2024-11-14_at_18.03.582x.png"><img style="width:707.978515625px" src="Mistral/CleanShot_2024-11-14_at_18.03.582x.png"/></a></figure></div><div style="display:contents" dir="auto"><h2 id="6d99844b-e20a-461e-983a-3513dd7fc3b4" class=""><strong>Using the Mistral integration</strong></h2></div><div style="display:contents" dir="auto"><p id="bf980caf-6c5d-476b-98b5-a01ade30a15c" class=""><strong>Step 1: Select the Mistral integration</strong></p></div><div style="display:contents" dir="auto"><p id="5d4f553e-fc4e-4692-8efe-e3450f898939" class="">You can access the Mistral integration through the enrichment search bar.</p></div><div style="display:contents" dir="auto"><p id="a11114f9-58e0-4c6a-b1cd-19e141a2efcd" class=""><strong>Step 2: Select Mistral account</strong></p></div><div style="display:contents" dir="auto"><p id="654a0c3d-7ceb-4280-917b-95ea42faf024" class="">Choose the Mistral account you want to use for your enrichment.</p></div><div style="display:contents" dir="ltr"><figure id="13e7e66e-b014-8087-8332-c69bdfe9e04f" class="image"><a href="Mistral/CleanShot_2024-11-14_at_18.07.302x.png"><img style="width:707.998046875px" src="Mistral/CleanShot_2024-11-14_at_18.07.302x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="d7408f59-98d2-45a4-b1ba-8cb98f52ec5d" class=""><strong>Step 3: Determine the Mistral model</strong></p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80ba-99af-d9a93f0c368d" class="">You can choose either the <strong>Mistral Large Latest</strong> or <strong>Mistral Small Latest</strong> model. For more information on the models, please reference <a href="https://docs.mistral.ai/getting-started/models/models_overview/">Mistral’s documentation</a>.</p></div><div style="display:contents" dir="ltr"><figure id="13e7e66e-b014-8086-a437-c8e7756fdf06" class="image"><a href="Mistral/CleanShot_2024-11-14_at_18.09.092x.png"><img style="width:707.978515625px" src="Mistral/CleanShot_2024-11-14_at_18.09.092x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="d4b10828-b0c6-4688-b4b8-439edc8462b9" class=""><strong>Step 4: Enter prompt</strong></p></div><div style="display:contents" dir="auto"><p id="158be984-59f3-4143-9cef-4288cee92b79" class="">In the <strong>Prompt</strong> field, type the prompt for which you want to generate completions. This will guide the model in producing the responses or outputs based on your input.</p></div><div style="display:contents" dir="ltr"><figure id="640ead12-ca69-4ebf-bb10-c8f3428a61ea" class="image"><a href="Mistral/CleanShot_2024-11-14_at_15.51.35.png"><img style="width:705.95703125px" src="Mistral/CleanShot_2024-11-14_at_15.51.35.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="0d3e6abf-a037-443a-98cd-e89ffc26e286" class=""><strong>Step 5: Enter system prompt (optional)</strong></p></div><div style="display:contents" dir="auto"><p id="72897997-7328-4490-87de-8e1c845672c7" class="">In the <strong>System Prompt</strong> field, enter a brief instruction to guide the model’s tone and behavior. This optional prompt helps the model align responses with your specific needs.</p></div><div style="display:contents" dir="ltr"><figure id="c6d14352-b066-4991-a584-0343f280ff59" class="image"><a href="Mistral/CleanShot_2024-11-14_at_15.56.20.png"><img style="width:953.9453125px" src="Mistral/CleanShot_2024-11-14_at_15.56.20.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80e2-a0e0-ce53b5de500a" class=""><strong>Step 7: Define column outputs</strong></p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-802b-8f8d-c03bc2ed0e66" class="">This section helps you structure the data returned in your table. You have two options for formatting your output:</p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-8024-b02f-fd083575f22f" class=""><strong>Fields</strong></p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80f2-9a13-dbccb45e6071" class="">This option is ideal for straightforward data extraction and organization.</p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-8031-9d5c-eb70b9a19cb4" class="">Select “Fields” to create individual fields that correspond to columns in your table.</p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-8045-a7bd-f672afc6319e" class="">Each field represents a column and can be customized with the following data types: Text, Number, True/False, URL, Email, and Select.</p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80ad-9ca1-e0e8ba459067" class=""><strong>JSON Schema (Advanced)</strong></p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80d8-a8c3-e701999f390e" class="">For more complex setups, choose the “JSON Schema” option.</p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80aa-8390-f2787c2cac57" class="">This provides additional flexibility to define and structure your data in JSON format.</p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80ea-b463-d3fcccbd9583" class=""><strong>Tip:</strong> Defining column outputs allows you to pull specific data into individual columns, making it easier to analyze and manage information within your table.</p></div><div style="display:contents" dir="ltr"><figure id="13e7e66e-b014-802f-bc3e-dbfade61d9fc" class="image"><a href="Mistral/CleanShot_2024-11-14_at_18.14.532x.png"><img style="width:707.978515625px" src="Mistral/CleanShot_2024-11-14_at_18.14.532x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-8059-94e4-d315724ab3b8" class=""><strong>Step 8: Control variables for AI responses</strong></p></div><div style="display:contents" dir="auto"><p id="13e7e66e-b014-80c5-a71c-f5cc296d34f6" class="">You can also fine fine-tune the AI’s response behavior with the following variables:</p></div><div style="display:contents" dir="auto"><ul id="13e7e66e-b014-80bf-a378-c8852930e8e9" class="bulleted-list"><li style="list-style-type:disc"><strong>Creativity</strong>: Adjusts the creativity level of responses. Lower values yield more conservative, predictable answers, while higher values allow for more imaginative and diverse outputs. Defaults to 0.7.</li></ul></div><div style="display:contents" dir="auto"><ul id="13e7e66e-b014-80a2-a31b-fbaec0eef214" class="bulleted-list"><li style="list-style-type:disc"><strong>Max and Min Output Tokens</strong>: Sets the maximum and minimum number of tokens (words or parts of words) in a response. This controls the length of the output, ensuring it remains within the specified range.</li></ul></div><div style="display:contents" dir="auto"><ul id="13e7e66e-b014-8079-8a1c-d03f2951c61b" class="bulleted-list"><li style="list-style-type:disc"><strong>Top P</strong>: Restricts the AI’s response to tokens within the top-p probability mass, controlling diversity. This nucleus sampling technique limits the response to the most probable tokens, impacting randomness in the output.</li></ul></div><div style="display:contents" dir="ltr"><figure id="13e7e66e-b014-807d-b224-d2398a7e53c9" class="image"><a href="Mistral/CleanShot_2024-11-14_at_18.26.312x.png"><img style="width:707.978515625px" src="Mistral/CleanShot_2024-11-14_at_18.26.312x.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="52f8aace-0a82-44a4-b8a4-1ad3e4e0d808" class=""><strong>Step 9: Configure run settings</strong></p></div><div style="display:contents" dir="auto"><p id="0f5c9fbe-3a4a-40f9-9149-58823c19a622" class="">To run this enrichment only under specific conditions, enter a formula so the column updates only when the formula is true.</p></div><div style="display:contents" dir="auto"><p id="855caa2e-ca3e-4f07-8daa-b29769628a3c" class=""><strong>Autoupdate</strong>: By default, auto-update enriches new rows as they’re added. Toggle this off if you don’t want auto-updates, though this may result in stale data.</p></div><div style="display:contents" dir="auto"><p id="f696213a-ab0f-41d6-b3bb-2c00c4013090" class=""><strong>Conditional Run</strong>: Use a formula to specify conditions for running this enrichment. Learn more in <a href="https://www.clay.com/university/lesson/ai-formulas-conditional-runs-clay-101">this Clay University lesson</a>.</p></div><div style="display:contents" dir="ltr"><figure id="6d85b832-45ef-43e1-8bb4-f19e0e6c4605" class="image"><a href="Mistral/image.png"><img style="width:707.98828125px" src="Mistral/image.png"/></a></figure></div><div style="display:contents" dir="auto"><p id="139118c8-cc93-4193-8aee-4ad2de717b56" class="">Now you can run your Mistral integration within your Clay table!</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

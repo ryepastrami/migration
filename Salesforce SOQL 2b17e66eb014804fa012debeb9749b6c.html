@@ -1,0 +1,720 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Salesforce SOQL</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="2b17e66e-b014-804f-a012-debeb9749b6c" class="page sans"><header><h1 class="page-title" dir="auto"><strong>Salesforce </strong>SOQL</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-green"><div class="status-dot status-dot-color-green"></div>Live</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td></td></tr><tr class="property-row property-row-relation"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark_gray.svg" style="width:14px;height:14px;display:block"/></span>Tasks</th><td><a href="https://www.notion.so/SOQL-as-a-Source-2af7e66eb01481a1b765d7cbdc76f5d6?pvs=21">SOQL as a Source</a></td></tr><tr class="property-row property-row-rollup"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/search_gray.svg" style="width:14px;height:14px;display:block"/></span>Task Progress</th><td>1</td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="www.clay.com/university/guide/salesforce-soql" class="url-value">www.clay.com/university/guide/salesforce-soql</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><p id="9d773c2e-a1bd-4e7b-b82f-a0ad0bd2db62" class="">The Salesforce SOQL source enables you to import records from Salesforce by writing custom queries, giving you complete control over which data to pull into Clay.</p></div><div style="display:contents" dir="auto"><p id="1b2b8d0b-34c5-479b-85fc-8123ec0a4cee" class="">Use this when you need specific Salesforce records that don&#x27;t match an existing list or report, want to query across related objects, or need complex filtering that&#x27;s easier to express in SOQL.</p></div><div style="display:contents" dir="auto"><h2 id="1fe05a17-49ed-4e37-8320-90555dacbaad" class="">Creating a table with Salesforce SOQL</h2></div><div style="display:contents" dir="auto"><ol type="1" id="bb2ff6a4-f260-4a14-acdc-4aa302171a3c" class="numbered-list" start="1"><li>In a workbook, click <code>+ Add</code> at the bottom.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="af465e47-cf9c-4d3a-8340-6a6cd038b88b" class="numbered-list" start="2"><li>Search for <code>Salesforce SOQL</code> and select from the results.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="b6a1b659-463f-4c39-b3c4-a39e4f0fddce" class="numbered-list" start="3"><li>In the modal, you will be asked to <code>Select Salesforce account</code>.<div style="display:contents" dir="auto"><ul id="2107a339-4d3b-4744-bcd8-8c199ad3c00b" class="bulleted-list"><li style="list-style-type:disc">If you haven&#x27;t already connected your Salesforce account, click <code>+ Add account</code> and go through authentication.</li></ul></div></li></ol></div><div style="display:contents" dir="auto"><h3 id="2597d2c0-26a3-4fa9-9288-f4e75ccf223a" class=""><code>Source</code> Import records from a Salesforce SOQL query</h3></div><div style="display:contents" dir="auto"><p id="09561819-e9c0-4500-8228-691906a82142" class="">Build lists of Salesforce records using custom SOQL queries. Query across objects, apply complex filters, and select specific fields without creating dedicated lists in Salesforce first.</p></div><div style="display:contents" dir="auto"><p id="0092e28d-4cf0-4ddc-9d85-d2b3ac676281" class=""><strong>Inputs:</strong></p></div><div style="display:contents" dir="auto"><ul id="5a183317-abae-4416-8910-832c0348cdee" class="bulleted-list"><li style="list-style-type:disc"><strong>SOQL Query:</strong> Your SELECT statement with explicitly listed fields (e.g., <code>SELECT Id, Name, Industry FROM Account WHERE Industry = &#x27;Technology&#x27; LIMIT 100</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="79f8fead-82de-4567-987e-86d67a63159b" class="bulleted-list"><li style="list-style-type:disc"><strong>Unique Fields (Optional):</strong> Select which field(s) determine record uniqueness for deduplication (e.g., <code>Id</code>, <code>Email</code>).</li></ul></div><div style="display:contents" dir="auto"><p id="48f2f253-8474-4b24-b3cf-fbe22c8a7522" class=""><strong>Query requirements:</strong></p></div><div style="display:contents" dir="auto"><ul id="dbafaca7-2acd-4f41-bd17-9a212cb2c562" class="bulleted-list"><li style="list-style-type:disc">Must be a valid SELECT statement.</li></ul></div><div style="display:contents" dir="auto"><ul id="22a638a2-7484-4cbe-a7ae-69b6c1c63467" class="bulleted-list"><li style="list-style-type:disc">Fields must be explicitly named (no <code>SELECT *</code>).</li></ul></div><div style="display:contents" dir="auto"><ul id="65637513-68cf-48d3-a3bd-52f7909c21b8" class="bulleted-list"><li style="list-style-type:disc">Maximum 50,000 records per import.</li></ul></div><div style="display:contents" dir="auto"><p id="8e31e8ea-92f3-4124-9fd2-a7045800d65d" class=""><strong>Pro tip:</strong> Keep Salesforce&#x27;s <a href="https://developer.salesforce.com/docs/atlas.en-us.soql_sosl.meta/soql_sosl/sforce_api_calls_soql.htm">**SOQL documentation**</a> open while building queries. You can also use AI tools like Claude or ChatGPT to help generate SOQL queries from natural language descriptions.</p></div><div style="display:contents" dir="auto"><h2 id="726c744a-8231-425a-a83a-fc95c4fd6110" class="">Best practices</h2></div><div style="display:contents" dir="auto"><h3 id="117ae096-ec0b-4383-ba00-bc92985ebd3b" class="">Start with test queries</h3></div><div style="display:contents" dir="auto"><p id="33cc3b22-0b81-441d-8965-80b8ac94e3ff" class="">Always test queries with a <code>LIMIT</code> clause before running them on large datasets:</p></div><div style="display:contents" dir="auto"><ul id="19f060dc-9fd9-4e3a-8abc-b6c7b6ac4e44" class="bulleted-list"><li style="list-style-type:disc"><code>SELECT Id, Name FROM Account LIMIT 10</code></li></ul></div><div style="display:contents" dir="auto"><h3 id="f378f1fa-7790-4cf4-af09-e49b607bc241" class="">Query only needed fields</h3></div><div style="display:contents" dir="auto"><p id="86836021-368e-48b5-b49b-113e8731dc4d" class="">Selecting fewer fields makes queries faster and reduces permission errors:</p></div><div style="display:contents" dir="auto"><p id="21a902c9-0c13-473e-8298-fca11a38e444" class="">✅ <strong>Do this:</strong></p></div><div style="display:contents" dir="auto"><ul id="0ab63262-9ca4-4437-945d-c9ff63fd3a57" class="bulleted-list"><li style="list-style-type:disc"><code>SELECT Id, Name, Industry FROM Account</code></li></ul></div><div style="display:contents" dir="auto"><p id="4676e64a-816f-4445-88ca-2f4916f90e74" class="">❌ <strong>Avoid this:</strong></p></div><div style="display:contents" dir="auto"><ul id="5415825c-392b-41f8-8e7a-e1dc469be826" class="bulleted-list"><li style="list-style-type:disc"><code>SELECT Id, Name, Description, CreatedDate, CreatedById, LastModifiedDate, LastModifiedById, ... (20+ fields)</code></li></ul></div><div style="display:contents" dir="auto"><h3 id="d6a9e97a-17dd-4b0b-8f97-97b87a1d4f2c" class="">Use indexed fields for performance</h3></div><div style="display:contents" dir="auto"><p id="710258e9-a019-4503-82e2-09b27f35970c" class="">Salesforce queries run faster when filtering on indexed fields like <code>Id</code>, <code>Name</code>, <code>CreatedDate</code>, and <code>SystemModstamp</code>.</p></div><div style="display:contents" dir="auto"><h3 id="e70c3fd7-2b04-4228-b9ac-15d3dd308768" class="">Be mindful of the 50,000 record limit</h3></div><div style="display:contents" dir="auto"><p id="2c41314c-2726-42ec-a775-849d46b819e3" class="">For larger datasets, break queries into smaller batches using <code>WHERE</code> conditions (e.g., by date ranges).</p></div><div style="display:contents" dir="auto"><h3 id="bc4aff2b-c57a-4734-af4d-76ed013a11da" class="">Respect field-level security</h3></div><div style="display:contents" dir="auto"><p id="117acc29-56f9-4f37-ab17-fd25bf1099fc" class="">Clay inherits Salesforce permissions from your connected user. If your query includes fields you don&#x27;t have access to, it will fail with a permission error.</p></div><div style="display:contents" dir="auto"><h3 id="996d43aa-df8a-4ec7-9011-02b45f0fcea4" class="">Querying related objects</h3></div><div style="display:contents" dir="auto"><p id="2553f233-73b8-423a-87ce-7597a21aa388" class="">Use dot notation to pull data from parent objects:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="4b65d880-2087-4288-9b91-c01a4203545b" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT Id, FirstName, LastName, Account.Name, Account.Industry
+FROM Contact
+WHERE Account.Type = &#x27;Customer&#x27;
+</code></pre></div><div style="display:contents" dir="auto"><h2 id="978711b2-90a7-40b2-9f97-cdb2877da229" class="">FAQs</h2></div><div style="display:contents" dir="auto"><h3 id="f371fd92-a86e-4ad4-9a44-2f337a7a9a7d" class="">What Salesforce permissions do I need?</h3></div><div style="display:contents" dir="auto"><p id="c21c73ee-3650-40c5-8b66-a605a756b290" class="">Your Salesforce user must have:</p></div><div style="display:contents" dir="auto"><ul id="e71fd467-7da7-4946-95b0-99cfbe8d3d35" class="bulleted-list"><li style="list-style-type:disc"><strong>View access</strong> to objects and fields in your query</li></ul></div><div style="display:contents" dir="auto"><ul id="2fb7d7f3-d168-48c6-afdb-baf49a90f79a" class="bulleted-list"><li style="list-style-type:disc"><strong>API Enabled</strong> permission</li></ul></div><div style="display:contents" dir="auto"><ul id="bd396a1d-87b1-4317-b94b-eb64735840d8" class="bulleted-list"><li style="list-style-type:disc">OAuth scopes: <code>api</code>, <code>refresh_token</code>, <code>id</code>, <code>profile</code></li></ul></div><div style="display:contents" dir="auto"><h3 id="59795da8-b7f9-4dd0-8948-29cd517d4dc7" class="">Why is my query failing with a &quot;field not found&quot; error?</h3></div><div style="display:contents" dir="auto"><p id="aa631a61-b90a-4888-9527-d61b38b005f6" class="">Common causes:</p></div><div style="display:contents" dir="auto"><ol type="1" id="de8c0a30-0505-4a48-920c-5b833c29edfd" class="numbered-list" start="1"><li>Typo in field name (case-sensitive)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="423239f8-fc1d-4fb8-92e0-e558f4949bc7" class="numbered-list" start="2"><li>Field doesn&#x27;t exist on that object</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="f9ce8fef-44bf-46f8-9aa4-da3b7e4e821e" class="numbered-list" start="3"><li>Custom fields missing <code>__c</code> suffix (e.g., <code>MyCustomField__c</code>)</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="8bf210c4-6544-4c33-b28c-47bcb1c09ea2" class="numbered-list" start="4"><li>Insufficient permissions</li></ol></div><div style="display:contents" dir="auto"><p id="17e79fae-2374-4219-acac-86b74b08a098" class=""><strong>Troubleshooting tip:</strong> Test your query in Salesforce&#x27;s Developer Console (Setup → Developer Console → Query Editor) to isolate whether the issue is with the query or Clay&#x27;s connection.</p></div><div style="display:contents" dir="auto"><h3 id="a18d115b-c18b-4c94-a7b0-6a836cc16f01" class="">Can I use SOQL functions like COUNT() or aggregate queries?</h3></div><div style="display:contents" dir="auto"><p id="e02aed8a-df8f-4fc4-b1ed-470adbc2956c" class="">Not currently. Clay&#x27;s SOQL source only supports standard SELECT queries that return records.</p></div><div style="display:contents" dir="auto"><p id="324c4d80-3439-4e2b-acb4-908d6b57be3a" class=""><strong>Workaround:</strong> Import raw records and use Clay&#x27;s formula columns to perform calculations.</p></div><div style="display:contents" dir="auto"><h3 id="d6282b01-ec57-46d7-9267-2a61b0d44ba5" class="">What happens if my query returns more than 50,000 records?</h3></div><div style="display:contents" dir="auto"><p id="abe11a57-0c8c-4e6c-b0b7-f05ccf240492" class="">Clay will import the first 50,000 records and stop. Split your query using date ranges or filters to work with larger datasets.</p></div><div style="display:contents" dir="auto"><h3 id="dd305c89-2038-46d9-9047-d453f3216684" class="">How do I query custom objects?</h3></div><div style="display:contents" dir="auto"><p id="b6ffcee9-b5af-49e9-86dc-45a316628a10" class="">Use the API name with the <code>__c</code> suffix:</p></div><div style="display:contents" dir="auto"><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="d7af23cb-af50-48db-a256-cede1270f4c8" class="code code-wrap"><code class="language-SQL" style="white-space:pre-wrap;word-break:break-all">SELECT Id, Name, Custom_Field__c
+FROM Custom_Object__c
+WHERE Status__c = &#x27;Active&#x27;
+</code></pre></div><div style="display:contents" dir="auto"><h3 id="e243c315-2487-44e7-8ef5-9cd67cfd4ca9" class="">Can I schedule SOQL queries to run automatically?</h3></div><div style="display:contents" dir="auto"><p id="ad256663-82d8-477c-9665-7185bd26f3cb" class="">Yes! Use Clay&#x27;s auto-update feature to re-run your query on a schedule.</p></div><div style="display:contents" dir="auto"><h3 id="1094c5ce-4e48-4ceb-8584-463211ffc889" class="">Why am I getting rate limit errors?</h3></div><div style="display:contents" dir="auto"><p id="b79237c5-8482-49e0-b94b-c9d6480874ee" class="">Salesforce enforces API request limits. If you hit limits:</p></div><div style="display:contents" dir="auto"><ol type="1" id="336350e0-cc94-419d-b376-83d1bd7c813d" class="numbered-list" start="1"><li>Reduce query frequency</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="bbeeb728-ccec-499d-ae85-50e779f345b5" class="numbered-list" start="2"><li>Limit concurrent Salesforce operations</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="bdd9bf60-e3a7-426c-b488-e520d9b23e89" class="numbered-list" start="3"><li>Contact Salesforce support to increase your API allocation</li></ol></div><div style="display:contents" dir="auto"><p id="2b17e66e-b014-803b-9ceb-c9bba59c35ea" class="">
+</p></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

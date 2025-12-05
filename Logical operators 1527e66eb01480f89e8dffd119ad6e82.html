@@ -1,0 +1,713 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>Logical operators</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	justify-content: space-between;
+}
+
+.column {
+	padding: 0 1em;
+}
+
+.column:first-child {
+	padding-left: 0;
+}
+
+.column:last-child {
+	padding-right: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding: 0.125rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+	border-collapse: collapse;
+}
+
+table {
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	transform: scale(1.5);
+	margin-right: 0.6em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	display: block;
+	position: relative;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	overflow: hidden;
+	max-height: 4.5em;
+	word-break: break-word;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style></head><body><article id="1527e66e-b014-80f8-9e8d-ffd119ad6e82" class="page sans"><header><div class="page-header-icon undefined"><img class="icon" src="Credit%20Usage/Document.png"/></div><h1 class="page-title" dir="auto">Logical operators</h1><p class="page-description" dir="auto"></p><table class="properties"><tbody><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Category</th><td><span class="selected-value select-value-color-purple">Transform</span></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/timeline_gray.svg" style="width:14px;height:14px;display:block"/></span>Status</th><td><span class="status-value select-value-color-gray"><div class="status-dot status-dot-color-gray"></div>Not Started</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Edits</th><td><span class="selected-value select-value-color-red">Bleeding</span><span class="selected-value select-value-color-yellow">Quality</span></td></tr><tr class="property-row property-row-text"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/description_gray.svg" style="width:14px;height:14px;display:block"/></span>Audit Comments</th><td>Parent - Formulas? </td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>In-Product Link</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-status"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/burst_gray.svg" style="width:14px;height:14px;display:block"/></span>Claybook Next Steps</th><td><span class="status-value"><div class="status-dot"></div>Keep</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Doc Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>In Product Link?</th><td><span class="selected-value select-value-color-red">No</span></td></tr><tr class="property-row property-row-multi_select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/list_gray.svg" style="width:14px;height:14px;display:block"/></span>Edu Tags</th><td></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/arrow-circle-down_gray.svg" style="width:14px;height:14px;display:block"/></span>Help Center Category</th><td><span class="selected-value select-value-color-blue">Tables and workbooks</span></td></tr><tr class="property-row property-row-checkbox"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/checkmark-square_gray.svg" style="width:14px;height:14px;display:block"/></span>Yash Content Download</th><td><div class="checkbox checkbox-off"></div></td></tr><tr class="property-row property-row-url"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/computer_gray.svg" style="width:14px;height:14px;display:block"/></span>Webflow URL</th><td><a href="https://www.clay.com/university/guide/logical-operators" class="url-value">https://www.clay.com/university/guide/logical-operators</a></td></tr><tr class="property-row property-row-select"><th><span class="icon property-icon"><img src="https://www.notion.so/icons/categories_gray.svg" style="width:14px;height:14px;display:block"/></span>Content Type</th><td><span class="selected-value select-value-color-purple">Doc</span></td></tr></tbody></table></header><div class="page-body"><div style="display:contents" dir="auto"><h2 id="1537e66e-b014-8070-8d86-d7a1ec8e14e6" class="">Logical operators overview </h2></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8022-b763-dbd6c35fdd83" class="">A logical operator evaluates one or more conditions and returns a boolean value (<code>true</code> or <code>false</code>). </p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-805b-8abc-d4fe13db4c16" class="">In Clay, these operators let you combine and modify conditions to build complex logical expressions. For example, if the condition set by the logical operator is <code>true</code> produce a specific outcome, if <code>false</code>, produce an alternative outcome.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80ca-953b-d855b4c5e8de" class="">The three main types of logical operators are:</p></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-8048-a0c6-f2db3397a299" class="bulleted-list"><li style="list-style-type:disc"><code>AND</code> (<code>&amp;&amp;</code>): Returns true only if all conditions are true</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-8062-a163-d8ac5fb8fa5f" class="bulleted-list"><li style="list-style-type:disc"><code>OR</code> (<code>||</code>): Returns true if at least one condition is true</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-80b6-88d0-ed3befa95a75" class="bulleted-list"><li style="list-style-type:disc"><code>NOT</code> (<code>!</code>): Reverses a boolean value</li></ul></div><div style="display:contents" dir="auto"><h2 id="1537e66e-b014-80a9-9471-cc412429b0fa" class="">Common use cases: When do you use logical operators? </h2></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-805b-aba3-c75bd658e684" class="">Logical operators are commonly used in several contexts within Clay</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8033-a559-f25a9e0cd2ca" class="">AI Formula Columns</p></div><div style="display:contents" dir="auto"><ul id="3e97d47c-0c2a-4720-840d-ea1484ffdc25" class="bulleted-list"><li style="list-style-type:disc">Create complex conditions for data transformation</li></ul></div><div style="display:contents" dir="auto"><ul id="49c45b44-d3d9-4250-ae91-4505162a8cb8" class="bulleted-list"><li style="list-style-type:disc">Combine multiple criteria for filtering</li></ul></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80ce-aaec-cb1e0603df76" class="">Conditional Runs</p></div><div style="display:contents" dir="auto"><ul id="6ee18015-8c4e-4334-8fdf-60a660a1571e" class="bulleted-list"><li style="list-style-type:disc">Control when automations should execute</li></ul></div><div style="display:contents" dir="auto"><ul id="6bceb363-273c-49d5-b358-8e49e18a931d" class="bulleted-list"><li style="list-style-type:disc">Define specific trigger conditions</li></ul></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-805e-bdf1-e308d1ba4505" class="">SOQL Queries</p></div><div style="display:contents" dir="auto"><ul id="e59c7fb0-0b2d-4ae7-b6b5-ae0b54e48979" class="bulleted-list"><li style="list-style-type:disc">Filter data based on multiple criteria</li></ul></div><div style="display:contents" dir="auto"><ul id="487a4ec1-964f-47d8-b0cb-1040702e70ac" class="bulleted-list"><li style="list-style-type:disc">Create precise data selection conditions</li></ul></div><div style="display:contents" dir="auto"><h2 id="1537e66e-b014-8077-a0c3-d582ceb3ca4a" class="">Types of logical operators</h2></div><div style="display:contents" dir="auto"><h3 id="1537e66e-b014-80c1-bf2b-f1911a1423a1" class=""><code><strong>AND</strong></code><strong> statements</strong></h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8089-a90e-de321dc2a7b7" class=""><strong>Syntax</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8002-a928-f2e80a0bb81e" class=""><code>condition1 AND condition2</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80f3-9409-c89edc48efb6" class=""><strong>h4 Overview</strong></p></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-80da-9415-e8105885416d" class="bulleted-list"><li style="list-style-type:disc">Returns true if <strong>both conditions</strong> are true.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-804d-a98d-dfdb17fcd5f8" class="bulleted-list"><li style="list-style-type:disc">Returns false if either condition is false.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-80fa-b1c1-f24fc431ba63" class="bulleted-list"><li style="list-style-type:disc">In formulas, represented as <code>&amp;&amp;</code> .</li></ul></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8086-8948-dc81bc3b50af" class=""><strong>Example cases</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-806f-8015-d3f6fcb0155b" class=""><strong>Example 1:</strong> <code>true AND true</code> → <code>true</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80e7-9489-d430fffd211f" class=""><strong>Example 2:</strong> <code>true AND false</code> → <code>false</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8045-b0e2-fc96499087d6" class=""><strong>Example 3:</strong> <code>false AND false</code> → <code>false</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80e9-9a49-c6b2782d085a" class=""><strong>h4 Use case example</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-805b-9972-c30417e14169" class=""><strong>Scenario</strong>: <em>You want to qualify a lead if they have more than 500 employees </em><em><strong>and</strong></em><em> are located in the US.</em></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8074-ab70-d518189cca38" class=""><strong>Formula:</strong> <code>{{employee_count}} &gt; 500 &amp;&amp; {{location}} == &quot;US&quot;</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80fd-8a22-ceb69ca1d9b1" class=""><strong>Logic:</strong> Returns true if the lead has more than 500 employees <strong>and</strong> is in the US.</p></div><div style="display:contents" dir="auto"><h3 id="1537e66e-b014-803c-b159-c97c58e028ac" class=""><code><strong>OR</strong></code><strong> statements</strong></h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8028-8f09-f035930cd885" class=""><strong>h4 Syntax</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8017-b7d5-f2b5d5b438b9" class=""><code>condition1 OR condition2</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80b8-a51c-e9bffa87ab68" class=""><strong>h4 Overview</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-802e-8948-d8042b79ba40" class="">Returns true if <strong>at least one condition</strong> is true.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80a9-aae6-fc6e6417e504" class="">Returns false only if <strong>both conditions</strong> are false.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-801a-a43a-f24e06d30af8" class="">In formulas, represented as <code>||</code> .</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-805e-a820-ecbecc305732" class=""><strong>h4 Example cases</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-801b-a791-df73bc1a0a87" class=""><strong>Example 1:</strong> <code>true OR true</code> → <code>true</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-802d-a269-c985b1188d41" class=""><strong>Example 2:</strong> <code>true OR false</code> → <code>true</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8069-8885-f21a7b375eb5" class=""><strong>Example 3:</strong> <code>false OR false</code> → <code>false</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80f1-aa75-cc973584b5f7" class=""><strong>h4 Use case example</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8092-b993-f6daad257908" class=""><strong>Scenario</strong>: <em>You want to qualify a lead if they have more than 500 employees </em><em><strong>or</strong></em><em> are located in the US.</em></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80d6-9c2a-ca5e18d38ec8" class=""><strong>Formula:</strong> <code>{{employee_count}} &gt; 500 || {{location}} == &quot;US&quot;</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8025-917b-c65579d620e8" class=""><strong>Logic:</strong> Returns true if the lead meets <strong>either</strong> condition.</p></div><div style="display:contents" dir="auto"><h3 id="1537e66e-b014-807c-a471-feda2043db9d" class=""><code><strong>NOT</strong></code><strong> Statements</strong></h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80aa-a19c-d7caadc61d28" class=""><strong>h4 Syntax</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-800c-9247-e106ca238261" class=""><code>NOT condition1</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80dc-89c2-d4b28b9afd6d" class=""><strong>h4 Overview</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8028-9b08-cbfb6cf96260" class="">Returns the <strong>opposite</strong> of the condition:</p></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-8012-ba00-f547f19a8604" class="bulleted-list"><li style="list-style-type:disc">true becomes false.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-8020-a74e-df353a9cc803" class="bulleted-list"><li style="list-style-type:disc">false becomes true.</li></ul></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80f5-88e4-e735d5d0c39e" class="">Often used to <strong>exclude specific conditions</strong>.</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8087-9bf1-c201f79817eb" class="">In formulas, represented as <code>!</code> .</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8085-996d-cf153a4533e1" class=""><strong>Example Cases</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80ee-9e25-f11229f7c73a" class=""><strong>Example 1:</strong> <code>NOT true</code> → <code>false</code> </p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8054-ad1e-f318b0e9cb2b" class=""><strong>Example 2: </strong><code>NOT false</code> → <code>true</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8064-b146-f1da9bfc6629" class=""><strong>Use Case Example</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80c4-bfbc-c9234e993cc5" class=""><strong>Scenario</strong>: <em>You want to exclude leads marked as competitors from being qualified.</em></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-802d-916b-e7b48384f934" class=""><strong>Formula:</strong> <code>!{{competitor}}</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80b6-b9ef-cd61b0eb2d79" class=""><strong>Logic:</strong> Returns true if the lead is <strong>not</strong> a competitor.</p></div><div style="display:contents" dir="auto"><h3 id="1537e66e-b014-808c-9f7f-dbd8619bb43c" class=""><strong>Combining </strong><code><strong>AND</strong></code><strong>, </strong><code><strong>OR</strong></code><strong>, and </strong><code><strong>NOT</strong></code></h3></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-806b-9775-c719e9587758" class=""><strong>Syntax</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80b6-ae91-cc49fa853da6" class="">(condition1 AND condition2) OR NOT condition3</p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80e4-a806-ed0898c6a57d" class=""><strong>Use Case Example</strong></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-80c7-a747-dfbb7e30e155" class=""><strong>Scenario</strong>: You want to qualify a lead if either of the following is true:</p></div><div style="display:contents" dir="auto"><ol type="1" id="1537e66e-b014-80c5-a13b-c36c516991c1" class="numbered-list" start="1"><li>The lead has more than 500 employees <strong>and</strong> is based in the US.</li></ol></div><div style="display:contents" dir="auto"><ol type="1" id="1537e66e-b014-8081-8f6b-c539949ef00a" class="numbered-list" start="2"><li>The lead is <strong>not</strong> a competitor.*</li></ol></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8039-bb4f-f7ff837cab78" class="">Formula: <code>({{employee_count}} &gt; 500 AND {{location}} == &quot;US&quot;) OR !{{competitor}}</code></p></div><div style="display:contents" dir="auto"><p id="1537e66e-b014-8086-8bd9-f0e3b1f06353" class=""><strong>Logic Breakdown</strong></p></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-8029-8ed8-f5da83e49b5f" class="bulleted-list"><li style="list-style-type:disc"><strong>Part 1</strong>: {{employee_count}} &gt; 500 &amp;&amp; {{location}} == &quot;US&quot; → Returns true if the lead has more than 500 employees <strong>and</strong> is located in the US.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-801e-87d9-f51bb0c81499" class="bulleted-list"><li style="list-style-type:disc"><strong>Part 2</strong>: !{{competitor}} → Returns true if the lead is <strong>not</strong> marked as a competitor.</li></ul></div><div style="display:contents" dir="auto"><ul id="1537e66e-b014-8095-b41e-ff990cb806d5" class="bulleted-list"><li style="list-style-type:disc">The entire formula returns true if <strong>either</strong> part is true.</li></ul></div><div style="display:contents" dir="auto"><h2 id="20f82ec8-9078-4c5a-864f-66b952b949e4" class="">Best practices</h2></div><div style="display:contents" dir="auto"><p id="20eef343-722a-4652-a764-34b000b1aa3c" class="">When using logical operators, follow these guidelines:</p></div><div style="display:contents" dir="auto"><ul id="77f0e103-a1b8-4063-9a36-79683f9fb78d" class="bulleted-list"><li style="list-style-type:disc">Use parentheses to clearly group conditions and control evaluation order</li></ul></div><div style="display:contents" dir="auto"><ul id="e487f257-b7b0-40cf-af94-c9d1efae15f7" class="bulleted-list"><li style="list-style-type:disc">Test edge cases to ensure correct behavior</li></ul></div></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
